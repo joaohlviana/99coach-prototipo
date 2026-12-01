@@ -182,6 +182,8 @@
         languages: on(st.langs).length ? on(st.langs) : ['pt'], specialty: mods.map(function (k) { return MOD[k] || k; }).join(' e '), cref: st.cref || null,
         initials: String(st.name || '').split(' ').filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase() };
       row.area = row.regions[0] || null;
+      // formação declarada (curso e instituição): aparece no perfil como declarada pelo treinador
+      if (st.formacao != null) row.education = String(st.formacao || '').trim().slice(0, 160) || null;
       // apresentação e disponibilidade para novos alunos (com a data em que foi informada); só vai o que a pessoa preencheu
       if (st.pitch != null) row.pitch = String(st.pitch || '').trim().slice(0, 300) || null;
       if (st.bio != null) row.bio = String(st.bio || '').trim().slice(0, 4000) || null;
@@ -248,9 +250,9 @@
           if (!SV.length) return { ok: true };
           var rows = SV.map(function (s0, i) {
             var mes = s0.kind === 'recorrente', price = Number(s0.price) > 0 && s0.kind !== 'consulta';
-            return Object.assign({ trainer_id: tr.id, key: i === 0 ? 'principal' : 'oferta_' + (i + 1), title: String(s0.title).trim(), kind: mes ? 'Recorrente mensal' : (s0.kind === 'consulta' ? 'Sob consulta' : 'Avulso'), includes: s0.inc || s0.title,
+            return Object.assign({ trainer_id: tr.id, key: i === 0 ? 'principal' : 'oferta_' + (i + 1), title: String(s0.title).trim(), kind: mes ? 'Recorrente mensal' : (s0.kind === 'consulta' ? 'Sob consulta' : (s0.kind === 'pacote' ? 'Pacote' : 'Avulso')), includes: s0.inc || s0.title,
               format: s0.fmt === 'online' ? 'online' : 'presencial', headline: i === 0, status: 'publicada', sort: i },
-              price ? { flow: 'pedido', pricing_mode: mes ? 'recurring' : 'one_time', price_cents: Math.round(100 * Number(s0.price)), unit: mes ? 'mes' : 'sessao' } : { flow: 'consulta', pricing_mode: 'one_time', price_cents: null, unit: null });
+              price ? { flow: 'pedido', pricing_mode: mes ? 'recurring' : 'one_time', price_cents: Math.round(100 * Number(s0.price)), unit: mes ? 'mes' : (s0.kind === 'pacote' ? 'pagamento_unico' : 'sessao') } : { flow: 'consulta', pricing_mode: 'one_time', price_cents: null, unit: null });
           });
           var keys = rows.map(function (x) { return x.key; });
           return db('POST', 'offers?on_conflict=trainer_id,key', rows, 'resolution=merge-duplicates').then(function (x) {
@@ -365,7 +367,7 @@
           var N = {}; ((p.ok && p.data) || []).forEach(function (x) { N[x.id] = x.display_name; });
           return (lastReqs = L.map(function (x) { return { id: x.id, status: x.status, message: x.message || '', reason: x.decline_reason || '', at: x.created_at, due: x.expires_at, mine: x.student_id === sess.user.id ? 'aluno' : 'treinador',
             studentName: N[x.student_id] || 'Aluno', trainerName: x.trainers && x.trainers.name, trainerSlug: x.trainers && x.trainers.slug,
-            offer: x.offers ? x.offers.title + ' · ' + (x.offers.price_cents != null && x.offers.unit ? 'R$ ' + (x.offers.price_cents / 100).toLocaleString('pt-BR') + ' / ' + ({ mes: 'mês', sessao: 'sessão', aula: 'aula' }[x.offers.unit] || x.offers.unit) : 'Sob consulta') : '' }; }));
+            offer: x.offers ? x.offers.title + ' · ' + (x.offers.price_cents != null && x.offers.unit ? 'R$ ' + (x.offers.price_cents / 100).toLocaleString('pt-BR') + ' / ' + ({ mes: 'mês', sessao: 'sessão', aula: 'aula', pagamento_unico: 'pacote' }[x.offers.unit] || x.offers.unit) : 'Sob consulta') : '' }; }));
         });
       });
     },

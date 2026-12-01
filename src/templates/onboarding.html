@@ -210,7 +210,7 @@
           <div class="cv-picked"><span class="cv-pchip"><i class="ic ic--xs i-pin" aria-hidden="true"></i>{{d.cityLabel}}<button type="button" aria-label="Remover {{d.cityLabel}}" onClick="{{d.removeCity}}" onKeyDown="{{d.chipKey}}"><i class="ic ic--sm i-x" aria-hidden="true"></i></button></span><button type="button" class="cv-change" onClick="{{d.change}}">Trocar cidade</button></div>
         </sc-if>
         <div id="cv-city-msg">
-          <sc-if value="{{d.showHelp}}" hint-placeholder-val="{{ true }}"><p class="field__help">{{d.cityHelp}}</p></sc-if>
+          <sc-if value="{{d.showHelp}}" hint-placeholder-val="{{ true }}"><p class="field__help">{{d.cityHelp}}</p><sc-if value="{{d.podeFora}}" hint-placeholder-val="{{ true }}"><button type="button" class="link-arrow cv-fora" onClick="{{d.openFora}}">Atendo fora do Brasil</button></sc-if></sc-if>
           <sc-if value="{{d.cityErr2}}" hint-placeholder-val="{{ false }}"><p class="field__err"><i class="ic ic--sm i-alert" aria-hidden="true"></i>Escolha a cidade onde você atende presencialmente, ou marque só Online.</p></sc-if>
         </div>
         <span class="cv-sr" aria-live="polite">{{d.live}}</span>

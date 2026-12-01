@@ -38046,5 +38046,17 @@
  "na cidade, nas suas modalidades": {
   "en": "in the city, for your sports",
   "es": "en la ciudad, en tus deportes"
+ },
+ "Pacote de aulas": {
+  "en": "Class package",
+  "es": "Paquete de clases"
+ },
+ "Número fechado de aulas, um pagamento": {
+  "en": "A fixed number of classes, one payment",
+  "es": "Número fijo de clases, un pago"
+ },
+ "Formação": {
+  "en": "Education",
+  "es": "Formación"
  }
 }
