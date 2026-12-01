@@ -162,6 +162,8 @@
           Object.keys(UF).forEach(function (u) { var nm = plain(UF[u]); if (!nu[u]) return; if (k === u.toLowerCase() || (k.length >= 3 && (nm.indexOf(k) === 0 || nm.split(' ').some(function (w) { return w.length > 2 && w.indexOf(k) === 0; }))) || (k.length >= 5 && parecido(k, nm, 1))) PA.push(['UF:' + u, 'Estado · ' + nu[u].toLocaleString('pt-BR') + (nu[u] === 1 ? ' treinador' : ' treinadores')]); }); } }
       else if (uf) { L = pool.slice(0, 40); }
       else { L = cache.cit.slice(); if (keep && L.indexOf(keep) < 0) L.push(keep); }
+      // "pr", "sp", "rj": a sigla do estado vem antes de um país com a mesma sigla (Porto Rico é PR)
+      if (PA.length > 1 && plain(q).length === 2) { var sg = 'UF:' + plain(q).toUpperCase(); PA.sort(function (a, b) { return (a[0] === sg ? 0 : 1) - (b[0] === sg ? 0 : 1); }); }
       return PA.concat(L.map(function (c) { var uf = c.split(', ').slice(-1)[0] || ''; return [c, UF[uf] ? UF[uf] + ' · Brasil' : uf]; }));
     },
     // estados com profissional, do que tem mais para o que tem menos

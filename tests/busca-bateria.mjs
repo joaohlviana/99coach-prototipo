@@ -33,6 +33,7 @@ const MAIS = [
   ['curitba', /^Curitiba, PR/], ['sao palo', /^São Paulo, SP/], ['londrnia', /^Londrina, PR/], ['recfe', /^Recife, PE/], ['bh', /^Belo Horizonte, MG/], ['floripa', /^Florianópolis, SC/], ['sampa', /^São Paulo, SP/],
   ['londres', /^London, Reino Unido/], ['lisbon', /^Lisboa, Portugal/], ['cape town', /^Cidade do Cabo, África do Sul/], ['mimai', /^Miami, Estados Unidos/],
 ];
+{ const l = await digita('pr'); ok('"pr" traz o Paraná antes de Porto Rico', /^Paraná ?Estado/.test(l[0] || ''), l.slice(0, 3)); }
 for (const [q, re] of MAIS) { const l = await digita(q); ok('digitar "' + q + '" oferece o lugar', l.some((t) => re.test(t)), l.slice(0, 4)); }
 for (const [q, re] of [['crosfit', /^CrossFit/], ['pilatis', /^Pilates/], ['musculacão', /^Musculação/]]) { const l = await digita(q); ok('modalidade com letra trocada "' + q + '"', l.some((t) => re.test(t)), l.slice(0, 4)); }
 // nas sugestões, quem tem foto vem antes de quem não tem

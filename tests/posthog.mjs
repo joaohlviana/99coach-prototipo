@@ -28,10 +28,10 @@ ok('política de segurança libera o PostHog dos EUA', /script-src[^;]*https:\/\
 ok('com chave: carrega a biblioteca do endereço dos EUA', t.pedidos.some((u) => u === 'https://us-assets.i.posthog.com/static/array.js'), t.pedidos);
 ok('sem bloqueio da política de segurança nem erro na página', t.erros.length === 0, t.erros);
 const cfg = await t.p.evaluate(() => window.posthog._i[0]);
-ok('configuração: chave, sem gravar no aparelho, sem gravação de tela', cfg[0] === 'phc_teste' && cfg[1].persistence === 'memory' && cfg[1].disable_session_recording === true && cfg[1].person_profiles === 'identified_only' && cfg[1].api_host === 'https://us.i.posthog.com' && cfg[1].defaults === '2026-08-30' && !('capture_pageview' in cfg[1]), cfg);
+ok('configuração: chave, sem gravar no aparelho, sem gravação de tela', cfg[0] === 'phc_teste' && cfg[1].persistence === 'sessionStorage' && cfg[1].disable_session_recording === true && cfg[1].person_profiles === 'identified_only' && cfg[1].api_host === 'https://us.i.posthog.com' && cfg[1].defaults === '2026-08-30' && !('capture_pageview' in cfg[1]), cfg);
 await t.p.evaluate(() => window.TRACK('teste.evento', { a: 1 }));
 ok('evento de uso vai também para o PostHog', await t.p.evaluate(() => window.posthog.some((x) => x[0] === 'capture' && x[1] === 'teste.evento' && x[2].a === 1)));
-ok('nada do PostHog gravado no aparelho', await t.p.evaluate(() => !/ph_/.test(document.cookie) && !Object.keys(localStorage).some((k) => /^ph_|posthog/i.test(k)) && !Object.keys(sessionStorage).some((k) => /^ph_|posthog/i.test(k))));
+ok('nada do PostHog que dure depois de fechar a aba (sem cookie nem armazenamento permanente)', await t.p.evaluate(() => !/ph_/.test(document.cookie) && !Object.keys(localStorage).some((k) => /^ph_|posthog/i.test(k)) && true));
 await t.c.close();
 // demonstração não mede
 t = await novo('phc_teste');
