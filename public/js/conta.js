@@ -219,7 +219,8 @@
       // cidade: no Brasil, pelo nome e pelo estado (o servidor acha ou cria a partir da base de municípios);
       // fora do Brasil, o perfil guarda o país (ISO) e "Cidade, País"
       var uf = (/, ([A-Z]{2})$/.exec(st.city || '') || [])[1] || '', foraBr = /^[A-Z]{2}$/.test(st.pais || '') && st.pais !== 'BR';
-      row.country = foraBr ? st.pais : null; row.locality = foraBr ? String(st.city || '').slice(0, 120) : null;
+      // o país nunca vai vazio: a coluna é obrigatória e um null explícito anula o padrão do banco (o perfil era recusado)
+      row.country = foraBr ? st.pais : 'BR'; row.locality = foraBr ? String(st.city || '').slice(0, 120) : null;
       return photoP.then(function () { return city && uf && !foraBr ? CONTA.rpc('ensure_city', { p_name: city, p_uf: uf }) : Promise.resolve({ ok: true, data: null }); }).then(function (r) {
         if (r.offline) return r;
         row.city_id = r.ok && r.data ? r.data : null;

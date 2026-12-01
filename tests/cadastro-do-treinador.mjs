@@ -3,7 +3,7 @@
 // vai para o servidor (nome + UF, ou país + "Cidade, País").
 const { chromium } = (await import('node:module')).createRequire('/')(process.env.PW);
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
-const reqs = [];
+const reqs = [], recusas = [];
 await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', async (r) => {
   const q = r.request(), u = q.url().replace(/^https:\/\/[^/]+/, ''), body = q.postData() || ''; reqs.push([q.method(), u, body]);
   const j = (d) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(d) });
@@ -11,6 +11,10 @@ await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', async (r) => {
   if (/\/auth\/v1\/user/.test(u)) return j({ id: '11111111-1111-4111-8111-111111111111', email: 'a@b.co', user_metadata: {}, factors: [] });
   if (/rpc\/ensure_city/.test(u)) return j(4242);
   if (/\/rest\/v1\/rpc\//.test(u)) return j(null);
+  // as mesmas regras do banco real (conferidas em 01/12): coluna obrigatória recebendo null é recusada, mesmo tendo valor padrão
+  if (/\/rest\/v1\/trainers/.test(u) && (q.method() === 'POST' || q.method() === 'PATCH')) { const linha = [].concat(JSON.parse(body || '{}'))[0] || {};
+    const vazia = ['slug', 'name', 'regions', 'formats', 'languages', 'availability', 'cref_status', 'status', 'origin', 'relevance', 'version', 'plan', 'country'].find((c) => c in linha && linha[c] === null);
+    if (vazia) { recusas.push(vazia); return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ code: '23502', message: 'null value in column "' + vazia + '" of relation "trainers" violates not-null constraint' }) }); } }
   if (/\/rest\/v1\/trainers/.test(u) && q.method() === 'POST') return r.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify([{ id: 't1', slug: 'teste' }]) });
   return j([]);
 });
@@ -40,7 +44,8 @@ await clicar(/^Musculação$/); await clicar(/Salvar e continuar/); await p.wait
 // publica o rascunho no servidor? o cadastro grava ao salvar seções; força a gravação
 await p.evaluate(() => { const st = window.STORE.loadOnb('treinador'); return window.CONTA.saveTrainer(st); }); await p.waitForTimeout(800);
 const ec = reqs.find((x) => /rpc\/ensure_city/.test(x[1])), tr = reqs.filter((x) => /\/rest\/v1\/trainers/.test(x[1]) && /POST|PATCH/.test(x[0])).pop();
-console.log('7 servidor recebe nome + UF e o id da cidade:', !!ec && /"p_name":"Cascavel"/.test(ec[2]) && /"p_uf":"CE"/.test(ec[2]), !!tr && /"city_id":4242/.test(tr[2]) && /"country":null/.test(tr[2]));
+console.log('7 servidor recebe nome + UF e o id da cidade:', !!ec && /"p_name":"Cascavel"/.test(ec[2]) && /"p_uf":"CE"/.test(ec[2]), !!tr && /"city_id":4242/.test(tr[2]) && /"country":"BR"/.test(tr[2]));
+console.log('7b o banco não recusa o perfil do Brasil (nenhuma coluna obrigatória vai vazia):', recusas.length === 0, recusas.join(','));
 // fora do Brasil
 await p.evaluate(() => { const C = window.PAGES.onboarding.Comp; const st = Object.assign(window.STORE.loadOnb('treinador'), { step: 'dados', city: '', pais: '', regions: {} }); window.STORE.saveOnb(st); window.NAV.go('onboarding', { flow: 'treinador' }, null); }); await p.waitForTimeout(1200);
 await p.click('#cv-city'); await p.waitForTimeout(300); await clicar(/Atendo fora do Brasil/); await p.waitForTimeout(400);
