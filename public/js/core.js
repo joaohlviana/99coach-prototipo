@@ -226,6 +226,7 @@
       formularios: 'hoje', formEditor: 'hoje', respostas: 'hoje', avaliacoes: 'hoje', arquivos: 'hoje', notas: 'hoje', calendario: 'hoje', macro: 'hoje', programas: 'hoje', programaEditor: 'hoje', publicacao: 'hoje', participantes: 'hoje', notificacoes: 'hoje', ofertas: 'hoje', cupons: 'hoje', proposta: 'hoje', reivindicar: 'credreal', denunciar: 'hoje' },
     aluno: { fc01: 'semvinculo', fc02: 'semvinculo', fc03: 'semvinculo', fc04: 'semvinculo', fc05: 'semvinculo', fc06: 'semvinculo', fc08: 'semvinculo', fc09: 'semvinculo', fc10: 'semvinculo', pedir: 'semvinculo', contratacoes: 'semvinculo' }
   };
+  window.__DEMO_ONLY = DEMO_ONLY;
   window.MODPAGE = function (page, role) {
     return {
       init: function (c) { c.state = { scn: c.props.scn || '', sheet: null, toast: '', v: 0, ui: {} }; },
@@ -234,7 +235,7 @@
         var scr = REG.get(page, props.s) || REG.first(page);
         if (scr && DEMO_ONLY[page] && DEMO_ONLY[page][scr.key] && !document.documentElement.classList.contains('demo')) {
           var alt = REG.get(page, DEMO_ONLY[page][scr.key]);
-          if (alt) { if (['agenda', 'insights', 'credenciais', 'convites', 'mensagens'].indexOf(scr.key) < 0 && !c.__blk) { c.__blk = 1; var why = scr.key === 'mensagens' ? 'As conversas ficam na tela de cada aluno: abra o aluno para conversar.' : 'Esta parte ainda não está disponível.'; setTimeout(function () { NOTICE(why); }, 0); } scr = alt; }
+          if (alt) { if (['agenda', 'insights', 'credenciais', 'convites', 'mensagens', 'recebimentos'].indexOf(scr.key) < 0 && !c.__blk) { c.__blk = 1; var why = scr.key === 'mensagens' ? 'As conversas ficam na tela de cada aluno: abra o aluno para conversar.' : 'Esta parte ainda não está disponível.'; setTimeout(function () { NOTICE(why); }, 0); } scr = alt; }
         }
         // aluno com conta real e sem vínculo: o dia a dia só existe depois do vínculo
         if (page === 'aluno' && !document.documentElement.classList.contains('demo') && window.ACCT && (window.ACCT.area() || (window.ACCT.hasLink && window.ACCT.hasLink()))

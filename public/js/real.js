@@ -365,6 +365,8 @@
   function whereSaved(page, root) {
     if (document.documentElement.classList.contains('demo') || !ACCT.area()) return;
     var key = (location.hash || '').slice(1).split('-')[1] || '';
+    // endereço de uma tela de exemplo que, no produto, abre a tela real no lugar: o aviso da tela de exemplo não vale
+    if (window.__DEMO_ONLY && window.__DEMO_ONLY[page] && window.__DEMO_ONLY[page][key]) { var old0 = root.querySelector('#conteudo .c99-onde'); if (old0) old0.parentNode.removeChild(old0); return; }
     var txt = page === 'treinador' && LOCALTXT[key] ? LOCALTXT[key] : (LOCAL[page] && LOCAL[page][key] ? ['Salvo só neste aparelho', 'O que você cria ou muda aqui ainda não vai para o servidor: não aparece em outro aparelho e some se você limpar o navegador.'] : null);
     // a biblioteca (rotinas, exercícios, formulários, pastas) fica na conta: a tela diz o estado real da gravação
     var inLib = page === 'treinador' && LIBKEYS[key] && window.LIB && window.LIB.active();
