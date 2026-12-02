@@ -191,7 +191,7 @@
           crumb: { sport: LABEL[t.sports[0]] || '', slug: (t.raw || [])[0] || '', city: t.pres ? t.city : '' },
           avail: d.availability === 'aceita' ? 'aceita' : (d.availability === 'sem_vaga' ? 'nao' : 'desconhecida'), availDate: d.availOn ? d.availOn.split('-').reverse().slice(0, 2).join('/') : '', imported: false, demo: !!d.demo, realLive: true, receives: !!(d.receivesRequests || (live[id] && live[id].receivesRequests)), cref: d.crefStatus === 'verificado' ? 'ver' : (d.credentials && d.credentials.length ? 'inf' : 'nao'), avg: (d.revStats && d.revStats.n) ? (d.revStats.sum / d.revStats.n).toFixed(1).replace('.', ',') : '', n: d.revStats ? d.revStats.n : 0, revDist: d.revStats ? d.revStats.dist : null, ext: d.externalHandle || '',
           offerTxt: of ? (of.title || 'Acompanhamento') + ' · ' + (price ? price + (of.unit ? ' / ' + ({ mes: 'mês', sessao: 'sessão', aula: 'aula', pagamento_unico: 'pacote' }[of.unit] || of.unit) : '') : 'Sob consulta') : 'Condições combinadas no pedido',
-          pitch: d.pitch || (t.spec ? first + ' atende ' + t.spec + (t.city ? ' em ' + t.city : ' online') + '.' : ''), bio: d.bio || '', offers: [], progs: [], creds: d.education ? [['Formação', d.education, 'Declarada pelo treinador', 0]] : [], where: where, map: '', reviews: d.reviews || [] };
+          pitch: d.pitch || (t.spec ? first + ' atende ' + t.spec + (t.city ? ' em ' + t.city : ' online') + '.' : ''), bio: d.bio || '', offers: [], realOffers: (d.offers && d.offers.length ? d.offers : (live[id] && live[id].headlineOffers) || []).slice(0, 12), progs: [], creds: d.education ? [['Formação', d.education, 'Declarada pelo treinador', 0]] : [], where: where, map: '', reviews: d.reviews || [] };
       }
       return { id: id, name: t.name, first: first, photo: t.photo, ini: t.ini, role: t.spec || 'Treinador', city: t.city || (t.onl ? 'Atende online' : 'Local não informado'), formats: fm, lang: '',
         avail: 'importado', imported: true, collected: t.pub || '', cref: 'na', avg: '', n: 0, ext: d.externalHandle || t.ext || '', crumb: { sport: LABEL[t.sports[0]] || '', slug: (t.raw || [])[0] || '', city: t.pres ? t.city : '' },
@@ -367,6 +367,8 @@
   function whereSaved(page, root) {
     if (document.documentElement.classList.contains('demo') || !ACCT.area()) return;
     var key = (location.hash || '').slice(1).split('-')[1] || '';
+    // endereço de uma tela de exemplo que, no produto, abre a tela real no lugar: o aviso da tela de exemplo não vale
+    if (window.__DEMO_ONLY && window.__DEMO_ONLY[page] && window.__DEMO_ONLY[page][key]) { var old0 = root.querySelector('#conteudo .c99-onde'); if (old0) old0.parentNode.removeChild(old0); return; }
     var txt = page === 'treinador' && LOCALTXT[key] ? LOCALTXT[key] : (LOCAL[page] && LOCAL[page][key] ? ['Salvo só neste aparelho', 'O que você cria ou muda aqui ainda não vai para o servidor: não aparece em outro aparelho e some se você limpar o navegador.'] : null);
     // a biblioteca (rotinas, exercícios, formulários, pastas) fica na conta: a tela diz o estado real da gravação
     var inLib = page === 'treinador' && LIBKEYS[key] && window.LIB && window.LIB.active();

@@ -67,5 +67,10 @@ srv.estado = { ok: true, real: true, conta: true, cobrancas: true, repasses: tru
 srv.recv = [{ order_id: 'O1', gross_cents: 20000, provider_fee_cents: 838, platform_fee_cents: 1000, net_cents: 18162, refunded_cents: 0, status: 'em_liberacao', available_on: '2026-12-12T00:00:00Z', updated_at: '2026-11-12T12:00:00Z' }];
 await tr.reload({ waitUntil: 'load' }); await tr.waitForTimeout(1500); await tr.evaluate(() => NAV.go('treinador', { s: 'recebimentosreal' }, null)); await tr.waitForTimeout(1500); t = await txt(tr);
 console.log('  ativo com um pagamento:', /Recebimento ativo: alunos podem pagar pelo app/.test(t), /Cobranças de verdade/.test(t), /R\$ 200,00 pago pelo aluno/.test(t), /Comissão 99coach R\$ 10,00 · tarifa do Stripe R\$ 8,38 · líquido R\$ 181,62/.test(t), /Em liberação/i.test(t), !/Ativar recebimento/.test(t));
+// endereço antigo de recebimentos (#treinador-recebimentos) abre a tela real, sem o aviso da tela de exemplo nem "ainda não está disponível"
+await tr.evaluate(() => NAV.go('treinador', { s: 'recebimentos' }, null)); await tr.waitForTimeout(1500); t = await txt(tr);
+const nota = await tr.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+{ const r = [/Recebimento ativo: alunos podem pagar pelo app/.test(t), !/Nenhuma venda é processada pela 99coach/.test(t), !/Esta parte ainda não está disponível/.test(nota)];
+  console.log('  endereço antigo abre a tela real sem aviso velho:', ...r); if (r.includes(false)) process.exitCode = 1; }
 console.log('errs', al.errs, al2.errs, tr.errs);
 await b.close();
