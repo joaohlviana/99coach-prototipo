@@ -23,12 +23,13 @@ for (const pg of ['/sou-treinador', '/buscar', '/cidade/sao-paulo-sp', '/ajuda/f
   ok(pg + ' pesa até 600 KB (' + r.kb + ' KB)', r.kb <= 600, r.kb);
   if (r.hero) ok(pg + ' usa a foto menor do topo no celular', /-m\.webp/.test(r.hero), r.hero);
 }
-// com app: o app chega (o aviso de baixar junto continua valendo) e a página cabe em 1,5 MB
+// com app: o app chega (o aviso de baixar junto continua valendo) e a página cabe em 900 KB
 for (const pg of ['/', '/treinadores/crossfit']) {
   const r = await mede(pg);
   ok(pg + ' baixa o app', r.pedidos.some((u) => /\/shell\/app\.js/.test(u)), null);
   ok(pg + ' não baixa telas de outras áreas na chegada', !r.pedidos.some((u) => /\/shell\/(area|tpl)-/.test(u)), r.pedidos.filter((u) => /\/shell\/(area|tpl)-/.test(u)));
-  ok(pg + ' pesa até 1500 KB (' + r.kb + ' KB)', r.kb <= 1500, r.kb);
+  ok(pg + ' pesa até 900 KB (' + r.kb + ' KB)', r.kb <= 900, r.kb);
+  if (pg === '/') ok('início no celular não baixa a foto grande do topo', !r.pedidos.some((u) => /570416df9063df47\.webp/.test(u)), null);
 }
 // o pacote inicial do app não cresce sem ninguém ver: código até 540 KB e telas até 320 KB (sem compressão)
 for (const [arq, teto] of [['/shell/app.js', 540], ['/shell/templates.html', 320]]) { const kb = Math.round((await (await fetch(BASE + arq)).arrayBuffer()).byteLength / 1024); ok(arq + ' até ' + teto + ' KB (' + kb + ' KB)', kb <= teto, kb); }

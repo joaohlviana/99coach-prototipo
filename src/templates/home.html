@@ -47,7 +47,7 @@
       <!-- Só para quem já é aluno: uma linha compacta -->
       <sc-if value="{{showLink}}" hint-placeholder-val="{{ false }}">
       <section class="vfm-linkrow" aria-labelledby="vfm-lk">
-        <span class="av av--md"><img src="@@IMG:272071ea45b1ee18@@" alt=""></span>
+        <span class="av av--md"><img loading="lazy" decoding="async" src="@@IMG:272071ea45b1ee18@@" alt=""></span>
         <div><span id="vfm-lk" class="label">{{linkTitle}}</span><b>{{lk.coach}}</b><small>{{lk.today}}</small></div>
         <button type="button" class="btn btn--primary btn--sm" onClick="{{lk.go}}">Abrir</button>
         <sc-if value="{{twoLinks}}" hint-placeholder-val="{{ false }}"><div class="seg seg--sm vfm-seg" role="tablist" aria-label="Escolha o acompanhamento"><sc-for list="{{linkTabs}}" as="l" hint-placeholder-count="2"><button type="button" role="tab" class="{{l.cls}}" aria-selected="{{l.on}}" onClick="{{l.pick}}">{{l.coach}}</button></sc-for></div></sc-if>
@@ -98,7 +98,7 @@
         <div class="vfm-head"><h2 id="vfm-s" class="vfm-title">Serviços em {{cityShortTitle}}</h2><button type="button" class="vfm-more" onClick="{{seeAllSvc}}">Ver {{mSvcN}}<i class="ic ic--sm i-chev-r" aria-hidden="true"></i></button></div>
         <div class="vf-track vfm-t76 no-sb"><sc-for list="{{svcs}}" as="v" hint-placeholder-count="8">
           <button type="button" class="vfm-svc" onClick="{{v.open}}">
-            <span class="vfm-svc__m"><img src="{{v.cover}}" alt=""><span class="tag tag--white">{{v.kind}}</span></span>
+            <span class="vfm-svc__m"><img loading="lazy" decoding="async" src="{{v.cover}}" alt=""><span class="tag tag--white">{{v.kind}}</span></span>
             <span class="vfm-svc__b"><b class="vfm-name2">{{v.coach}}</b><span class="vfm-meta vfm-clamp">{{v.title}}</span><span class="vfm-svc__f"><span class="vfm-pricel"><b>{{v.price}}</b> {{v.unit}}</span><span class="vfm-small">{{v.rate}}</span></span></span>
           </button></sc-for></div>
       </section>
@@ -112,7 +112,7 @@
         <sc-if value="{{pEmpty}}" hint-placeholder-val="{{ false }}"><div class="vfm-card vfm-empty"><i class="ic ic--sm i-book" aria-hidden="true"></i><b>Ainda não há programas de {{sportLabel}}</b></div></sc-if>
         <sc-if value="{{pHas}}" hint-placeholder-val="{{ true }}">
         <div class="vf-track vfm-t62 no-sb"><sc-for list="{{plist4}}" as="p" hint-placeholder-count="4">
-          <button type="button" class="pc vfm-pc" onClick="{{p.open}}"><img src="{{p.cover}}" alt="">
+          <button type="button" class="pc vfm-pc" onClick="{{p.open}}"><img loading="lazy" decoding="async" src="{{p.cover}}" alt="">
             <span class="pc__top"><span class="pc__tags"><span class="tag tag--glass">{{p.weeks}}</span><span class="tag tag--glass">{{p.level}}</span></span></span>
             <span class="pc__body"><span class="pc__title">{{p.title}}</span><span class="pc__coach">{{p.coach}}</span><span class="pc__foot"><span class="pc__price">Compra única<b>{{p.price}}</b></span></span></span>
           </button></sc-for></div>
@@ -122,7 +122,7 @@
       <!-- Explore os esportes -->
       <section class="vfm-sec" aria-labelledby="vfm-e">
         <div class="vfm-head"><h2 id="vfm-e" class="vfm-title">Explore os esportes</h2><button type="button" class="vfm-more" onClick="{{openSports}}">Ver todos<i class="ic ic--sm i-chev-r" aria-hidden="true"></i></button></div>
-        <div class="vf-track vfm-t44 no-sb"><sc-for list="{{sportTiles}}" as="e" hint-placeholder-count="6"><a class="st vfm-st" href="{{e.href}}" data-spa="1" style="{{e.tint}}" onClick="{{e.go}}"><img src="{{e.img}}" alt=""><span><b>{{e.label}}</b><small>{{e.sub}}</small></span></a></sc-for></div>
+        <div class="vf-track vfm-t44 no-sb"><sc-for list="{{sportTiles}}" as="e" hint-placeholder-count="6"><a class="st vfm-st" href="{{e.href}}" data-spa="1" style="{{e.tint}}" onClick="{{e.go}}"><img loading="lazy" decoding="async" src="{{e.img}}" alt=""><span><b>{{e.label}}</b><small>{{e.sub}}</small></span></a></sc-for></div>
       </section>
 
       <!-- Como funciona -->
@@ -138,7 +138,7 @@
       <!-- Guias -->
       <section class="vfm-sec" aria-labelledby="vfm-g">
         <div class="vfm-head"><h2 id="vfm-g" class="vfm-title">Guias para começar bem</h2><button type="button" class="vfm-more" onClick="{{seeGuides}}">Ver tudo<i class="ic ic--sm i-chev-r" aria-hidden="true"></i></button></div>
-        <div class="vf-track vfm-t76 no-sb"><sc-for list="{{guides}}" as="g" hint-placeholder-count="3"><button type="button" class="vfm-guide" onClick="{{g.go}}"><img src="{{g.img}}" alt=""><span class="label">{{g.kind}}</span><b>{{g.title}}</b></button></sc-for></div>
+        <div class="vf-track vfm-t76 no-sb"><sc-for list="{{guides}}" as="g" hint-placeholder-count="3"><button type="button" class="vfm-guide" onClick="{{g.go}}"><img loading="lazy" decoding="async" src="{{g.img}}" alt=""><span class="label">{{g.kind}}</span><b>{{g.title}}</b></button></sc-for></div>
       </section>
 
       <!-- Para treinadores: card tinta com um CTA -->
@@ -201,7 +201,7 @@
     <sc-if value="{{showRecent}}" hint-placeholder-val="{{ true }}">
       <div class="v4-row v4-row--between" style="margin-top: 16px"><span class="label">Vistos recentemente</span><span class="badge badge--warn">Variante condicional · depende da política de histórico</span></div>
       <div class="v4-recent">
-        <sc-for list="{{recent}}" as="r" hint-placeholder-count="2"><button type="button" class="lrow" style="text-align: left; cursor: pointer" onClick="{{r.open}}"><span class="av av--md"><img src="{{r.photo}}" alt=""></span><span class="lrow__t"><b>{{r.name}}</b><span>{{r.when}}</span></span></button></sc-for>
+        <sc-for list="{{recent}}" as="r" hint-placeholder-count="2"><button type="button" class="lrow" style="text-align: left; cursor: pointer" onClick="{{r.open}}"><span class="av av--md"><img loading="lazy" decoding="async" src="{{r.photo}}" alt=""></span><span class="lrow__t"><b>{{r.name}}</b><span>{{r.when}}</span></span></button></sc-for>
         <button type="button" class="btn btn--ghost btn--sm" onClick="{{clearRecent}}">Limpar vistos</button>
       </div>
     </sc-if>
@@ -211,7 +211,7 @@
   <!-- Hero B do DS: título D1, busca (Busca/Barra G16), leitura de treino sobre a foto, barra de esportes -->
   <sc-if value="{{showHero}}" hint-placeholder-val="{{ true }}">
   <section class="{{heroCls}}" aria-labelledby="v4-h1">
-    <div class="v4-hero__img"><img src="@@IMG:570416df9063df47@@" alt="Atleta em arrancada com a fita vermelha da marca"></div>
+    <div class="v4-hero__img"><img loading="lazy" decoding="async" src="@@IMG:570416df9063df47@@" alt="Atleta em arrancada com a fita vermelha da marca"></div>
     <div class="wrap v4-hero__in">
       <span class="eyebrow">99Coach · marketplace de treinadores</span>
       <h1 id="v4-h1" class="d1">{{h1a}} <span>{{h1b}}</span></h1>
@@ -234,7 +234,7 @@
   <sc-if value="{{showLink}}" hint-placeholder-val="{{ true }}">
   <section class="wrap vf-top" aria-labelledby="vf-link-t">
     <div class="card vf-strip">
-      <span class="av av--md"><img src="{{lk.photo}}" alt="Foto de perfil de {{lk.coach}}"></span>
+      <span class="av av--md"><img loading="lazy" decoding="async" src="{{lk.photo}}" alt="Foto de perfil de {{lk.coach}}"></span>
       <div class="vf-strip__t"><span id="vf-link-t" class="label">{{linkTitle}}</span><p><b>{{lk.coach}}</b> · {{lk.today}} · {{lk.week}}</p></div>
       <sc-if value="{{twoLinks}}" hint-placeholder-val="{{ false }}"><div class="seg seg--sm seg--fit" role="tablist" aria-label="Escolha o acompanhamento"><sc-for list="{{linkTabs}}" as="l" hint-placeholder-count="2"><button type="button" role="tab" class="{{l.cls}}" style="border: 0" aria-selected="{{l.on}}" onClick="{{l.pick}}">{{l.coach}}</button></sc-for></div></sc-if>
       <button type="button" class="btn btn--primary btn--sm" onClick="{{lk.go}}">Abrir acompanhamento</button>
@@ -244,7 +244,7 @@
   <sc-if value="{{showPending}}" hint-placeholder-val="{{ false }}">
   <section class="wrap vf-top" aria-labelledby="vf-ped-t">
     <div class="card vf-strip">
-      <span class="av av--md"><img src="{{pedPhoto}}" alt=""></span>
+      <span class="av av--md"><img loading="lazy" decoding="async" src="{{pedPhoto}}" alt=""></span>
       <div class="vf-strip__t"><span class="{{pedCls}}">{{pedStatus}}</span><p id="vf-ped-t"><b>{{pedTitle}}</b> · {{pedText}}</p></div>
       <button type="button" class="btn btn--primary btn--sm" onClick="{{openPedido}}">{{pedCta}}</button>
     </div>
@@ -291,7 +291,7 @@
   <!-- Serviços em Londrina -->
   <section class="wrap vf-sec" aria-labelledby="vf-s-t">
     <div class="sec-head"><div><h2 id="vf-s-t" class="sec-title sec-title--nonum">Serviços em {{cityShortTitle}}</h2><p class="sec-sub">Escolhidos pela sua busca recente; ninguém paga para aparecer aqui.</p></div><button type="button" class="link-arrow" onClick="{{seeAllSvc}}">Ver todos os serviços<i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></button></div>
-    <div class="vf-g4"><sc-for list="{{svcs}}" as="v" hint-placeholder-count="8"><button type="button" class="vf-svc" onClick="{{v.open}}"><span class="vf-svc__m"><img src="{{v.cover}}" alt=""><span class="tag tag--white svc__kind">{{v.kind}}</span></span><span class="vf-svc__b"><span class="vf-svc__who"><span class="av av--xs"><sc-if value="{{v.hasAv}}" hint-placeholder-val="{{ true }}"><img src="{{v.av}}" alt=""></sc-if><sc-if value="{{v.noAv}}" hint-placeholder-val="{{ false }}">{{v.ini}}</sc-if></span><b>{{v.coach}}</b></span><span class="svc__title">{{v.title}}</span><span class="vf-svc__r">{{v.rate}}</span><span class="svc__price"><b>{{v.price}}</b> <span>{{v.unit}}</span></span></span></button></sc-for></div>
+    <div class="vf-g4"><sc-for list="{{svcs}}" as="v" hint-placeholder-count="8"><button type="button" class="vf-svc" onClick="{{v.open}}"><span class="vf-svc__m"><img loading="lazy" decoding="async" src="{{v.cover}}" alt=""><span class="tag tag--white svc__kind">{{v.kind}}</span></span><span class="vf-svc__b"><span class="vf-svc__who"><span class="av av--xs"><sc-if value="{{v.hasAv}}" hint-placeholder-val="{{ true }}"><img loading="lazy" decoding="async" src="{{v.av}}" alt=""></sc-if><sc-if value="{{v.noAv}}" hint-placeholder-val="{{ false }}">{{v.ini}}</sc-if></span><b>{{v.coach}}</b></span><span class="svc__title">{{v.title}}</span><span class="vf-svc__r">{{v.rate}}</span><span class="svc__price"><b>{{v.price}}</b> <span>{{v.unit}}</span></span></span></button></sc-for></div>
   </section>
 
   <!-- Programas prontos (Card/Programa .pc) -->
@@ -304,7 +304,7 @@
     <sc-if value="{{pEmpty}}" hint-placeholder-val="{{ false }}"><div class="card empty"><i class="ic  i-book" aria-hidden="true"></i><b>Ainda não há programas de {{sportLabel}} publicados</b><span>Os treinadores acima podem montar um treino sob medida.</span></div></sc-if>
     <sc-if value="{{pHas}}" hint-placeholder-val="{{ true }}">
       <div class="vf-g4"><sc-for list="{{plist4}}" as="p" hint-placeholder-count="4">
-        <button type="button" class="pc vf-pc" onClick="{{p.open}}"><img src="{{p.cover}}" alt="">
+        <button type="button" class="pc vf-pc" onClick="{{p.open}}"><img loading="lazy" decoding="async" src="{{p.cover}}" alt="">
           <span class="pc__top"><span class="pc__tags"><span class="tag tag--glass">{{p.weeks}}</span><span class="tag tag--glass">{{p.level}}</span></span></span>
           <span class="pc__body"><span class="pc__title">{{p.title}}</span><span class="pc__coach">{{p.coach}}</span>
             <span class="pc__foot"><span class="pc__price">Compra única<b>{{p.price}}</b></span><span class="btn btn--white btn--sm">Ver programa</span></span></span>
@@ -315,7 +315,7 @@
   <!-- Explore os esportes -->
   <section class="wrap vf-sec" aria-labelledby="vf-e-t">
     <div class="sec-head"><div><h2 id="vf-e-t" class="sec-title sec-title--nonum">Explore os esportes</h2></div><button type="button" class="link-arrow" onClick="{{openSports}}">Ver todas as modalidades<i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></button></div>
-    <div class="vf-g6"><sc-for list="{{sportTiles}}" as="e" hint-placeholder-count="6"><a class="st vf-st" href="{{e.href}}" data-spa="1" style="{{e.tint}}" onClick="{{e.go}}"><img src="{{e.img}}" alt=""><span><b>{{e.label}}</b><small>{{e.sub}}</small></span><span class="st__go" aria-hidden="true"><i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></span></a></sc-for></div>
+    <div class="vf-g6"><sc-for list="{{sportTiles}}" as="e" hint-placeholder-count="6"><a class="st vf-st" href="{{e.href}}" data-spa="1" style="{{e.tint}}" onClick="{{e.go}}"><img loading="lazy" decoding="async" src="{{e.img}}" alt=""><span><b>{{e.label}}</b><small>{{e.sub}}</small></span><span class="st__go" aria-hidden="true"><i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></span></a></sc-for></div>
   </section>
 
   <!-- Como funciona -->
@@ -331,7 +331,7 @@
   <!-- Guias para começar bem -->
   <section class="wrap vf-sec" aria-labelledby="vf-gd-t">
     <div class="sec-head"><div><h2 id="vf-gd-t" class="sec-title sec-title--nonum">Guias para começar bem</h2></div><button type="button" class="link-arrow" onClick="{{seeGuides}}">Ver guias<i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></button></div>
-    <div class="vf-g3"><sc-for list="{{guides}}" as="g" hint-placeholder-count="3"><button type="button" class="vf-guide" onClick="{{g.go}}"><img src="{{g.img}}" alt=""><span class="label">{{g.kind}}</span><b>{{g.title}}</b></button></sc-for></div>
+    <div class="vf-g3"><sc-for list="{{guides}}" as="g" hint-placeholder-count="3"><button type="button" class="vf-guide" onClick="{{g.go}}"><img loading="lazy" decoding="async" src="{{g.img}}" alt=""><span class="label">{{g.kind}}</span><b>{{g.title}}</b></button></sc-for></div>
   </section>
 
   <!-- Para treinadores -->
@@ -401,9 +401,9 @@
             <sc-if value="{{sxHasPl}}" hint-placeholder-val="{{ false }}"><div class="sx-sec"><span class="label">Lugares</span></div><sc-for list="{{sxPl}}" as="m" hint-placeholder-count="1"><button type="button" class="sx-row" role="option" onClick="{{m.go}}"><span class="sx-sq"><i class="ic ic--sm i-pin" aria-hidden="true"></i></span><span class="sx-t"><b><span>{{m.pre}}<mark class="sx-mark">{{m.mk}}</mark>{{m.post}}</span></b><span>{{m.sub}}</span></span><span></span><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for></sc-if>
             <sc-if value="{{sxHasSp}}" hint-placeholder-val="{{ true }}"><div class="sx-sec"><span class="label">Modalidades</span></div><sc-for list="{{sxSp}}" as="m" hint-placeholder-count="1"><button type="button" class="sx-row" role="option" onClick="{{m.go}}"><span class="sx-sq"><img src="{{m.icon}}" alt="" class="sx-spi"></span><span class="sx-t"><b><span>{{m.pre}}<mark class="sx-mark">{{m.mk}}</mark>{{m.post}}</span></b><span>{{m.sub}}</span></span><span></span><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for></sc-if>
             <sc-if value="{{sxHasTr}}" hint-placeholder-val="{{ true }}"><div class="sx-sec"><span class="label">Treinadores</span></div></sc-if><sc-for list="{{sxTr}}" as="r" hint-placeholder-count="4"><button type="button" class="sx-row" role="option" onClick="{{r.go}}"><sc-if value="{{r.hasImg}}" hint-placeholder-val="{{ true }}"><img class="sx-av" src="{{r.img}}" alt=""></sc-if><sc-if value="{{r.noImg}}" hint-placeholder-val="{{ false }}"><span class="sx-ini">{{r.ini}}</span></sc-if><span class="sx-t"><b><span>{{r.name}}</span><sc-if value="{{r.verified}}" hint-placeholder-val="{{ true }}"><svg class="verified" viewBox="0 0 24 24" role="img" aria-label="CREF verificado"><path fill="#2563EB" d="M12 1.5l2.3 1.9 3-.3 1 2.8 2.6 1.5-.7 2.9.7 2.9-2.6 1.5-1 2.8-3-.3L12 22.5l-2.3-1.9-3 .3-1-2.8L3.1 16.5l.7-2.9-.7-2.9L5.7 9.2l1-2.8 3 .3z"/><path d="M16.2 9.3l-4.9 4.9-2.6-2.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if></b><span>{{r.pre}}<mark class="sx-mark">{{r.mk}}</mark>{{r.post}}</span><sc-if value="{{r.hasTag}}" hint-placeholder-val="{{ true }}"><span style="margin-top: 4px"><span class="tag">{{r.tag}}</span></span></sc-if></span><sc-if value="{{r.hasCity}}" hint-placeholder-val="{{ true }}"><span class="sx-r"><i class="ic ic--sm i-pin" aria-hidden="true"></i>{{r.city}}</span></sc-if><sc-if value="{{r.noCity}}" hint-placeholder-val="{{ false }}"><span></span></sc-if><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for>
-            <sc-if value="{{sxCrossRows}}" hint-placeholder-val="{{ true }}"><div class="sx-sec"><span class="label">Programas</span></div></sc-if><sc-for list="{{sxPr1}}" as="p" hint-placeholder-count="1"><button type="button" class="sx-row" role="option" onClick="{{p.go}}"><img class="sx-cov" src="{{p.cover}}" alt=""><span class="sx-t"><b><span>{{p.pre}}<mark class="sx-mark">{{p.mk}}</mark>{{p.post}}</span></b><span>{{p.sub}}</span></span><span class="sx-r"><b>{{p.price}}</b>pagamento único</span><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for>
+            <sc-if value="{{sxCrossRows}}" hint-placeholder-val="{{ true }}"><div class="sx-sec"><span class="label">Programas</span></div></sc-if><sc-for list="{{sxPr1}}" as="p" hint-placeholder-count="1"><button type="button" class="sx-row" role="option" onClick="{{p.go}}"><img loading="lazy" decoding="async" class="sx-cov" src="{{p.cover}}" alt=""><span class="sx-t"><b><span>{{p.pre}}<mark class="sx-mark">{{p.mk}}</mark>{{p.post}}</span></b><span>{{p.sub}}</span></span><span class="sx-r"><b>{{p.price}}</b>pagamento único</span><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for>
           </sc-if>
-          <sc-if value="{{sxTabP}}" hint-placeholder-val="{{ false }}"><sc-if value="{{sxCrossRows}}" hint-placeholder-val="{{ true }}"><div class="sx-sec"><span class="label">Programas de CrossFit · acesso por 12 meses</span></div></sc-if><sc-for list="{{sxPr}}" as="p" hint-placeholder-count="3"><button type="button" class="sx-row" role="option" onClick="{{p.go}}"><img class="sx-cov" src="{{p.cover}}" alt=""><span class="sx-t"><b><span>{{p.pre}}<mark class="sx-mark">{{p.mk}}</mark>{{p.post}}</span></b><span>{{p.sub}}</span></span><span class="sx-r"><b>{{p.price}}</b>pagamento único</span><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for></sc-if>
+          <sc-if value="{{sxTabP}}" hint-placeholder-val="{{ false }}"><sc-if value="{{sxCrossRows}}" hint-placeholder-val="{{ true }}"><div class="sx-sec"><span class="label">Programas de CrossFit · acesso por 12 meses</span></div></sc-if><sc-for list="{{sxPr}}" as="p" hint-placeholder-count="3"><button type="button" class="sx-row" role="option" onClick="{{p.go}}"><img loading="lazy" decoding="async" class="sx-cov" src="{{p.cover}}" alt=""><span class="sx-t"><b><span>{{p.pre}}<mark class="sx-mark">{{p.mk}}</mark>{{p.post}}</span></b><span>{{p.sub}}</span></span><span class="sx-r"><b>{{p.price}}</b>pagamento único</span><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for></sc-if>
           <sc-if value="{{sxTabE}}" hint-placeholder-val="{{ false }}"><div class="sx-sec"><span class="label">Esportes</span></div><sc-for list="{{sxSp}}" as="m" hint-placeholder-count="1"><button type="button" class="sx-row" role="option" onClick="{{m.go}}"><span class="sx-sq"><img src="{{m.icon}}" alt="" class="sx-spi"></span><span class="sx-t"><b><span>{{m.pre}}<mark class="sx-mark">{{m.mk}}</mark>{{m.post}}</span></b><span>{{m.sub}}</span></span><span></span><i class="ic ic--sm sx-chev i-chev-r" aria-hidden="true"></i></button></sc-for><sc-if value="{{sxNoSp}}" hint-placeholder-val="{{ false }}"><p class="sx-note">Nenhuma modalidade com esse nome.</p></sc-if><p class="sx-note">Só aparecem modalidades com treinadores publicados.</p></sc-if>
           <div class="sx-foot"><span>{{sxCount}}</span><button type="button" class="sx-all" onClick="{{sxAll}}">{{sxAllLabel}}<i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></button></div>
           <button type="button" class="btn btn--primary btn--lg btn--block sx-mcta" onClick="{{sxAll}}">{{sxMcta}}</button>
