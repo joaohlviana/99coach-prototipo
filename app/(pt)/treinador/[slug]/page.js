@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import Shell, { Cartao } from '../../../../components/Shell.js';
 import Visita from '../../../../components/Visita.js';
 import Programas from '../../../../components/Programas.js';
-import { lugarMundo, chaveCidadeMundo, treinador, esportesDe, lista, slug as slugify, curta, SITE, publicadoAgora, treinadorAgora, servicoDe, cidadeUF, caber, resumo, nomeLimpo } from '../../../../lib/catalogo.js';
+import { miniDe, lugarMundo, chaveCidadeMundo, treinador, esportesDe, lista, slug as slugify, curta, SITE, publicadoAgora, treinadorAgora, servicoDe, cidadeUF, caber, resumo, nomeLimpo } from '../../../../lib/catalogo.js';
 import { versoes } from '../../../../lib/rotas.js';
 
 export const revalidate = 300;
@@ -65,7 +65,7 @@ export default async function Page({ params }) {
         {principal && cid ? <> › <a href={'/treinadores/' + principal.slug + '/' + cid}>{t.city}</a></> : null} › <span>{t.name}</span>
       </nav>
       <section className="ssr-hero ssr-perfil">
-        {t.photo ? <img className="ssr-foto" src={t.photo} alt={'Foto de ' + t.name} width="88" height="88" fetchPriority="high" /> : <span className="ssr-av ssr-av--lg" aria-hidden="true">{t.ini || t.name.slice(0, 1)}</span>}
+        {t.photo ? <img className="ssr-foto" src={miniDe(t.photo)} data-orig={t.photo} alt={'Foto de ' + t.name} width="88" height="88" fetchPriority="high" /> : <span className="ssr-av ssr-av--lg" aria-hidden="true">{t.ini || t.name.slice(0, 1)}</span>}
         <div>
           <h1>{t.name}</h1>
           {t.spec ? <p>{t.spec}</p> : null}

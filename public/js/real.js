@@ -20,6 +20,8 @@
   var FOTOS = 'https://rycaxboqkkiopjdecgld.supabase.co/storage/v1/object/public/trainer-photos/';
   // caminho antigo (sem a pasta) e novo (com a pasta) apontam para o mesmo lugar
   function foto(v) { return !v ? '' : (/^https?:/.test(v) ? v : FOTOS + (v.indexOf('legado/') === 0 ? v : 'legado/' + v)); }
+  // miniatura (até 400 px) para listas e cartões: mesma foto, em mini/<caminho>; o perfil usa a original
+  function mini(u) { return u && u.indexOf(FOTOS) === 0 && u.indexOf(FOTOS + 'mini/') !== 0 ? FOTOS + 'mini/' + u.slice(FOTOS.length) : (u || ''); }
   function norm(r) {
     // linha compacta (amostra / sync) ou item da API
     if (Array.isArray(r)) return { id: r[0], name: r[1], ini: r[2], photo: foto(r[3]), ext: r[10] || '', spec: r[4] || '', raw: r[5] || [], pais: r[11] || '', city: r[11] ? (r[12] || '') : (r[6] || ''), /* fora do Brasil: "Cidade, País" */ pres: (r[7] || '').indexOf('p') >= 0, onl: (r[7] || '').indexOf('o') >= 0, pub: r[8] || '', own: !!r[9] && r[9] !== 'importado' };
@@ -30,7 +32,7 @@
   function setItems(rows) {
     lastRows = rows;
     items = []; byId = {}; cache = {};
-    (rows || []).forEach(function (r) { var t = norm(r); if (!t.id || byId[t.id] || HID[t.id]) return; t.sports = ui(t.raw); byId[t.id] = t; items.push(t); if (t.photo) (window.__IMG = window.__IMG || {})[t.photo] = t.photo; });
+    (rows || []).forEach(function (r) { var t = norm(r); if (!t.id || byId[t.id] || HID[t.id]) return; t.sports = ui(t.raw); t.mini = mini(t.photo); byId[t.id] = t; items.push(t); if (t.photo) { (window.__IMG = window.__IMG || {})[t.photo] = t.photo; window.__IMG[t.mini] = t.mini; } });
   }
   // a amostra embutida só vale na demonstração; no produto a lista espera o catálogo de verdade (a tela mostra esqueletos)
   setItems(document.documentElement.classList.contains('demo') ? (window.__REAL || []) : []);
@@ -56,7 +58,7 @@
       if (cache.home && cache.homeKey === key) return cache.home;
       cache.homeKey = key;
       return (cache.home = (mine ? [mine] : []).concat(items.map(function (t) {
-        return { id: t.id, name: t.name, spec: t.spec, city: t.city, pres: t.pres && !!t.city, onl: t.onl, pais: t.pais || '', sports: t.sports, photo: t.photo || null, ini: t.ini, rating: null, n: 0, ver: false, imp: true,
+        return { id: t.id, name: t.name, spec: t.spec, city: t.city, pres: t.pres && !!t.city, onl: t.onl, pais: t.pais || '', sports: t.sports, photo: t.mini || t.photo || null, ini: t.ini, rating: null, n: 0, ver: false, imp: true,
           cref: 'Perfil importado: credencial não confirmada', av: 'unknown', avLong: 'Não informada', more: 0 };
       })));
     },
@@ -65,7 +67,7 @@
       var me = byId[id]; if (!me) return [];
       var sp = me.sports[0], a = [], b2 = [];
       for (var i = 0; i < items.length && a.length < (max || 4); i++) { var t = items[i]; if (t.id === id || (sp && t.sports.indexOf(sp) < 0)) continue; if (me.city && t.city === me.city) a.push(t); else if (b2.length < (max || 4)) b2.push(t); }
-      return a.concat(b2).slice(0, max || 4).map(function (t) { return { id: t.id, name: t.name, spec: t.spec, city: t.city, photo: t.photo, ini: t.ini, sport: LABEL[t.sports[0]] || '' }; });
+      return a.concat(b2).slice(0, max || 4).map(function (t) { return { id: t.id, name: t.name, spec: t.spec, city: t.city, photo: t.mini || t.photo, ini: t.ini, sport: LABEL[t.sports[0]] || '' }; });
     },
     // quantos treinadores por esporte (id do app)
     sportCounts: function () {
@@ -78,7 +80,7 @@
       if (!items.length) return null;
       return cache.esp || (cache.esp = items.map(function (t, i) {
         var f = []; if (t.pres && t.city) f.push('Presencial'); if (t.onl) f.push('Online'); /* sem formato informado: não inferimos 'online' */
-        return { id: t.id, name: t.name, ph: t.photo, ini: t.ini, spec: t.spec, mods: t.sports.map(function (s) { return LABEL[s]; }), city: t.city, area: '', fmts: f, langs: t.pais ? [] : ['português'], pais: t.pais || '', avail: '', ad: '', imported: true, rating: '', reviews: 0,
+        return { id: t.id, name: t.name, ph: t.mini || t.photo, ini: t.ini, spec: t.spec, mods: t.sports.map(function (s) { return LABEL[s]; }), city: t.city, area: '', fmts: f, langs: t.pais ? [] : ['português'], pais: t.pais || '', avail: '', ad: '', imported: true, rating: '', reviews: 0,
           pub: t.pub, rank: i + 1, pos: [12 + (i * 37) % 76, 14 + (i * 53) % 70], trust: [['Perfil importado · não confirmado pelo profissional', 'imp']] };
       }));
     },
@@ -482,7 +484,8 @@
   document.addEventListener('error', function (e) {
     var el = e.target; if (!el || el.tagName !== 'IMG') return;
     var src = el.getAttribute('src') || '', hit = false;
-    items.forEach(function (t) { if (t.photo && t.photo === src) { t.photo = ''; hit = true; } });
+    // miniatura que ainda não existe: troca pela foto original; a original que não carrega volta para as iniciais
+    items.forEach(function (t) { if (t.mini && t.mini === src && t.mini !== t.photo) { t.mini = t.photo; hit = true; } else if (t.photo && t.photo === src) { t.photo = ''; t.mini = ''; hit = true; } });
     if (hit) { cache = {}; rerender(); }
   }, true);
 
