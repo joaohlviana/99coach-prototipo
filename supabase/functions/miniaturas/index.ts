@@ -8,7 +8,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { decode, Image } from "https://deno.land/x/imagescript@1.3.0/mod.ts";
 
 const BUCKET = "trainer-photos";
-const LADO = 400, QUALIDADE = 72, POR_CHAMADA = 5, PRAZO_MS = 12_000;
+// poucas fotos por chamada: a função tem limite de processamento, e uma foto pesada derruba a chamada inteira
+const LADO = 400, QUALIDADE = 72, POR_CHAMADA = 3, PRAZO_MS = 12_000, MAX_BYTES = 3_000_000;
 
 // orientação gravada pela câmera (EXIF): 1 normal, 3 de cabeça para baixo, 6 e 8 deitada. Sem isso a miniatura sai deitada.
 export function orientacao(b: Uint8Array): number {
@@ -75,7 +76,7 @@ Deno.serve(async (req: Request) => {
       const d = await sb.storage.from(BUCKET).download(nome);
       if (d.error || !d.data) throw new Error(d.error?.message ?? "sem arquivo");
       const buf = new Uint8Array(await d.data.arrayBuffer());
-      if (buf.byteLength < 200 || buf.byteLength > 8_000_000) throw new Error("tamanho inválido");
+      if (buf.byteLength < 200 || buf.byteLength > MAX_BYTES) throw new Error("tamanho fora do limite: " + buf.byteLength);
       const m = await miniatura(buf);
       const up = await sb.storage.from(BUCKET).upload("mini/" + nome, m.jpg, { contentType: "image/jpeg", upsert: true, cacheControl: "31536000" });
       if (up.error) throw new Error(up.error.message);

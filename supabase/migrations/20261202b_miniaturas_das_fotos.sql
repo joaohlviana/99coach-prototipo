@@ -54,3 +54,32 @@ create or replace function public.mini_pendentes(p_limit integer default 5, p_sa
 $$;
 revoke all on function public.mini_pendentes(integer, integer) from public, anon, authenticated;
 grant execute on function public.mini_pendentes(integer, integer) to service_role;
+
+-- foto que derruba a função (pesada demais): depois de 3 tentativas sai da fila, para não travar as vizinhas
+alter table private.mini_reserva add column if not exists tentativas integer not null default 1;
+
+create or replace function public.mini_pendentes(p_limit integer default 3, p_salto integer default 0) returns setof text language sql security definer set search_path = '' volatile as $$
+  with c as (
+    select o.name from storage.objects o
+     where o.bucket_id = 'trainer-photos' and o.name not like 'mini/%'
+       and not exists (select 1 from storage.objects m where m.bucket_id = 'trainer-photos' and m.name = 'mini/' || o.name)
+       and not exists (select 1 from private.mini_falhas f where f.name = o.name)
+       and not exists (select 1 from private.mini_reserva r where r.name = o.name and (r.at > now() - interval '10 minutes' or r.tentativas >= 3))
+     order by o.name offset greatest(0, least(coalesce(p_salto, 0), 500)) limit greatest(1, least(coalesce(p_limit, 3), 20))
+  ), ins as (
+    insert into private.mini_reserva (name) select name from c
+    on conflict (name) do update set at = now(), tentativas = private.mini_reserva.tentativas + 1 where private.mini_reserva.at <= now() - interval '10 minutes'
+    returning name
+  )
+  select name from ins;
+$$;
+revoke all on function public.mini_pendentes(integer, integer) from public, anon, authenticated;
+grant execute on function public.mini_pendentes(integer, integer) to service_role;
+
+-- 20 chamadas por minuto, 3 fotos cada
+select cron.schedule('miniaturas-das-fotos', '* * * * *', $$
+  select net.http_post(url := 'https://rycaxboqkkiopjdecgld.supabase.co/functions/v1/miniaturas',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-mini-token', (select token from private.mini_cfg)),
+    body := jsonb_build_object('salto', k * 3), timeout_milliseconds := 40000)
+  from generate_series(0, 19) k
+$$);
