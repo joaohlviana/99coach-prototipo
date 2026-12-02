@@ -190,7 +190,8 @@
         if (pro && sub.periodoAte) lines.push(sub.cancelaNoFim ? 'Renovação desligada: o Pro vale até ' + d2(sub.periodoAte) + ' e depois a conta volta ao Essencial. Seus alunos continuam.' : (sub.status === 'trialing' ? '' : 'Próxima cobrança em ' + d2(sub.periodoAte) + '.'));
       }
       return {
-        loading: !ui.cap, fail: !!ui.cap && !cap, ok: !!cap,
+        loading: !ui.cap || (!cap && !sub), fail: !!ui.cap && !cap && !!sub && sub.motivo !== 'sem_perfil_de_treinador', ok: !!cap,
+        semPerfil: !!ui.cap && !cap && !!sub && sub.motivo === 'sem_perfil_de_treinador', goPerfil: function () { GO('@onboarding', { flow: 'treinador' }); },
         plan: pro ? 'Pro' : 'Essencial', price: pro ? (subOk && sub.ciclo === 'year' ? 'R$ 990 por ano' : 'R$ 99 por mês') : 'Sem mensalidade',
         badge: subOk && sub.status && pro ? (ST[sub.status] || sub.status) : '', hasBadge: !!(subOk && sub.status && pro),
         rows: cap ? [

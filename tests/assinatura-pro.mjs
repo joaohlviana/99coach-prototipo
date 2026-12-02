@@ -15,6 +15,7 @@ await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', async (route) => {
     if (bd.acao === 'pro_cancelar') { state = Object.assign({}, state, { cancelaNoFim: true }); return j(state); }
     return j({ ok: false, motivo: 'stripe_recusou', detalhe: 'teste' });
   }
+  if (path === 'rpc/my_capacity' && state.motivo === 'sem_perfil_de_treinador') return j([]);
   if (path === 'rpc/my_capacity') return j([state.plano === 'pro' ? { plan: 'pro', limit: 50, used: 1, held: 0, free: 49 } : { plan: 'essencial', limit: 3, used: 1, held: 1, free: 1 }]);
   if (path === 'profiles') return j([{ id: 'tr', roles: ['treinador'] }]);
   if (path === 'trainers') return j([{ id: 'T1' }]);
@@ -41,5 +42,8 @@ await press(/^Cancelar renovação$/);
 for (const h of await p.$$('.mod-sheet button')) { if ((await h.textContent()).trim() === 'Cancelar renovação') { await h.click(); break; } }
 await p.waitForTimeout(900); t = await T();
 console.log('4 cancelado no fim do período:', /Renovação desligada: o Pro vale até 14\/12\/2026/.test(t), /Religar renovação/.test(t), calls.includes('pro_cancelar'));
+state = { ok: false, motivo: 'sem_perfil_de_treinador' };
+t = await abrir();
+console.log('5 conta sem perfil de treinador:', /Complete seu cadastro de treinador/.test(t), /Completar cadastro/.test(t), '| sem erro de consulta:', !/Não deu para consultar/.test(t));
 console.log('errs', errs);
 await b.close();
