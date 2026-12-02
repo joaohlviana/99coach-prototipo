@@ -26,7 +26,7 @@ export default async function Artigo({ params }) {
         <section className="ssr-hero">
           <h1>{a.title}</h1>
           <p>{a.lead}</p>
-          <p><small>{CATS[a.cat] || ''} · Versão vigente de {a.version} · Brasil</small></p>
+          <p><small>{CATS[a.cat] || ''} · Versão vigente de {a.version} · {a.mercado || 'Brasil'}</small></p>
         </section>
         {a.sections.map((s) => <section key={s.id} id={s.id} aria-labelledby={'h-' + s.id}><h2 id={'h-' + s.id}>{s.h}</h2><p>{s.body}</p></section>)}
         {a.links && a.links.length ? <section aria-labelledby="h-links"><h2 id="h-links">Veja também</h2><ul className="ssr-chips">{a.links.map((l) => <li key={l[0]}><a href={destino(l[1])}>{l[0]}</a></li>)}</ul></section> : null}

@@ -38058,5 +38058,57 @@
  "Formação": {
   "en": "Education",
   "es": "Formación"
+ },
+ "Treinadores de fora do Brasil": {
+  "en": "Coaches outside Brazil",
+  "es": "Entrenadores de fuera de Brasil"
+ },
+ "O que vale para quem mora em outro país e atende alunos pela 99Coach.": {
+  "en": "What applies if you live in another country and coach clients through 99Coach.",
+  "es": "Lo que vale para quien vive en otro país y atiende alumnos por 99Coach."
+ },
+ "Quem pode ter perfil": {
+  "en": "Who can have a profile",
+  "es": "Quién puede tener perfil"
+ },
+ "Plano grátis": {
+  "en": "Free plan",
+  "es": "Plan gratis"
+ },
+ "Preços": {
+  "en": "Prices",
+  "es": "Precios"
+ },
+ "Como receber": {
+  "en": "Getting paid",
+  "es": "Cómo cobrar"
+ },
+ "Treinadores de qualquer país. O cadastro não pede CPF nem CREF: no passo da cidade, toque em \"Atendo fora do Brasil\" e escolha seu país e sua cidade.": {
+  "en": "Coaches from any country. Sign-up does not ask for a CPF or CREF: at the city step, tap \"I coach outside Brazil\" and choose your country and city.",
+  "es": "Entrenadores de cualquier país. El registro no pide CPF ni CREF: en el paso de la ciudad, toca \"Atiendo fuera de Brasil\" y elige tu país y tu ciudad."
+ },
+ "Você escreve sua formação no cadastro e ela aparece no perfil como declarada por você. O registro conferido existe só para o CREF, do Brasil.": {
+  "en": "You write your education at sign-up and it appears on your profile as declared by you. Verified registration exists only for CREF, the Brazilian licence.",
+  "es": "Escribes tu formación en el registro y aparece en el perfil como declarada por ti. El registro verificado existe solo para el CREF, de Brasil."
+ },
+ "O plano Essencial é grátis, sem assinatura obrigatória. Seu perfil recebe pedidos de alunos e você acompanha até 3 alunos ativos ao mesmo tempo. O plano Pro é opcional.": {
+  "en": "The Essential plan is free, with no mandatory subscription. Your profile receives requests from clients and you can coach up to 3 active clients at a time. The Pro plan is optional.",
+  "es": "El plan Esencial es gratis, sin suscripción obligatoria. Tu perfil recibe solicitudes de alumnos y puedes acompañar hasta 3 alumnos activos a la vez. El plan Pro es opcional."
+ },
+ "Você define o preço de cada serviço: por sessão, por aula, por mês ou por pacote fechado de aulas. Os preços aparecem em reais.": {
+  "en": "You set the price of each service: per session, per class, per month or per fixed package of classes. Prices are shown in Brazilian reais.",
+  "es": "Tú defines el precio de cada servicio: por sesión, por clase, por mes o por paquete cerrado de clases. Los precios se muestran en reales."
+ },
+ "Receber pelo app exige uma conta de recebimento aberta no Brasil. Quem atende de outro país combina o pagamento direto com o aluno.": {
+  "en": "Getting paid through the app requires a payout account opened in Brazil. If you coach from another country, you arrange payment directly with the client.",
+  "es": "Cobrar por la app exige una cuenta de cobro abierta en Brasil. Quien atiende desde otro país acuerda el pago directamente con el alumno."
+ },
+ "A 99Coach fica com 5% do que o aluno paga pelo app.": {
+  "en": "99Coach keeps 5% of what the client pays through the app.",
+  "es": "99Coach se queda con el 5% de lo que el alumno paga por la app."
+ },
+ "Para treinadores · Versão de 02/12/2026": {
+  "en": "For coaches · Version of 02/12/2026",
+  "es": "Para entrenadores · Versión del 02/12/2026"
  }
 }

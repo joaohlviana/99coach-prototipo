@@ -36,6 +36,15 @@
         { id: 'oferta', h: 'Publicar oferta', body: 'Toda oferta mostra preço, ciclo e política de cancelamento antes da compra.' },
         { id: 'recebimentos', h: 'Recebimentos', body: 'Valores e datas de repasse aparecem em Recebimentos, conforme o plano contratado.' }
       ], links: [] },
+    { id: 'fora', cat: 'treinadores', mercado: 'Todos os países', title: 'Treinadores de fora do Brasil', version: '02/12/2026', lead: 'O que vale para quem mora em outro país e atende alunos pela 99Coach.',
+      sections: [
+        { id: 'quem', h: 'Quem pode ter perfil', body: 'Treinadores de qualquer país. O cadastro não pede CPF nem CREF: no passo da cidade, toque em "Atendo fora do Brasil" e escolha seu país e sua cidade.' },
+        { id: 'formacao', h: 'Formação', body: 'Você escreve sua formação no cadastro e ela aparece no perfil como declarada por você. O registro conferido existe só para o CREF, do Brasil.' },
+        { id: 'plano', h: 'Plano grátis', body: 'O plano Essencial é grátis, sem assinatura obrigatória. Seu perfil recebe pedidos de alunos e você acompanha até 3 alunos ativos ao mesmo tempo. O plano Pro é opcional.' },
+        { id: 'precos', h: 'Preços', body: 'Você define o preço de cada serviço: por sessão, por aula, por mês ou por pacote fechado de aulas. Os preços aparecem em reais.' },
+        { id: 'pagamento', h: 'Como receber', body: 'Receber pelo app exige uma conta de recebimento aberta no Brasil. Quem atende de outro país combina o pagamento direto com o aluno.' },
+        { id: 'comissao', h: 'Comissão', body: 'A 99Coach fica com 5% do que o aluno paga pelo app.' }
+      ], links: [] },
     { id: 'comofunciona', cat: 'institucional', title: 'Como funciona a 99Coach', version: '01/09/2026', lead: 'A 99Coach liga alunos e treinadores de CrossFit, musculação, corrida e outras modalidades.',
       sections: [
         { id: 'alunos', h: 'Para alunos', body: 'Você compara perfis, conversa antes de contratar e acompanha os treinos no app.' },
@@ -177,7 +186,7 @@
         list: list, hasList: list.length > 0, noList: list.length === 0, count: U.plural(list.length, 'artigo', 'artigos'),
         qLabel: q,
         // artigo
-        art: { title: art.title, version: 'Versão vigente de ' + art.version + ' · Brasil', lead: art.lead, cat: CATN[art.cat], ver: art.version },
+        art: { title: art.title, version: 'Versão vigente de ' + art.version + ' · ' + (art.mercado || 'Brasil'), mercado: art.mercado || 'Brasil', lead: art.lead, cat: CATN[art.cat], ver: art.version },
         sections: sections, artLinks: artLinks, hasArtLinks: artLinks.length > 0,
         langs: LANGS.map(function (l) { var on = l[0] === lang; return { label: l[1], cls: 'seg__it' + (on ? ' is-on' : ''), on: String(on), pick: function () { ctx.setUi({ lang: l[0] }); } }; }),
         langName: lang === 'pt' ? 'Português' : 'Português (tradução indisponível)',

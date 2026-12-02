@@ -785,7 +785,7 @@
                   <ol class="p2-toc"><sc-for list="{{v.sections}}" as="s" hint-placeholder-count="3"><li><button type="button" class="{{s.rowCls}}" aria-current="{{s.cur}}" onClick="{{s.pick}}">{{s.h}}</button></li></sc-for></ol>
                 </section>
                 <section class="card onb-sec" aria-label="Esta informação se aplica a"><h2 class="onb-h2">Esta informação se aplica a</h2>
-                  <div class="kv"><div class="kv__r"><span>Mercado</span><b>Brasil</b></div><div class="kv__r"><span>Versão vigente</span><b>{{v.art.ver}}</b></div><div class="kv__r"><span>Idioma</span><b>{{v.langName}}</b></div></div>
+                  <div class="kv"><div class="kv__r"><span>Mercado</span><b>{{v.art.mercado}}</b></div><div class="kv__r"><span>Versão vigente</span><b>{{v.art.ver}}</b></div><div class="kv__r"><span>Idioma</span><b>{{v.langName}}</b></div></div>
                   <div class="seg seg--sm" role="group" aria-label="Idioma do artigo"><sc-for list="{{v.langs}}" as="l" hint-placeholder-count="3"><button type="button" class="{{l.cls}}" aria-pressed="{{l.on}}" onClick="{{l.pick}}">{{l.label}}</button></sc-for></div>
                 </section>
               </aside>
