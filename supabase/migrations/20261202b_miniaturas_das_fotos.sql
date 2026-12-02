@@ -83,3 +83,17 @@ select cron.schedule('miniaturas-das-fotos', '* * * * *', $$
     body := jsonb_build_object('salto', k * 3), timeout_milliseconds := 40000)
   from generate_series(0, 19) k
 $$);
+
+-- custo: o agendador só chama a função enquanto houver foto sem miniatura. Depois do lote, nenhuma chamada
+-- (as chamadas de função contam na cota do plano); uma foto nova volta a acionar o lote no minuto seguinte.
+select cron.schedule('miniaturas-das-fotos', '* * * * *', $$
+  select net.http_post(url := 'https://rycaxboqkkiopjdecgld.supabase.co/functions/v1/miniaturas',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-mini-token', (select token from private.mini_cfg)),
+    body := jsonb_build_object('salto', k * 3), timeout_milliseconds := 40000)
+  from generate_series(0, 19) k
+  where exists (select 1 from storage.objects o
+                 where o.bucket_id = 'trainer-photos' and o.name not like 'mini/%'
+                   and not exists (select 1 from storage.objects m where m.bucket_id = 'trainer-photos' and m.name = 'mini/' || o.name)
+                   and not exists (select 1 from private.mini_falhas f where f.name = o.name)
+                   and not exists (select 1 from private.mini_reserva r where r.name = o.name and r.tentativas >= 3))
+$$);
