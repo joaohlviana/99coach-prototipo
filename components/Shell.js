@@ -50,10 +50,10 @@ export function Rodape() {
   );
 }
 
-// enquanto o app não liga, a versão do servidor fica escondida (sem troca de tela visível); continua no HTML para
+// enquanto o app não liga, a versão do servidor fica na tela (só a página inicial troca por uma cópia do topo); continua no HTML para
 // leitores e buscadores e volta a aparecer se o app falhar ou passar de 6 s
-export function EsperaApp({ espera }) {
-  return <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('app-wait');" + (espera ? "d.classList.add('tem-espera');" : "") + "setTimeout(function(){if(!d.classList.contains('app-on'))d.classList.add('app-off')},6000)})();" }} />;
+export function EsperaApp({ espera, oculta }) {
+  return <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('app-wait');" + (espera ? "d.classList.add('tem-espera');" : "") + (oculta ? "d.classList.add('app-oculta');" : "") + "setTimeout(function(){if(!d.classList.contains('app-on'))d.classList.add('app-off')},6000)})();" }} />;
 }
 // o app interativo monta no #app (o React não mexe no que estiver dentro). Em inglês e espanhol, o mesmo app,
 // com window.__LANG: o carregador baixa o dicionário do idioma e traduz as telas (public/next-loader.js).
@@ -83,12 +83,12 @@ export function MontaApp({ route, espera, lang }) {
 }
 
 // soServidor: página que fica só com o HTML do servidor (leve, sem carregar o app); os links levam às páginas interativas
-export default function Shell({ route, children, soServidor, espera, onde }) {
+export default function Shell({ route, children, soServidor, espera, onde, oculta }) {
   return (
     <>
-      {/* com o app a caminho, a versão do servidor fica escondida (sem troca de tela visível); continua no HTML para
+      {/* com o app a caminho, a versão do servidor fica na tela (na página inicial, uma cópia do topo); continua no HTML para
           leitores e buscadores e volta a aparecer se o app falhar ou passar de 6 s */}
-      {soServidor ? null : <EsperaApp espera={espera} />}
+      {soServidor ? null : <EsperaApp espera={espera} oculta={oculta} />}
       {/* conteúdo do servidor: fica visível até o app ligar e continua no HTML para leitores e buscadores */}
       <div id="ssr" className={soServidor ? "ssr ssr--solo" : "ssr"}>
         {/* foto que não carrega some e ficam as iniciais (sem ícone de imagem quebrada) */}

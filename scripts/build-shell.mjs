@@ -9,7 +9,8 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const tpl = read('src/index.template.html');
 const order = JSON.parse(read('src/templates/order.json'));
 // áreas com conta (treinador, aluno, operação) viram pacotes à parte: quem só busca treinador não baixa esse código nem essas telas
-const AREAS = ['treinador', 'aluno', 'operacao'];
+// 'publico' são as telas públicas secundárias (ajuda, meus dados, salvos, pedir acompanhamento, administração)
+const AREAS = ['treinador', 'aluno', 'operacao', 'publico'];
 const tplOf = (n) => `<template id="tpl-${n}">${read(`src/templates/${n}.html`).trim()}</template>`;
 const templates = order.filter((n) => !AREAS.includes(n)).map(tplOf).join('\n');
 const bar = (tpl.match(/<nav class="pv-bar"[\s\S]*?<\/nav>/) || [''])[0];

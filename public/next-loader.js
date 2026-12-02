@@ -141,7 +141,7 @@
   }).then(function () { return dic.then(function (d) { if (d) traduzir(d); }); }).then(function () { return add('/shell/app.js' + V); }).then(function () {
     document.documentElement.classList.add('app-on');
     // no primeiro toque ou rolagem, as folhas das outras telas públicas começam a baixar: a troca de tela fica imediata
-    var fired = false, warm = function () { if (fired) return; fired = true; ['home', 'esporte', 'perfil', 'onboarding', 'publico', 'servico'].forEach(function (n) { var l = document.getElementById('css-' + n); if (l && !l.getAttribute('href') && l.getAttribute('data-href')) l.href = l.getAttribute('data-href'); }); };
+    var fired = false, warm = function () { if (fired) return; fired = true; try { ['/shell/tpl-publico.html', '/shell/area-publico.js'].forEach(function (u) { var k = document.createElement('link'); k.rel = 'prefetch'; k.href = u + V; document.head.appendChild(k); }); } catch (_) { } ['home', 'esporte', 'perfil', 'onboarding', 'publico', 'servico'].forEach(function (n) { var l = document.getElementById('css-' + n); if (l && !l.getAttribute('href') && l.getAttribute('data-href')) l.href = l.getAttribute('data-href'); }); };
     ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, warm, { once: true, passive: true, capture: true }); });
   }).catch(function () { document.documentElement.classList.add('app-off'); });
 })();

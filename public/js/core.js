@@ -56,7 +56,7 @@
   // ---------- navegação ----------
   var DIRECT = { home: 1, esporte: 1, perfil: 1, servico: 1, onboarding: 1, telas: 1 };
   // carrega sob demanda o pacote de uma área com conta (no modo de desenvolvimento os scripts já vêm todos)
-  var AREA_LAZY = { treinador: 1, aluno: 1, operacao: 1 }, areaP = {};
+  var AREA_LAZY = { treinador: 1, aluno: 1, operacao: 1, publico: 1 }, areaP = {};
   window.__areaReady = function (page) { return !AREA_LAZY[page] || !window.__NEXT || areaP[page] === true; };
   window.__needArea = function (page) {
     if (window.__areaReady(page)) return Promise.resolve();
@@ -81,6 +81,10 @@
     if (!document.documentElement.classList.contains('demo') && /^(IA\d|H15$)/.test(target || '')) return NOTICE('A assistência de IA está desligada até ser configurada e avaliada. Todo o trabalho manual continua disponível.');
     if (target && target.charAt(0) === '@') { var pg = target.slice(1); return window.NAV.go(pg, params, null); }
     if (DIRECT[target]) return window.NAV.go(target, params, null);
+    // tela ainda desconhecida: primeiro o pacote das telas públicas (pequeno e o destino mais comum de quem não tem conta aberta)
+    if (target && target.charAt(0) !== '@' && !byId[target] && !DIRECT[target] && window.__NEXT && !window.__areaReady('publico')) {
+      return window.__needArea('publico').then(function () { GO(target, params); }, function () { NOTICE('Sem conexão. Tente de novo.'); });
+    }
     // tela de uma área ainda não carregada: baixa as áreas e tenta de novo
     if (target && target.charAt(0) !== '@' && !byId[target] && !DIRECT[target] && window.__NEXT && Object.keys(AREA_LAZY).some(function (a) { return !window.__areaReady(a); })) {
       return Promise.all(Object.keys(AREA_LAZY).map(window.__needArea)).then(function () { GO(target, params); }, function () { NOTICE('Sem conexão. Tente de novo.'); });

@@ -27,8 +27,18 @@ for (const pg of ['/sou-treinador', '/buscar', '/cidade/sao-paulo-sp', '/ajuda/f
 for (const pg of ['/', '/treinadores/crossfit']) {
   const r = await mede(pg);
   ok(pg + ' baixa o app', r.pedidos.some((u) => /\/shell\/app\.js/.test(u)), null);
+  ok(pg + ' não baixa telas de outras áreas na chegada', !r.pedidos.some((u) => /\/shell\/(area|tpl)-/.test(u)), r.pedidos.filter((u) => /\/shell\/(area|tpl)-/.test(u)));
   ok(pg + ' pesa até 1500 KB (' + r.kb + ' KB)', r.kb <= 1500, r.kb);
 }
+// o pacote inicial do app não cresce sem ninguém ver: código até 540 KB e telas até 320 KB (sem compressão)
+for (const [arq, teto] of [['/shell/app.js', 540], ['/shell/templates.html', 320]]) { const kb = Math.round((await (await fetch(BASE + arq)).arrayBuffer()).byteLength / 1024); ok(arq + ' até ' + teto + ' KB (' + kb + ' KB)', kb <= teto, kb); }
+// o conteúdo do servidor aparece antes de o app chegar (esporte e perfil), e não fica escondido
+{ const ctx = await b.newContext(devices['Pixel 5']); await ctx.route('**/shell/app.js*', () => {}); const p = await ctx.newPage();
+  await p.goto(BASE + '/treinadores/crossfit', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1200);
+  ok('esporte: o título do servidor está visível enquanto o app não chega', await p.evaluate(() => { const h = document.querySelector('#ssr h1'); return !!h && getComputedStyle(h).visibility === 'visible' && h.getBoundingClientRect().height > 0; }), null);
+  await p.goto(BASE + '/app', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(800);
+  ok('/app: sem conteúdo de visitante enquanto a área abre', await p.evaluate(() => getComputedStyle(document.getElementById('ssr')).visibility === 'hidden'), null);
+  await ctx.close(); }
 const html = await (await fetch(BASE + '/treinadores/crossfit')).text();
 ok('página com app avisa o navegador para baixar o app junto', /<link rel="preload" href="\/shell\/app\.js[^>]*as="script"/.test(html), null);
 console.log(falhas ? falhas + ' FALHAS' : 'tudo certo');
