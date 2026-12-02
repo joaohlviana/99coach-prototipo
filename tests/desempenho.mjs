@@ -40,6 +40,11 @@ for (const [arq, teto] of [['/shell/app.js', 540], ['/shell/templates.html', 320
   await p.goto(BASE + '/app', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(800);
   ok('/app: sem conteúdo de visitante enquanto a área abre', await p.evaluate(() => getComputedStyle(document.getElementById('ssr')).visibility === 'hidden'), null);
   await ctx.close(); }
+// dicionário de idioma com versão no endereço fica guardado no navegador; sem versão, continua curto
+{ const cc = async (u) => (await fetch(BASE + u)).headers.get('cache-control') || '';
+  ok('dicionário com versão: um ano no navegador', /immutable/.test(await cc('/data/i18n-en.json?v=abc')), await cc('/data/i18n-en.json?v=abc'));
+  ok('dicionário sem versão: cache curto', !/immutable/.test(await cc('/data/i18n-en.json')), await cc('/data/i18n-en.json'));
+  ok('catálogo: cache curto', !/immutable/.test(await cc('/data/versao-catalogo.txt')), await cc('/data/versao-catalogo.txt')); }
 const html = await (await fetch(BASE + '/treinadores/crossfit')).text();
 ok('página com app avisa o navegador para baixar o app junto', /<link rel="preload" href="\/shell\/app\.js[^>]*as="script"/.test(html), null);
 console.log(falhas ? falhas + ' FALHAS' : 'tudo certo');

@@ -48,6 +48,8 @@ const config = {
       { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/css/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }] },
       { source: '/data/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=300, stale-while-revalidate=86400' }] },
+      // dicionários de idioma pedidos com a versão no endereço (?v=...): mudou o conteúdo, mudou o endereço; podem ficar um ano no navegador
+      { source: '/data/:arq(i18n-.*)', has: [{ type: 'query', key: 'v' }], headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/app', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }
     ];
   }
