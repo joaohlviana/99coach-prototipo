@@ -1,5 +1,6 @@
 // Orçamento de peso das páginas: as que ficam só com o HTML do servidor não podem baixar o app,
-// e nenhuma página pública pode passar do peso combinado. Mede o que trafega (comprimido), em tela de celular.
+// e nenhuma página pública pode passar do peso combinado. Mede o que o próprio site serve (comprimido), em tela de celular;
+// fotos de treinadores hospedadas fora não entram na conta.
 const { chromium, devices } = (await import('node:module')).createRequire('/')(process.env.PW);
 const BASE = 'http://localhost:5173';
 const b = await chromium.launch();
@@ -10,7 +11,8 @@ const mede = async (pg) => {
   const cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable');
   const url = {}, pedidos = []; let bytes = 0;
   cdp.on('Network.requestWillBeSent', (e) => { url[e.requestId] = e.request.url.replace(BASE, ''); });
-  cdp.on('Network.loadingFinished', (e) => { bytes += e.encodedDataLength; pedidos.push(url[e.requestId] || ''); });
+  // só conta o que o próprio site serve: fotos de treinadores vêm de outro endereço e variam de um dia para o outro
+  cdp.on('Network.loadingFinished', (e) => { const u = url[e.requestId] || ''; if (u.charAt(0) === '/') bytes += e.encodedDataLength; pedidos.push(u); });
   await p.goto(BASE + pg, { waitUntil: 'load' }); await p.waitForTimeout(2500);
   const hero = await p.evaluate(() => { const h = document.querySelector('.ssr--solo .ssr-hero'); return h ? getComputedStyle(h).backgroundImage : ''; });
   await ctx.close();
