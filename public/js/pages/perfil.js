@@ -170,7 +170,14 @@ class Component extends DCLogic {
     const barOn = !!A && !A.noBar && !st.sheet;
 
     // ---------- serviços e programas ----------
-    const offers = x.offers.concat(x.progs).map((id) => {
+    // serviços publicados por um treinador real: cartões só de leitura, com preço e unidade do banco
+    const UNID = { mes: ['/ mês', 'Recorrente mensal'], sessao: ['/ sessão', 'Por sessão'], aula: ['/ aula', 'Por aula'], pagamento_unico: ['/ pacote', 'Pacote · pagamento único'] };
+    const reais = (x.realOffers || []).map((o, i) => { const u = UNID[o.unit] || null, c = o.priceCents != null ? o.priceCents : null;
+      return { title: o.title || 'Acompanhamento', kind: u ? u[1] : 'Sob consulta', flowT: 'Sujeito a aceite', flowCls: 'badge badge--info badge--plain', hasFlow: true, inc: '', meta: '',
+        hasPrice: c != null, price: c != null ? 'R$ ' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) : '', unit: u ? u[0] : '', noPrice: c == null, priceNone: 'Sob consulta',
+        list: [], hasList: false, othIc: 'ic i-' + (o.unit === 'mes' ? 'calendar' : o.unit === 'pagamento_unico' ? 'tag' : 'dumbbell'), hasNote: false, note: '', cls: 'plan', on: 'false', isOn: false,
+        canPick: false, blocked: x.avail === 'nao', blockedText: 'Sem vagas no momento', blockedIc: 'ic ic--xs i-pause', blockedCls: 'badge badge--warn v4-bw', hasDetail: false, detail: () => {}, btn: '', btnCls: '', pick: () => {}, key: 'r' + i }; });
+    const offers = reais.concat(x.offers.concat(x.progs).map((id) => {
       const y = OF[id]; const on = st.offer === id;
       const r = { hasDetail: x.id === 'rafael' && !st.preview, detail: () => window.NAV.go('servico', { offer: id }, this), flowT: y.prog ? 'Compra única' : y.flow === 'pedido' ? 'Sujeito a aceite' : 'Contratação direta', flowCls: 'badge ' + (y.flow === 'pedido' ? 'badge--info badge--plain' : 'badge--ok badge--plain'), hasFlow: !!y.flow && y.flow !== 'consulta', title: y.title, kind: y.kind, inc: y.inc, meta: y.meta, hasPrice: !!y.price, price: y.price, unit: y.unit, noPrice: !y.price && !!y.unitNone, priceNone: y.unitNone || '', list: y.list || [], hasList: on && !!(y.list && y.list.length), btn: '', btnCls: '', pick: () => {}, othIc: 'ic i-' + (y.prog ? 'book' : y.flow === 'pedido' ? 'calendar' : y.unitNone ? 'clipboard' : 'dumbbell'), hasNote: !!y.note, note: y.note || '', cls: 'plan' + (on ? ' plan--pop' : ''), on: String(on), isOn: on, canPick: true, blocked: false, blockedText: '', blockedIc: 'ic ic--xs i-info', blockedCls: 'badge badge--plain' };
       if (x.avail === 'nao') { r.canPick = false; r.blocked = true; r.blockedText = 'Sem vagas no momento'; r.blockedIc = 'ic ic--xs i-pause'; r.blockedCls = 'badge badge--warn v4-bw'; }
@@ -178,7 +185,7 @@ class Component extends DCLogic {
       else if (st.bought === id) { r.canPick = false; r.blocked = true; r.blockedText = 'Comprado · acesso em preparação'; r.blockedIc = 'ic ic--xs i-check'; r.blockedCls = 'badge badge--ok v4-bw'; }
       else { r.btn = on ? 'Escolhido' : 'Escolher'; r.btnCls = 'btn btn--sm ' + (on ? 'btn--primary' : 'btn--outline'); r.pick = () => set({ offer: on ? null : id }); }
       return r;
-    });
+    }));
     const progs = x.progs.map((id) => { const y = OF[id]; const on = st.offer === id; return { title: y.title, inc: y.inc, facts: y.facts, tags: [x.role.replace(/^Treinadora? de /, '').split(' e ')[0], y.inc.split(' de ')[0]], coach: x.name, coachPhoto: x.photo, hasCoachPhoto: !!x.photo, line2: '12 meses de acesso · sem acompanhamento individual', img: B(y.img), price: y.price, unit: y.unit, cls: 'pc v4-pc' + (on ? ' v4-pc--on' : ''), on: String(on), isOn: on, canPick: st.bought !== id, bought: st.bought === id, btn: on ? 'Escolhido' : 'Escolher programa', btnCls: 'btn btn--sm ' + (on ? 'btn--brand' : 'btn--white'), pick: () => set({ offer: on ? null : id }) }; });
     const showPicker = x.id === 'rafael' && (!own || preview);
     const picker = all.map((id) => { const y = OF[id]; const on = st.offer === id; const mine = st.user === 'ana' && id === 'online'; const got = st.bought === id; return { title: y.title, label: y.label, sub: mine ? 'Seu acompanhamento · ativo' : got ? 'Comprado · acesso em preparação' : (y.pk || ''), on: String(on), cls: 'radio' + (on ? ' is-on' : ''), rowCls: 'vf-pick' + (on ? ' is-on' : ''), pick: () => set({ offer: id }) }; });

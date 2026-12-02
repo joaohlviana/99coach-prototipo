@@ -24,11 +24,11 @@ pedidos.length = 0;
 await p.goto('http://localhost:5173/treinadores/musculacao', { waitUntil: 'load' }); await p.waitForTimeout(2000);
 const l2 = pedidos.filter((u) => /trainers\?select=slug,name,initials/.test(u));
 console.log('4 nas listas só perfis de cadastro:', l2.length > 0 && l2.every((u) => /[?&]origin=eq\.cadastro/.test(u) && !/demonstracao/.test(u)));
-// 5. sem troca de tela: a versão do servidor nunca fica visível enquanto o app carrega
+// 5. enquanto o app carrega, a versão do servidor fica na tela (a pessoa já lê o perfil); quando o app liga, ela sai
 const p2 = await ctx.newPage(); const visto = [];
 await p2.addInitScript(() => { window.__vis = []; const tick = () => { const e = document.getElementById('ssr'); if (e) { const c = getComputedStyle(e); window.__vis.push(c.display !== 'none' && c.visibility !== 'hidden'); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 await p2.goto('http://localhost:5173/treinador/' + slug, { waitUntil: 'load' }); await p2.waitForTimeout(2000);
 const vis = await p2.evaluate(() => window.__vis);
-console.log('5 sem troca de tela ao carregar:', vis.length > 5, vis.every((v) => v === false), await p2.evaluate(() => document.documentElement.classList.contains('app-on')));
+console.log('5 servidor visível no começo e escondido depois que o app liga:', vis.length > 5, vis[0] === true, vis[vis.length - 1] === false, await p2.evaluate(() => document.documentElement.classList.contains('app-on')));
 console.log('errs', errs);
 await b.close();
