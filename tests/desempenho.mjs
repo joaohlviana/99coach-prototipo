@@ -48,6 +48,7 @@ for (const [arq, teto] of [['/shell/app.js', 540], ['/shell/templates.html', 320
   ok('dicionário sem versão: cache curto', !/immutable/.test(await cc('/data/i18n-en.json')), await cc('/data/i18n-en.json'));
   ok('catálogo: cache curto', !/immutable/.test(await cc('/data/versao-catalogo.txt')), await cc('/data/versao-catalogo.txt')); }
 const html = await (await fetch(BASE + '/treinadores/crossfit')).text();
+ok('conexão com o Supabase começa junto com a página', (html.match(/<link rel="preconnect" href="https:\/\/rycaxboqkkiopjdecgld\.supabase\.co"/g) || []).length === 2, null);
 ok('página com app avisa o navegador para baixar o app junto', /<link rel="preload" href="\/shell\/app\.js[^>]*as="script"/.test(html), null);
 console.log(falhas ? falhas + ' FALHAS' : 'tudo certo');
 await b.close();

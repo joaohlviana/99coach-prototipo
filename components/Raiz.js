@@ -26,6 +26,9 @@ export default function Raiz({ lang = 'pt-BR', children }) {
       <head>
         <base href="/" />
         <link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* fotos dos treinadores e dados vêm do Supabase: a conexão começa junto com a página (as fotos usam a conexão comum; os dados, a de CORS) */}
+        <link rel="preconnect" href="https://rycaxboqkkiopjdecgld.supabase.co" />
+        <link rel="preconnect" href="https://rycaxboqkkiopjdecgld.supabase.co" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: 'window.__V=' + JSON.stringify(pacote.v) + ';' }} />
         <link rel="stylesheet" href={'/shell/css/core.css' + V} />
         <link rel="stylesheet" id="css-adapt" href={'/shell/css/adapt.css' + V} />
