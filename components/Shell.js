@@ -72,9 +72,11 @@ export function MontaApp({ route, espera, lang }) {
       <div id="app" lang={lang || 'pt-BR'} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: espera || '' }} />
       <script dangerouslySetInnerHTML={{ __html: boot }} />
       {/* o app começa a baixar junto com a página: telas, dicionário e código em paralelo */}
-      <link rel="preload" href={'/shell/templates.html?v=' + pacote.v} as="fetch" crossOrigin="anonymous" />
-      {lang ? <link rel="preload" href={'/data/i18n-' + lang + '.json?v=' + pacote.v} as="fetch" crossOrigin="anonymous" /> : null}
-      <link rel="preload" href={'/shell/app.js?v=' + pacote.v} as="script" />
+      {/* escrito como HTML pronto: como <link> do React, o aviso subiria para o <head> de toda página, inclusive das que
+          não ligam o app (a página de "não encontrada" viaja junto com todas) e fariam o celular baixar o app à toa */}
+      <div hidden dangerouslySetInnerHTML={{ __html: '<link rel="preload" href="/shell/templates.html?v=' + pacote.v + '" as="fetch" crossorigin="anonymous">'
+        + (lang ? '<link rel="preload" href="/data/i18n-' + lang + '.json?v=' + pacote.v + '" as="fetch" crossorigin="anonymous">' : '')
+        + '<link rel="preload" href="/shell/app.js?v=' + pacote.v + '" as="script">' }} />
       <script src={'/next-loader.js?v=' + pacote.v} defer />
     </>
   );

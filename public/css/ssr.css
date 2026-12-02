@@ -67,6 +67,7 @@ html.app-on #ssr{display:none}
 .ssr--solo .ssr-top{position:sticky;top:0;z-index:5;background:var(--paper,#EFEDEA);margin:0 -16px;padding:12px 16px}
 .ssr-search{flex:1;max-width:440px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid rgba(18,18,20,.08);color:var(--text-3,#71717A);text-decoration:none;font-size:14px}
 .ssr--solo .ssr-hero{background:var(--ink,#121214) url(/img/570416df9063df47.webp) right center/cover no-repeat;background-blend-mode:luminosity;position:relative;overflow:hidden}
+@media (max-width:599px){.ssr--solo .ssr-hero{background-image:url(/img/570416df9063df47-m.webp)}}
 .ssr--solo .ssr-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,20,.95) 35%,rgba(18,18,20,.55));}
 .ssr--solo .ssr-hero>*{position:relative}
 .ssr-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
