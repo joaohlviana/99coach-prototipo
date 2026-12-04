@@ -2,7 +2,7 @@
 import { t as tr, esporteNome, especialidade } from '../lib/i18n.js';
 import { IDIOMA_LINKS } from '../lib/idiomaLinks.js';
 import { mapaCliente } from '../lib/rotas.js';
-import { esportes as listaEsportes, lugarMundo, SITE } from '../lib/catalogo.js';
+import { miniDe, esportes as listaEsportes, lugarMundo, SITE } from '../lib/catalogo.js';
 import { href as hr, abs, versoes } from '../lib/rotas.js';
 import { EsperaApp, MontaApp } from './Shell.js';
 
@@ -17,7 +17,7 @@ export default function ShellIdioma({ l, children, route }) {
     <>
     {route ? <EsperaApp /> : null}
     <div id="ssr" className={route ? 'ssr' : 'ssr ssr--solo'} lang={x.htmlLang}>
-      <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.lang=' + JSON.stringify(x.htmlLang) + ";document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.ssr-ph,.ssr-av,.ssr-perfil'))t.style.visibility='hidden'},true);" }} />
+      <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.lang=' + JSON.stringify(x.htmlLang) + ";document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;var o=t.getAttribute('data-orig');if(o&&t.getAttribute('src')!==o){t.removeAttribute('data-orig');t.src=o;return}if(t.closest&&t.closest('.ssr-ph,.ssr-av,.ssr-perfil'))t.style.visibility='hidden'},true);" }} />
       <a className="ssr-skip" href="#conteudo-ssr">{x.skip}</a>
       <header className="ssr-top">
         <a className="ssr-logo" href={hr(l, '/')} aria-label={'99coach, ' + x.home}><img src="/img/c994186ea30c1564.svg" alt="99coach" width="126" height="32" /></a>
@@ -63,7 +63,7 @@ export function CartaoIdioma({ l, t }) {
   const onde = [t.pres ? x.inPersonIn(t.city) : (t.pais ? x.inPersonIn(lugarMundo(t, l)) : ''), t.onl ? x.onlineCard : ''].filter(Boolean).join(' · ') || (t.city ? t.city : x.noPlace);
   return (
     <li className="ssr-card">
-      <a className="ssr-ph" href={hr(l, '/treinador/' + t.id)} tabIndex={-1} aria-hidden="true"><span>{t.ini || t.name.slice(0, 1)}</span>{t.photo ? <img src={t.photo} alt="" width="320" height="320" loading="lazy" decoding="async" /> : null}</a>
+      <a className="ssr-ph" href={hr(l, '/treinador/' + t.id)} tabIndex={-1} aria-hidden="true"><span>{t.ini || t.name.slice(0, 1)}</span>{t.photo ? <img src={miniDe(t.photo)} data-orig={t.photo} alt="" width="320" height="320" loading="lazy" decoding="async" /> : null}</a>
       <div><a href={hr(l, '/treinador/' + t.id)}><b>{t.name}</b></a>{t.spec ? (() => { const e = especialidade(l, t.spec, listaEsportes()); return <span lang={e.pt ? 'pt-BR' : undefined}>{e.txt}</span>; })() : null}<span>{onde}</span></div>
     </li>
   );

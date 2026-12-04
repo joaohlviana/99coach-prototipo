@@ -4,7 +4,7 @@
 import pacote from '../public/shell/version.json';
 import { IDIOMA_LINKS } from '../lib/idiomaLinks.js';
 import { mapaCliente, abs } from '../lib/rotas.js';
-import { esportes as listaEsportes, lugarMundo, SITE, totais, fraseTotais, fraseTotaisCurta } from '../lib/catalogo.js';
+import { esportes as listaEsportes, lugarMundo, SITE, totais, fraseTotais, fraseTotaisCurta, miniDe } from '../lib/catalogo.js';
 
 // onde: lugar da página (cidade ou estado) mostrado na busca do topo; a busca procura só nele
 export function Topo({ onde } = {}) {
@@ -92,7 +92,7 @@ export default function Shell({ route, children, soServidor, espera, onde, ocult
       {/* conteúdo do servidor: fica visível até o app ligar e continua no HTML para leitores e buscadores */}
       <div id="ssr" className={soServidor ? "ssr ssr--solo" : "ssr"}>
         {/* foto que não carrega some e ficam as iniciais (sem ícone de imagem quebrada) */}
-        <script dangerouslySetInnerHTML={{ __html: "document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.ssr-ph,.ssr-av,.ssr-perfil'))t.style.visibility='hidden'},true);" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;var o=t.getAttribute('data-orig');if(o&&t.getAttribute('src')!==o){t.removeAttribute('data-orig');t.src=o;return}if(t.closest&&t.closest('.ssr-ph,.ssr-av,.ssr-perfil'))t.style.visibility='hidden'},true);" }} />
         <a className="ssr-skip" href="#conteudo-ssr">Pular para o conteúdo</a>
         <Topo onde={onde} />
         <main id="conteudo-ssr">{children}</main>
@@ -115,7 +115,7 @@ export function Cartao({ t }) {
   const onde = [t.pres ? 'Presencial em ' + t.city : (t.pais ? 'Presencial em ' + lugarMundo(t, 'pt') : ''), t.onl ? 'Online' : ''].filter(Boolean).join(' · ') || (t.city ? t.city : '');
   return (
     <li className="ssr-card">
-      <a className="ssr-ph" href={'/treinador/' + t.id} tabIndex={-1} aria-hidden="true"><span>{t.ini || t.name.slice(0, 1)}</span>{t.photo ? <img src={t.photo} alt="" width="320" height="320" loading="lazy" decoding="async" /> : null}</a>
+      <a className="ssr-ph" href={'/treinador/' + t.id} tabIndex={-1} aria-hidden="true"><span>{t.ini || t.name.slice(0, 1)}</span>{t.photo ? <img src={miniDe(t.photo)} data-orig={t.photo} alt="" width="320" height="320" loading="lazy" decoding="async" /> : null}</a>
       <div>
         <a href={'/treinador/' + t.id}><b>{t.name}</b></a>
         {t.spec ? <span>{t.spec}</span> : null}
