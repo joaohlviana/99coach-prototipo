@@ -7,7 +7,7 @@ import { versoes } from '../../../../lib/rotas.js';
 import { cidadeMundo } from '../../../../lib/catalogo.js';
 import { CidadeMundo, metaCidadeMundo } from '../../../../components/PaginaCidadeMundo.js';
 
-export const revalidate = 3600;
+export const revalidate = 86400; // listas mudam pouco: 1 dia (cada regeneração é uma gravação paga na Vercel)
 export const dynamicParams = true;
 export async function generateStaticParams() { return []; }
 const POR_PAGINA = 36;

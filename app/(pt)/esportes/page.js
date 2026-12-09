@@ -2,7 +2,7 @@
 import Shell from '../../../components/Shell.js';
 import { esportes, lista, plural, SITE } from '../../../lib/catalogo.js';
 
-export const revalidate = 3600;
+export const revalidate = 86400; // listas mudam pouco: 1 dia (cada regeneração é uma gravação paga na Vercel)
 export const metadata = {
   title: 'Esportes e modalidades',
   description: 'Todas as modalidades com personal trainer e professores no 99coach: musculação, pilates, corrida, CrossFit, lutas e mais, presencial ou online.',
