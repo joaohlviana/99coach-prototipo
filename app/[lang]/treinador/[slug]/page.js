@@ -6,7 +6,7 @@ import { miniDe, esportes, lugarMundo, chaveCidadeMundo, treinador, esportesDe, 
 import { ok, t as tr, esporteNome, servico, servicoUm, especialidade } from '../../../../lib/i18n.js';
 import { href as hr, abs, versoes } from '../../../../lib/rotas.js';
 
-export const revalidate = 300;
+export const revalidate = 3600; // 1 h: perfil retirado sai em até 1 h; menos regravações de cache (custo na Vercel)
 export const dynamicParams = true;
 export async function generateStaticParams() { return []; }
 

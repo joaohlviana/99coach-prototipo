@@ -12,7 +12,10 @@ try {
   const total = Number((r.headers.get('content-range') || '').split('/')[1]);
   const ultimo = ((await r.json())[0] || {}).updated_at || '';
   if (!total || total < 100) throw new Error('contagem estranha: ' + total);
-  const marca = `${new Date().toISOString().slice(0, 10)} · ${total} perfis · última alteração ${ultimo.slice(0, 19)}`;
+  // semana (não o dia): sem mudança no banco, publica no máximo 1x por semana. Cada publicação zera o cache de todas as páginas
+  // e elas são regravadas conforme os robôs visitam (era a maior parte do custo na Vercel)
+  const d = new Date(); const semana = `${d.getUTCFullYear()}-s${String(Math.ceil((((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5) + new Date(Date.UTC(d.getUTCFullYear(), 0, 1)).getUTCDay() + 1) / 7)).padStart(2, '0')}`;
+  const marca = `${semana} · ${total} perfis · última alteração ${ultimo.slice(0, 19)}`;
   let antes = ''; try { antes = readFileSync(OUT, 'utf8').trim(); } catch (_) {}
   if (antes !== marca) writeFileSync(OUT, marca + '\n');
   console.log(antes === marca ? 'sem mudança: ' : 'mudou: ', marca);
