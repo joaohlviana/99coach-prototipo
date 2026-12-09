@@ -12,7 +12,8 @@ const mede = async (pg) => {
   const url = {}, pedidos = []; let bytes = 0;
   cdp.on('Network.requestWillBeSent', (e) => { url[e.requestId] = e.request.url.replace(BASE, ''); });
   // só conta o que o próprio site serve: fotos de treinadores vêm de outro endereço e variam de um dia para o outro
-  cdp.on('Network.loadingFinished', (e) => { const u = url[e.requestId] || ''; if (u.charAt(0) === '/') bytes += e.encodedDataLength; pedidos.push(u); });
+  // o catálogo inteiro é baixado de propósito alguns segundos depois de a página abrir; em máquina lenta ele cai dentro da medição, então fica de fora
+  cdp.on('Network.loadingFinished', (e) => { const u = url[e.requestId] || ''; if (u.charAt(0) === '/' && !/\/data\/treinadores\.json/.test(u)) bytes += e.encodedDataLength; pedidos.push(u); });
   await p.goto(BASE + pg, { waitUntil: 'load' }); await p.waitForTimeout(2500);
   const hero = await p.evaluate(() => { const h = document.querySelector('.ssr--solo .ssr-hero'); return h ? getComputedStyle(h).backgroundImage : ''; });
   await ctx.close();
