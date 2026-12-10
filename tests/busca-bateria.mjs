@@ -8,7 +8,7 @@ let falhas = 0, feitos = 0; const ok = (n, v, x) => { feitos++; if (!v) falhas++
 const CAT = JSON.parse(readFileSync(new URL('../public/data/treinadores.json', import.meta.url), 'utf8')).items;
 const sem = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const b = await chromium.launch();
-const novo = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h } }); await c.route('**/rycaxboqkkiopjdecgld.supabase.co/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' })); const p = await c.newPage(); p.on('pageerror', (e) => { falhas++; console.log('false erro na página :: ' + e.message.slice(0, 160)); }); return [c, p]; };
+const novo = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h } }); await c.route('**/rycaxboqkkiopjdecgld.supabase.co/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' })); const p = await c.newPage(); p.on('crash', () => console.log('!! a página do navegador caiu (provável falta de memória)')); p.on('pageerror', (e) => { falhas++; console.log('false erro na página :: ' + e.message.slice(0, 160)); }); return [c, p]; };
 const pronto = (p) => p.waitForFunction(() => window.REAL && window.REAL.status && window.REAL.status().inteiro, null, { timeout: 30000 });
 
 // ---------- 1. o que a busca sugere enquanto a pessoa digita (celular) ----------
@@ -97,6 +97,9 @@ await p.goto(B + '/', { waitUntil: 'load' }); await p.waitForFunction(() => wind
   await p.evaluate(() => { const e = [...document.querySelectorAll('#app .sx-row')].find((x) => /^\s*Paraná\s*Estado/.test(x.textContent) && x.offsetParent); e && e.click(); });
   await p.waitForFunction(() => /\/estado\/pr$/.test(location.pathname), null, { timeout: 10000 }).catch(() => {}); ok('escolher o estado abre /estado/pr', /\/estado\/pr$/.test(p.url()), p.url()); }
 // cidades vizinhas (até 40 km) aparecem como atalho na lista
+// página nova: a anterior já abriu dezenas de listas com o catálogo inteiro e, na máquina do CI, o navegador chegou a cair aqui por memória
+await c.close(); [c, p] = await novo(1400, 900);
+await p.goto(B + '/treinadores/musculacao', { waitUntil: 'load' }); await p.waitForFunction(() => window.REAL && window.REAL.ensure && window.NAV, null, { timeout: 20000 }); await p.evaluate(() => window.REAL.ensure()); await pronto(p);
 { await vai('Musculação', 'São Paulo, SP', 'Qualquer'); await p.waitForFunction(() => document.querySelector('.vfe-perto .chip'), null, { timeout: 15000 }).catch(() => {});
   const pt = await p.evaluate(() => [...document.querySelectorAll('.vfe-perto .chip')].map((x) => x.textContent.trim())); ok('São Paulo mostra cidades perto', pt.length >= 2 && pt.every((t) => /^.+ · \d+$/.test(t)) && !pt.some((t) => /^São Paulo ·/.test(t)), pt);
   const alvo = pt[0] ? pt[0].split(' · ') : ['', '0']; await p.evaluate(() => document.querySelector('.vfe-perto .chip').click()); await p.waitForTimeout(900); const r = await le();
