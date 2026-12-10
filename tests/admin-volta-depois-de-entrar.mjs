@@ -25,5 +25,21 @@ await p.fill('#onb-email', 'equipe@x.com'); await p.fill('#onb-senha', 'senha-fo
 t = await txt();
 ok('2 depois de entrar, volta para o painel', /publico-admin/.test(p.url()), /Administração/i.test(t), !/Você entrou/.test(t));
 ok('3 mostra o passo do app autenticador', /Verificação em duas etapas/i.test(t), /Cadastrar app autenticador/.test(t));
+// endereço curto /admin: sem login leva à tela de entrar e, depois, ao painel; com login vai direto
+const c2 = await b.newContext({ viewport: { width: 1280, height: 900 } });
+await c2.route('**/rycaxboqkkiopjdecgld.supabase.co/**', async (r) => { const u = r.request().url(); const j = (d) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(d) });
+  if (/\/auth\/v1\/token/.test(u)) return j({ access_token: 'tok', refresh_token: 'ref', user: { id: UID, email: 'equipe@x.com', user_metadata: {} } });
+  if (/\/auth\/v1\/user/.test(u)) return j({ id: UID, email: 'equipe@x.com', user_metadata: {}, factors: [] });
+  if (/rpc\/is_admin/.test(u)) return j(true); if (/\/rest\/v1\/profiles/.test(u)) return j([{ id: UID, roles: ['aluno'] }]); if (/\/rest\/v1\/rpc\//.test(u)) return j(null); return j([]); });
+await c2.route('**/api/v1/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }));
+const q = await c2.newPage(); q.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
+const r4 = await q.goto('http://localhost:5173/admin', { waitUntil: 'load' }); await q.waitForTimeout(4500);
+ok('4 /admin sem login abre a tela de entrar', /onboarding-entrar/.test(q.url()), !!(await q.$('#onb-email')), /noindex/.test((r4.headers()['x-robots-tag']) || ''));
+await q.fill('#onb-email', 'equipe@x.com'); await q.fill('#onb-senha', 'senha-forte-123'); await q.focus('#onb-senha'); await q.keyboard.press('Enter'); await q.waitForTimeout(3500);
+t = await q.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
+ok('  e o login leva ao painel', /publico-admin/.test(q.url()), /Cadastrar app autenticador/.test(t));
+await q.goto('http://localhost:5173/admin', { waitUntil: 'load' }); await q.waitForTimeout(4000);
+t = await q.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
+ok('5 /admin com login vai direto ao painel', /publico-admin/.test(q.url()), /Verificação em duas etapas/i.test(t));
 if (process.env.FOTO) await p.screenshot({ path: process.env.FOTO });
 console.log('errs', errs); await b.close(); if (falhas) process.exitCode = 1;
