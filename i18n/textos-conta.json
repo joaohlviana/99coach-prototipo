@@ -38130,5 +38130,25 @@
  " · ainda fora da busca": {
   "en": " · not in search yet",
   "es": " · todavía fuera de la búsqueda"
+ },
+ "rascunho": {
+  "en": "draft",
+  "es": "borrador"
+ },
+ "publicado": {
+  "en": "published",
+  "es": "publicado"
+ },
+ "falta publicar": {
+  "en": "not published yet",
+  "es": "falta publicar"
+ },
+ "ainda fora da busca": {
+  "en": "not in search yet",
+  "es": "todavía fuera de la búsqueda"
+ },
+ "a cidade": {
+  "en": "the city",
+  "es": "la ciudad"
  }
 }

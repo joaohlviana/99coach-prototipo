@@ -74,6 +74,16 @@ export default [
   ['Programas de ' + X, '$t1 programs', 'Programas de $t1'],
   ['Treinadores de ' + X, '$t1 coaches', 'Entrenadores de $t1'],
   ['(.{1,40}?) · ([^·]+, [A-Z]{2})', '$t1 · $2', '$t1 · $2'],
+  // cadastro do treinador: contadores e resumos montados no código
+  ['Seção (\\d+) de (\\d+) · Para vender', 'Section $1 of $2 · To sell', 'Sección $1 de $2 · Para vender'],
+  ['Seção (\\d+) de (\\d+) · ' + X, 'Section $1 of $2 · $t3', 'Sección $1 de $2 · $t3'],
+  ['(\\d+) de (\\d+) seções · ' + X, '$1 of $2 sections · $t3', '$1 de $2 secciones · $t3'],
+  ['(\\d+) de (\\d+) seções', '$1 of $2 sections', '$1 de $2 secciones'],
+  ['(Pronto para publicar|Falta o básico para publicar) · recomendadas (\\d+) de (\\d+) · ' + X, '$t1 · recommended $2 of $3 · $t4', '$t1 · recomendadas $2 de $3 · $t4'],
+  ['Para continuar falta (.+?) e (.+?)\\.', 'To continue, you still need $t1 and $t2.', 'Para continuar falta $t1 y $t2.'],
+  ['Para continuar falta (.+?)\\.', 'To continue, you still need $t1.', 'Para continuar falta $t1.'],
+  ['Regiões de ' + X, 'Areas in $1', 'Zonas de $1'],
+  ['opcional · ' + X, 'optional · $t1', 'opcional · $t1'],
   // especialidades: "Musculação, Funcional e CrossFit"
   ['([A-ZÀ-Ú][^,]{1,24}(?:, [A-ZÀ-Ú][^,]{1,24})*) e ([A-ZÀ-Ú][^,]{1,24})', '$l1 and $t2', '$l1 y $t2'],
   ['((?:[^,]{2,30}, )+[^,]{2,30})', '$l1', '$l1'],
