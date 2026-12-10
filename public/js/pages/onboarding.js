@@ -337,6 +337,7 @@ class Component extends DCLogic {
       if (role && !login && st.terms && window.CONTA.confirmAdult) window.CONTA.confirmAdult();
       const p = role ? window.CONTA.addRole(role) : Promise.resolve();
       p.then(() => window.CONTA.syncRoles()).then((roles) => (login && (roles || []).indexOf('treinador') >= 0 ? window.CONTA.loadTrainer() : null)).then((srv) => {
+        if (!srv && login && window.STORE && (window.CONTA.roles() || []).indexOf('treinador') >= 0) { const loc = window.STORE.loadOnb('treinador'); if (loc && loc.dadosSaved && !loc.scn && Object.keys(loc.sports || {}).some((x) => loc.sports[x])) { window.STORE.saveOnb(Object.assign(loc, { email: email, conta: true, real: true, step: 'hoje' })); window.CONTA.saveTrainer(loc); } }
         if (srv && window.STORE) {
           // cadastro de treinador guardado no servidor: retoma aqui, mesmo em outro aparelho
           const base = this.base('treinador', '');
@@ -354,6 +355,13 @@ class Component extends DCLogic {
       });
     };
     if (!this.__oe) { this.__oe = true; let oe = ''; try { oe = localStorage.getItem('c99.oauthErro') || ''; localStorage.removeItem('c99.oauthErro'); } catch (_) {} if (oe) setTimeout(() => this.setState({ toast: 'O Google não concluiu o login: ' + oe }), 0); }
+    if (!this.__sk) { this.__sk = true;
+      let volta = false; try { volta = !!localStorage.getItem('c99.oauthVolta'); } catch (_) {}
+      if (REALP && !volta && st.flow === 'treinador' && st.step === 'conta' && !st.session) setTimeout(() => {
+        if ((window.CONTA.roles() || []).indexOf('treinador') >= 0) return this.setState({ conta: true, real: true, step: st.dadosSaved ? 'hoje' : 'dados' });
+        this.setState({ step: 'escolha', semPapel: true, intent: 'treinador', intentErr: false, termsErr: false });
+      }, 0);
+    }
     if (window.CONTA && window.CONTA.oauthBack && !this.__oa) {
       const ob = window.CONTA.oauthBack();
       if (ob) { this.__oa = true; setTimeout(() => { if (ob.name && !this.state.name) this.setState({ name: ob.name }); finishReal(ob.role, ob.email, !ob.role); }, 0); }
@@ -463,9 +471,12 @@ class Component extends DCLogic {
       : login ? { eyebrow: '', title: 'Entrar', sub: window.CONTA ? '' : 'Use o e-mail ou celular da sua conta. Enviamos um código; senha não é necessária.', cta: window.CONTA ? 'Entrar' : 'Receber código', askName: false, askTerms: false, fine: 'A mesma conta serve para treinar e para atender.', hasSwitch: true, switchQ: 'Ainda não tem conta?', switchLabel: 'Criar conta', switchGo: () => { set(this.base('aluno', '')); top(); } }
       : st.intent === 'treinador' ? { eyebrow: 'Sou treinador · criar conta', title: 'Crie sua conta de treinador', sub: 'Grátis e sem cartão. Você completa o perfil depois, no seu ritmo.', cta: 'Criar conta', askName: true, askTerms: true, fine: 'Grátis até 3 alunos ativos.', hasSwitch: true, switchQ: 'Já tem conta?', switchLabel: 'Entrar', switchGo: () => { set(this.base('entrar', '')); top(); } }
       : { eyebrow: 'Quero treinar · criar conta', title: 'Crie sua conta', sub: 'Só o necessário para salvar treinadores, pedir acompanhamento e contratar.', cta: 'Criar conta', askName: true, askTerms: true, fine: 'Buscar e ver perfis não pede conta.', hasSwitch: true, switchQ: 'Já tem conta?', switchLabel: 'Entrar', switchGo: () => { set(this.base('entrar', '')); top(); } };
+    // conta aberta de verdade agora (a sessão pode ter começado depois desta tela ser montada)
+    const contaAberta = () => !!(window.CONTA && window.CONTA.session() && !st.scn && !document.documentElement.classList.contains('demo'));
     const afterAuth = () => {
       if (invite) return go('confirmando')();
       if (st.session) { set({ step: 'sec', sec: 'apresentacao', session: false, toast: 'Você voltou para o mesmo rascunho, salvo às ' + st.savedAt + '.' }); return top(); }
+      if (login && contaAberta() && !(window.CONTA.roles() || []).length) { set({ step: 'escolha', semPapel: true, intent: '', intentErr: false, termsErr: false, toast: '' }); return top(); }
       if (login) return go('pronto')();
       if (st.intent === 'treinador') return go('dados')();
       return go('pronto')();
@@ -568,7 +579,24 @@ class Component extends DCLogic {
     // ---------- escolha (ACC01) ----------
     const INT = [['aluno', 'Quero treinar', 'Encontrar treinador ou programa', 'ic ic--sm i-search'], ['treinador', 'Sou treinador', 'Atender alunos e vender meus serviços', 'ic ic--sm i-users']];
     const intents = INT.map(([k, t, s, ic]) => ({ title: t, sub: s, ic: ic, on: String(st.intent === k), cls: 'ocard onb-choice' + (st.intent === k ? ' is-on' : ''), pick: () => set({ intent: k, intentErr: false }) }));
-    const continueIntent = () => { if (!st.intent) return set({ intentErr: true }); set({ step: 'conta', flow: st.intent === 'treinador' ? 'treinador' : 'aluno' }); top(); };
+    const LIMPO = { sports: {}, city: '', pais: '', regions: {}, onl: false };
+    const continueIntent = () => {
+      if (!st.intent) return set({ intentErr: true });
+      const tr = st.intent === 'treinador';
+      if (st.semPapel && contaAberta()) {
+        if (!st.terms) return set({ termsErr: true });
+        if (window.CONTA.confirmAdult) window.CONTA.confirmAdult();
+        set({ busy: true });
+        return window.CONTA.addRole(st.intent).then(() => window.CONTA.syncRoles()).then(() => {
+          // rascunho de treinador que ficou neste aparelho: volta para ele e grava no servidor
+          const loc = tr && window.STORE ? window.STORE.loadOnb('treinador') : null;
+          if (loc && loc.dadosSaved && !loc.scn && Object.keys(loc.sports || {}).some((x) => loc.sports[x])) { window.STORE.saveOnb(Object.assign(loc, { conta: true, real: true, step: 'hoje' })); window.CONTA.saveTrainer(loc); return window.NAV.go('onboarding', { flow: 'treinador' }, null); }
+          set(Object.assign({ busy: false, semPapel: false, conta: true, real: true, flow: tr ? 'treinador' : 'aluno', step: tr ? 'dados' : 'pronto', toast: '' }, tr ? LIMPO : {})); top();
+        });
+      }
+      set(Object.assign({ step: 'conta', flow: tr ? 'treinador' : 'aluno' }, tr && !st.dadosSaved ? LIMPO : {})); top();
+    };
+    const esc = { eyebrow: st.semPapel ? 'Sua conta' : 'Criar conta', terms: !!st.semPapel, alt: !st.semPapel, termsErr: !!st.termsErr };
 
     // ---------- primeiros dados (ACC05 · Cadastro VFINAL + Componentes-16 · cidade) ----------
     const MODS = ['crossfit', 'musculacao', 'funcional', 'lpo', 'corrida', 'pilates', 'yoga', 'lutas'];
@@ -913,7 +941,7 @@ class Component extends DCLogic {
       reset: () => { set(this.base(st.flow, st.scn)); top(); }, flows, scens,
       authShell, cvShell, appShell: !authShell && !cvShell, is, stepLabel: STEPLBL[st.step] || '', back, backLabel: 'Voltar',
       goHome: () => NAV && NAV.go('home', {}, this), goLogin: () => { set(this.base('entrar', '')); top(); },
-      intents, intentErr: st.intentErr, continueIntent, conta, f, c, d, k, g, pb, h, iv, cv, p, a, inv, stu, cad, sx, b, ph, ap, at, sv, pg, av, pay, pro,
+      intents, intentErr: st.intentErr, continueIntent, esc, conta, f, c, d, k, g, pb, h, iv, cv, p, a, inv, stu, cad, sx, b, ph, ap, at, sv, pg, av, pay, pro,
       pronto: PR,
       goHoje: go('hoje'), goCad: () => { if (+cad.done > 0 && window.TRACK) window.TRACK('onboarding.resume_clicked', { flow: 'treinador', sections_done: +cad.done }); go('cad')(); }, viewProfile: () => { if (st.pubSlug) { location.href = '/treinador/' + encodeURIComponent(st.pubSlug); return; } NAV && NAV.go('perfil', { id: 'thiago' }, this); }, goPub: go('pub'), goHojeCad: () => { if (!st.published && minOk) return go('pub')(); if (+cad.done > 0 && window.TRACK) window.TRACK('onboarding.resume_clicked', { flow: 'treinador', sections_done: +cad.done }); go('cad')(); }, goPublicado: go('publicado'), goConvidar: goInvite, goConta: go('acct'), ct, cx, lg, sg, pv, sh: shs, nt, goPrep: go('prep', { prepQ: 0 }),
       prepLater: () => { set({ step: 'alunoHoje', toast: 'Tudo bem. A preparação fica salva em Hoje.' }); top(); },

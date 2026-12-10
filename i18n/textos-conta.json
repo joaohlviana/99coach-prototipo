@@ -38150,5 +38150,13 @@
  "a cidade": {
   "en": "the city",
   "es": "la ciudad"
+ },
+ "Para continuar, confirme que tem 18 anos ou mais e aceite os Termos.": {
+  "en": "To continue, confirm you are 18 or older and accept the Terms.",
+  "es": "Para continuar, confirma que tienes 18 años o más y acepta los Términos."
+ },
+ "Sua conta": {
+  "en": "Your account",
+  "es": "Tu cuenta"
  }
 }
