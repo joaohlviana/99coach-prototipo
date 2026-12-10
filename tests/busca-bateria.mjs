@@ -98,9 +98,8 @@ await p.goto(B + '/', { waitUntil: 'load' }); await p.waitForFunction(() => wind
   await p.evaluate(() => { const e = [...document.querySelectorAll('#app .sx-row')].find((x) => /^\s*Paraná\s*Estado/.test(x.textContent) && x.offsetParent); e && e.click(); });
   await p.waitForFunction(() => /\/estado\/pr$/.test(location.pathname), null, { timeout: 10000 }).catch(() => {}); ok('escolher o estado abre /estado/pr', /\/estado\/pr$/.test(p.url()), p.url()); }
 // cidades vizinhas (até 40 km) aparecem como atalho na lista
-// navegador novo: o anterior já abriu dezenas de listas com o catálogo inteiro e, na máquina do CI, chegou a fechar sozinho neste trecho
-// (três vezes, sempre aqui, sem aviso de página caída): começar com o processo limpo separa falta de memória de defeito da tela
-await c.close(); fechando = true; await b.close(); fechando = false; b = await abre(); [c, p] = await novo(1400, 900);
+// página nova para o trecho final (as quedas vistas aqui no CI eram o corte por tempo do run.sh, não memória)
+await c.close(); [c, p] = await novo(1400, 900);
 await p.goto(B + '/treinadores/musculacao', { waitUntil: 'load' }); await p.waitForFunction(() => window.REAL && window.REAL.ensure && window.NAV, null, { timeout: 20000 }); await p.evaluate(() => window.REAL.ensure()); await pronto(p);
 { await vai('Musculação', 'São Paulo, SP', 'Qualquer'); await p.waitForFunction(() => document.querySelector('.vfe-perto .chip'), null, { timeout: 15000 }).catch(() => {});
   const pt = await p.evaluate(() => [...document.querySelectorAll('.vfe-perto .chip')].map((x) => x.textContent.trim())); ok('São Paulo mostra cidades perto', pt.length >= 2 && pt.every((t) => /^.+ · \d+$/.test(t)) && !pt.some((t) => /^São Paulo ·/.test(t)), pt);
