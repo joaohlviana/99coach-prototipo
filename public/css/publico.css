@@ -1787,3 +1787,16 @@ div.p2-mrow__main{cursor:default}
 
 [data-t=table]{display:table;width:100%;border-collapse:collapse}[data-t=thead]{display:table-header-group}[data-t=tbody]{display:table-row-group}[data-t=tfoot]{display:table-footer-group}[data-t=tr]{display:table-row}[data-t=td],[data-t=th]{display:table-cell}[data-t=th]{font-weight:700;text-align:left}
 .onb .onb-choice.is-on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--paper-2)}
+
+/* Administração: contas em tabela e cartão de edição do perfil */
+.adm-tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+.adm-tb{display:table;width:100%;min-width:860px;border-collapse:collapse;font-size:14px}
+.adm-tb__r{display:table-row}
+.adm-tb__h,.adm-tb__c{display:table-cell;padding:10px;border-bottom:1px solid var(--line-2);vertical-align:middle;text-align:left}
+.adm-tb__h{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);white-space:nowrap}
+.adm-tb__r:hover .adm-tb__c{background:var(--surface-2,rgba(0,0,0,.02))}
+.adm-tb__s{display:block;font-size:12.5px;word-break:break-all}
+.adm-tb__n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm-tb__a{display:flex;gap:6px;flex-wrap:wrap}
+.adm-ed{border:1.5px solid var(--ink,#111);border-radius:var(--r-md,14px);padding:16px;margin:16px 0;display:flex;flex-direction:column;gap:12px}
+.adm-ed__cid{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:12px}

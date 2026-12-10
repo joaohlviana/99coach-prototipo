@@ -41,16 +41,76 @@
         var reason = String((ui.pnWhy || {})[u.id] || '').trim();
         if (!u.bloqueada && reason.length < 5) return put('pnWhyErr', (function () { var x = {}; x[u.id] = 'Escreva o motivo: fica no registro da decisão.'; return x; })());
         ctx.ask({ title: (u.bloqueada ? 'Desbloquear ' : 'Bloquear ') + (u.nome || 'esta conta') + '?', lines: [u.bloqueada ? 'A conta volta a entrar e a usar o app.' : 'A conta deixa de entrar e de enviar mensagens ou pedidos. Os dados não são apagados.'], ok: u.bloqueada ? 'Desbloquear' : 'Bloquear', cancel: 'Cancelar', danger: !u.bloqueada, onOk: function () {
-          C().rpc('admin_set_block', { p_user: u.id, p_blocked: !u.bloqueada, p_reason: reason || 'desbloqueio pela administração', p_idem: 'bloq:' + u.id + ':' + (!u.bloqueada ? 1 : 0) + ':' + reason.length + ':' + Math.floor(Date.now() / 60000) }).then(function (r) { if (!r.ok) return ctx.toast('Não foi possível: ' + (r.msg || r.status) + '.'); ctx.toast(u.bloqueada ? 'Conta desbloqueada.' : 'Conta bloqueada.'); load('contas', true); load('resumo', true); });
+          C().rpc('admin_set_block', { p_user: u.id, p_blocked: !u.bloqueada, p_reason: reason || 'desbloqueio pela administração', p_idem: 'bloq:' + u.id + ':' + (!u.bloqueada ? 1 : 0) + ':' + reason.length + ':' + Math.floor(Date.now() / 60000) }).then(function (r) { if (!r.ok) return ctx.toast('Não foi possível: ' + (r.msg || r.status) + '.'); ctx.toast(u.bloqueada ? 'Conta desbloqueada.' : 'Conta bloqueada.'); ctx.setUi({ pnBlk: '' }); load('contas', true); load('resumo', true); });
         } });
       };
     };
+    // ---- editar o perfil de treinador de uma conta (o banco registra quem editou e o que mudou) ----
+    var ed = ui.pnEd || null;
+    var EDERR = { formato_obrigatorio: 'Para publicar, marque pelo menos um formato de atendimento.', uf_invalida: 'UF inválida: use a sigla do estado (ex.: SP).', cidade_invalida: 'Cidade inválida: escreva só o nome da cidade.', pais_invalido: 'País inválido: use a sigla de duas letras (ex.: BR, US, CO).', trainers_name_check: 'O nome precisa ter de 3 a 120 caracteres.', perfil_nao_encontrado: 'Esta conta não tem perfil de treinador.', 'perfil retirado pela moderação': 'Perfil retirado pela moderação: republicar exige nova análise.', 'exige papel admin': 'Sua conta não tem papel de administração.' };
+    var edWhy = function (r) { var m = String((r && (r.msg || r.status)) || ''); for (var k in EDERR) if (m.indexOf(k) >= 0) return EDERR[k]; return r && r.offline ? 'Sem conexão: nada foi salvo.' : 'O servidor não aceitou (' + m + '). Nada foi salvo.'; };
+    // o estado visto dentro de um retorno do servidor pode estar velho: o formulário fica num lugar estável e é copiado para a tela
+    var edPut = function (v) { window.__pnEd = v; ctx.setUi({ pnEd: v }); };
+    var edSet = function (o) { edPut(Object.assign({}, window.__pnEd || {}, o)); };
+    var edF = function (o) { var cur = window.__pnEd || {}; edPut(Object.assign({}, cur, { f: Object.assign({}, cur.f || {}, o), err: '' })); };
+    var edOpen = function (u) {
+      return function () {
+        edPut({ uid: u.id, nome: u.nome || u.email || 'esta conta', busy: true, f: null, err: '' }); ctx.setUi({ pnBlk: '' });
+        C().rpc('admin_trainer_get', { p_user: u.id }).then(function (r) {
+          var t = r.ok ? (Array.isArray(r.data) ? r.data[0] : r.data) : null;
+          if (!t) return edSet({ busy: false, err: r.ok ? EDERR.perfil_nao_encontrado : edWhy(r) });
+          var has = function (l, k) { return (l || []).indexOf(k) >= 0; };
+          edSet({ busy: false, slug: t.slug, f: { name: t.name || '', specialty: t.specialty || '', pitch: t.pitch || '', bio: t.bio || '', cref: t.cref || '', education: t.education || '', city: t.city || '', uf: t.uf || '', country: t.country || 'BR', locality: t.locality || '',
+            presencial: has(t.formats, 'presencial'), online: has(t.formats, 'online'), pt: has(t.languages, 'pt'), en: has(t.languages, 'en'), es: has(t.languages, 'es'), status: t.status || 'rascunho', status0: t.status || 'rascunho' } });
+          try { var el = document.getElementById('pn-ed'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) {}
+        });
+      };
+    };
+    var edSave = function () {
+      var e = window.__pnEd; if (!e || !e.f || e.saving) return; var f = e.f;
+      if (String(f.name || '').trim().length < 3) return edSet({ err: EDERR.trainers_name_check });
+      var br = String(f.country || 'BR').toUpperCase() === 'BR';
+      var patch = { name: f.name, specialty: f.specialty, pitch: f.pitch, bio: f.bio, cref: f.cref, education: f.education, country: String(f.country || 'BR').toUpperCase(),
+        formats: ['presencial', 'online'].filter(function (k) { return f[k]; }), languages: ['pt', 'en', 'es'].filter(function (k) { return f[k]; }), status: f.status };
+      if (br) { patch.city = f.city; patch.uf = String(f.uf || '').toUpperCase(); } else patch.locality = f.locality;
+      edSet({ saving: true, err: '' });
+      C().rpc('admin_trainer_save', { p_user: e.uid, p_patch: patch }).then(function (r) {
+        if (!r.ok) return edSet({ saving: false, err: edWhy(r) });
+        var d = Array.isArray(r.data) ? r.data[0] : r.data, m = (d && d.mudou) || [];
+        edPut(null);
+        ctx.toast(m.length ? 'Perfil salvo' + (d.status === 'publicado' ? ' e publicado' : '') + '. A alteração ficou registrada.' : 'Nada mudou no perfil.');
+        load('contas', true); load('resumo', true);
+      });
+    };
+    var edV = (function () {
+      if (!ed) return { open: false };
+      var f = ed.f || {}, inp = function (k) { return function (e) { var o = {}; o[k] = U.val(e); edF(o); }; }, tog = function (k) { return function () { var o = {}; o[k] = !f[k]; edF(o); }; };
+      var chip = function (label, isOn, pick) { return { label: label, on: String(!!isOn), cls: 'chip' + (isOn ? ' is-on' : ''), pick: pick }; };
+      var br = String(f.country || 'BR').toUpperCase() === 'BR';
+      return { open: true, title: 'Editar perfil de ' + ed.nome, loading: !!ed.busy, ready: !!ed.f, err: ed.err || '', hasErr: !!ed.err,
+        name: f.name || '', setName: inp('name'), specialty: f.specialty || '', setSpecialty: inp('specialty'), pitch: f.pitch || '', setPitch: inp('pitch'), bio: f.bio || '', setBio: inp('bio'),
+        cref: f.cref || '', setCref: inp('cref'), education: f.education || '', setEducation: inp('education'), country: f.country || 'BR', setCountry: inp('country'),
+        city: f.city || '', setCity: inp('city'), uf: f.uf || '', setUf: inp('uf'), locality: f.locality || '', setLocality: inp('locality'), isBr: br, notBr: !br,
+        fmts: [chip('Presencial', f.presencial, tog('presencial')), chip('Online', f.online, tog('online'))],
+        langs: [chip('Português', f.pt, tog('pt')), chip('Inglês', f.en, tog('en')), chip('Espanhol', f.es, tog('es'))],
+        sts: [chip('Rascunho (fora do site)', f.status === 'rascunho', function () { edF({ status: 'rascunho' }); }), chip('Publicado (no site)', f.status === 'publicado', function () { edF({ status: 'publicado' }); })],
+        stOther: ['rascunho', 'publicado'].indexOf(f.status) < 0, stTxt: 'Situação atual: ' + f.status + '. Escolha uma opção acima só se quiser mudar.',
+        slug: ed.slug ? '/treinador/' + ed.slug : '', saveLabel: ed.saving ? 'Salvando…' : (f.status === 'publicado' && f.status0 !== 'publicado' ? 'Salvar e publicar' : 'Salvar perfil'), save: edSave, cancel: function () { edPut(null); } };
+    })();
+    // ---- bloquear: o motivo é pedido só para a conta escolhida ----
+    var blkU = (data.contas || []).filter(function (u) { return u.id === ui.pnBlk; })[0] || null;
+    var blkV = blkU ? { open: true, title: 'Bloquear a conta de ' + (blkU.nome || blkU.email || 'sem nome'), idW: 'pn-w-' + blkU.id, why: (ui.pnWhy || {})[blkU.id] || '',
+      setWhy: function (e) { var x = {}; x[blkU.id] = U.val(e); put('pnWhy', x); put('pnWhyErr', (function () { var y = {}; y[blkU.id] = ''; return y; })()); },
+      whyErr: (ui.pnWhyErr || {})[blkU.id] || '', hasWhyErr: !!(ui.pnWhyErr || {})[blkU.id], go: block(blkU), cancel: function () { ctx.setUi({ pnBlk: '' }); } } : { open: false };
+    var ST = { publicado: ['Publicado', 'badge badge--ok'], rascunho: ['Rascunho', 'badge badge--warn'], pausado: ['Pausado', 'badge badge--plain'], retirado: ['Retirado', 'badge badge--risk'] };
     var users = (data.contas || []).map(function (u) {
+      var st = u.perfil ? (ST[u.perfil_status] || [u.perfil_status, 'badge badge--plain']) : ['Sem perfil', 'badge badge--plain'];
       return { title: (u.nome || 'Sem nome') + (u.excluida ? ' · excluída' : '') + (u.bloqueada ? ' · bloqueada' : ''), email: u.email || 'sem e-mail',
-        meta: ((u.papeis || []).join(', ') || 'sem papel') + ' · criada em ' + day(u.criada) + ' · último acesso ' + day(u.ultimo_acesso) + ' · e-mail ' + (u.email_confirmado ? 'confirmado' : 'não confirmado') + (u.duas_etapas ? ' · duas etapas ligada' : '') + ' · ' + U.plural(Number(u.acompanhamentos || 0), 'acompanhamento', 'acompanhamentos'),
-        hasProfile: !!u.perfil, profile: u.perfil ? 'Perfil ' + u.perfil + ' (' + u.perfil_status + ')' : '', open: function () { window.open('/treinador/' + encodeURIComponent(u.perfil), '_blank', 'noopener'); }, canOpen: u.perfil_status === 'publicado',
-        idW: 'pn-w-' + u.id, why: (ui.pnWhy || {})[u.id] || '', setWhy: function (e) { var x = {}; x[u.id] = U.val(e); put('pnWhy', x); put('pnWhyErr', (function () { var y = {}; y[u.id] = ''; return y; })()); },
-        whyErr: (ui.pnWhyErr || {})[u.id] || '', hasWhyErr: !!(ui.pnWhyErr || {})[u.id], notBlocked: !u.bloqueada, blockLabel: u.bloqueada ? 'Desbloquear' : 'Bloquear conta', block: block(u), blockCls: 'btn btn--sm ' + (u.bloqueada ? 'btn--outline' : 'btn--ghost mod-danger') };
+        role: (u.papeis || []).join(', ') || 'sem papel', created: day(u.criada), last: day(u.ultimo_acesso),
+        note: (u.email_confirmado ? '' : 'e-mail não confirmado') + (u.duas_etapas ? (u.email_confirmado ? '' : ' · ') + 'duas etapas ligada' : ''), hasNote: !u.email_confirmado || !!u.duas_etapas,
+        links: U.plural(Number(u.acompanhamentos || 0), 'acompanhamento', 'acompanhamentos'),
+        stTxt: st[0], stCls: st[1], hasProfile: !!u.perfil, profile: u.perfil ? '/treinador/' + u.perfil : '', open: function () { window.open('/treinador/' + encodeURIComponent(u.perfil), '_blank', 'noopener'); }, canOpen: u.perfil_status === 'publicado',
+        edit: edOpen(u), blockLabel: u.bloqueada ? 'Desbloquear' : 'Bloquear conta', block: u.bloqueada ? block(u) : function () { window.__pnEd = null; ctx.setUi({ pnBlk: u.id, pnEd: null }); }, blockCls: 'btn btn--sm ' + (u.bloqueada ? 'btn--outline' : 'btn--ghost mod-danger') };
     });
     // métricas do site: audiência sem robôs, procura, perfis mais vistos e crescimento, no período escolhido
     var mt = data.metricas || {}, mper = ui.pnPer || 28;
@@ -88,6 +148,7 @@
       kpisDin: [kpi('Pagamentos confirmados', n(o.pagamentos_pagos), money(o.pago_centavos) + ' pagos pelos alunos'), kpi('Comissão 99coach', money(o.comissao_centavos), 'já descontados os reembolsos'), kpi('Treinadores que podem cobrar', n(o.contas_de_recebimento)), kpi('Avisos do Stripe com problema', n(Number(o.avisos_divergentes || 0) + Number(o.avisos_sem_correlacao || 0)), n(o.avisos_divergentes) + ' divergentes · ' + n(o.avisos_sem_correlacao) + ' sem pedido')],
       envTxt: o.ambiente_pagamento === 'live' ? 'Pagamentos em modo real: cobranças de verdade.' : 'Pagamentos em modo de teste.', hasResumo: !!data.resumo,
       q: ui.pnQ || '', setQ: function (e) { ctx.setUi({ pnQ: U.val(e) }); }, search: function () { load('contas', true); },
+      ed: edV, blk: blkV,
       users: users, hasUsers: users.length > 0, noUsers: Array.isArray(data.contas) && !users.length, usersN: U.plural(users.length, 'conta', 'contas') + (users.length >= 100 ? ' (mostrando as 100 mais recentes; busque para achar outras)' : ''),
       revs: (data.avaliacoes || []).map(function (r) { var hid = r.status === 'oculta'; return { title: r.nota + (r.nota === 1 ? ' estrela' : ' estrelas') + ' · ' + (r.autor || 'Aluno') + ' sobre ' + r.treinador + (hid ? ' · OCULTA' : ''), text: r.texto || 'Sem texto.', reply: r.resposta ? 'Resposta do treinador: ' + r.resposta : '', hasReply: !!r.resposta, meta: when(r.em), act: hid ? 'Mostrar de novo' : 'Ocultar', go: hide(r.id, !hid, r.treinador), open: function () { window.open('/treinador/' + encodeURIComponent(r.perfil), '_blank', 'noopener'); } }; }),
       noRevs: Array.isArray(data.avaliacoes) && !data.avaliacoes.length,

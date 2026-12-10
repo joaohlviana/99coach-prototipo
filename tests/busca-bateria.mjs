@@ -7,7 +7,8 @@ const B = process.env.BASE || 'http://localhost:5173';
 let falhas = 0, feitos = 0; const ok = (n, v, x) => { feitos++; if (!v) falhas++; console.log((v ? 'ok ' : 'false ') + n + (v ? '' : ' :: ' + JSON.stringify(x))); };
 const CAT = JSON.parse(readFileSync(new URL('../public/data/treinadores.json', import.meta.url), 'utf8')).items;
 const sem = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-const b = await chromium.launch();
+let fechando = false; const abre = async () => { const x = await chromium.launch(); x.on('disconnected', () => { if (!fechando) console.log('!! o navegador inteiro fechou sozinho (processo morto, provável falta de memória na máquina)'); }); return x; };
+let b = await abre();
 const novo = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h } }); await c.route('**/rycaxboqkkiopjdecgld.supabase.co/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' })); const p = await c.newPage(); p.on('crash', () => console.log('!! a página do navegador caiu (provável falta de memória)')); p.on('pageerror', (e) => { falhas++; console.log('false erro na página :: ' + e.message.slice(0, 160)); }); return [c, p]; };
 const pronto = (p) => p.waitForFunction(() => window.REAL && window.REAL.status && window.REAL.status().inteiro, null, { timeout: 30000 });
 
@@ -97,8 +98,9 @@ await p.goto(B + '/', { waitUntil: 'load' }); await p.waitForFunction(() => wind
   await p.evaluate(() => { const e = [...document.querySelectorAll('#app .sx-row')].find((x) => /^\s*Paraná\s*Estado/.test(x.textContent) && x.offsetParent); e && e.click(); });
   await p.waitForFunction(() => /\/estado\/pr$/.test(location.pathname), null, { timeout: 10000 }).catch(() => {}); ok('escolher o estado abre /estado/pr', /\/estado\/pr$/.test(p.url()), p.url()); }
 // cidades vizinhas (até 40 km) aparecem como atalho na lista
-// página nova: a anterior já abriu dezenas de listas com o catálogo inteiro e, na máquina do CI, o navegador chegou a cair aqui por memória
-await c.close(); [c, p] = await novo(1400, 900);
+// navegador novo: o anterior já abriu dezenas de listas com o catálogo inteiro e, na máquina do CI, chegou a fechar sozinho neste trecho
+// (três vezes, sempre aqui, sem aviso de página caída): começar com o processo limpo separa falta de memória de defeito da tela
+await c.close(); fechando = true; await b.close(); fechando = false; b = await abre(); [c, p] = await novo(1400, 900);
 await p.goto(B + '/treinadores/musculacao', { waitUntil: 'load' }); await p.waitForFunction(() => window.REAL && window.REAL.ensure && window.NAV, null, { timeout: 20000 }); await p.evaluate(() => window.REAL.ensure()); await pronto(p);
 { await vai('Musculação', 'São Paulo, SP', 'Qualquer'); await p.waitForFunction(() => document.querySelector('.vfe-perto .chip'), null, { timeout: 15000 }).catch(() => {});
   const pt = await p.evaluate(() => [...document.querySelectorAll('.vfe-perto .chip')].map((x) => x.textContent.trim())); ok('São Paulo mostra cidades perto', pt.length >= 2 && pt.every((t) => /^.+ · \d+$/.test(t)) && !pt.some((t) => /^São Paulo ·/.test(t)), pt);
@@ -112,5 +114,5 @@ await p.goto(B + '/en', { waitUntil: 'load' }); await p.waitForFunction(() => wi
 await p.evaluate(() => document.querySelector('#app .vfm-qtx').click()); await p.waitForTimeout(600);
 { const l = await digita('miami'); ok('inglês: "Miami, United States"', l.some((t) => /^Miami, United States/.test(t)) && !l.some((t) => /Estados Unidos/.test(t)), l.slice(0, 4)); }
 { const l = await digita('usa'); ok('inglês: país "United States"', l.some((t) => /^United States ?Country · \d+ coach/.test(t)), l.slice(0, 3)); }
-await c.close(); await b.close();
+await c.close(); fechando = true; await b.close();
 console.log(falhas ? '!! ' + falhas + ' falha(s) em ' + feitos : 'bateria de buscas: ' + feitos + ' verificações, tudo certo'); process.exit(falhas ? 1 : 0);
