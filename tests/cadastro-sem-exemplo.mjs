@@ -19,7 +19,10 @@ await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1500);
 const T = () => p.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
 const press = async (re) => { await p.evaluate((src) => { const r = new RegExp(src); const x = [...document.querySelectorAll('#app button')].find((y) => y.offsetParent && r.test(y.innerText.trim())); if (x) x.click(); }, re.source); await p.waitForTimeout(800); };
 await p.evaluate(() => GO('@onboarding', { flow: 'treinador' })); await p.waitForTimeout(1000);
-await press(/Começar cadastro|Continuar cadastro/);
+{ const t0 = await T(); console.log('0 painel avisa que o perfil não está no ar:', /ainda não aparece para alunos/.test(t0), /Revisar e publicar/.test(t0), !/Nada abaixo é obrigatório/.test(t0)); }
+await press(/^Revisar e publicar/); await p.waitForTimeout(800);
+console.log('  o botão leva à publicação:', /Publicar perfil/.test(await T()));
+await p.evaluate(() => { const x = document.querySelector('#app .pghead__back'); if (x) x.click(); }); await p.waitForTimeout(800);
 await p.evaluate(() => { const r = document.querySelector('#app .onb-secs__r'); if (r) r.click(); }); await p.waitForTimeout(800);
 const mods = await p.evaluate(() => [...document.querySelectorAll('#app [aria-labelledby="cb-lmod"] button')].map((x) => x.innerText + (x.getAttribute('aria-pressed') === 'true' ? '*' : '')));
 const fm = await p.evaluate(() => [...document.querySelectorAll('#app [aria-label="Formato"] button')].map((x) => x.innerText + (x.getAttribute('aria-pressed') === 'true' ? '*' : '')));

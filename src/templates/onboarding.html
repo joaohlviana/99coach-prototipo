@@ -279,7 +279,7 @@
         <section class="card onb-sec" aria-labelledby="h-perfil">
           <div class="onb-sec__h"><div><h2 id="h-perfil" class="onb-h2">Seu cadastro</h2><p class="v4-sub">{{cad.summary}}</p></div><span class="{{cad.badgeCls}}">{{cad.badge}}</span></div>
           <div class="bar onb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{cad.total}}" aria-valuenow="{{cad.done}}" aria-label="Cadastro"><span style="{{cad.barW}}"></span></div>
-          <div class="v4-row"><button type="button" class="btn btn--primary" onClick="{{goCad}}">{{cad.cta}}</button><sc-if value="{{cad.published}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn--outline" onClick="{{viewProfile}}">Ver meu perfil público</button></sc-if></div>
+          <div class="v4-row"><button type="button" class="btn btn--primary" onClick="{{goHojeCad}}">{{cad.hojeCta}}</button><sc-if value="{{cad.published}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn--outline" onClick="{{viewProfile}}">Ver meu perfil público</button></sc-if></div>
         </section>
       </sc-if>
 

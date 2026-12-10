@@ -27227,10 +27227,6 @@
   "en": "Your profile is live. Natural next step: bring in the clients you already have.",
   "es": "Tu perfil está en línea. Siguiente paso natural: traer a los alumnos que ya tienes."
  },
- "Sua conta está pronta. Nada abaixo é obrigatório agora.": {
-  "en": "Your account is ready. Nothing below is required right now.",
-  "es": "Tu cuenta está lista. Nada de lo de abajo es obligatorio ahora."
- },
  "Editar meu cadastro": {
   "en": "Edit my details",
   "es": "Editar mis datos"
@@ -37047,10 +37043,6 @@
   "en": " · published",
   "es": " · publicado"
  },
- " · publique quando quiser": {
-  "en": " · publish whenever you want",
-  "es": " · publica cuando quieras"
- },
  "Criado": {
   "en": "Created",
   "es": "Creado"
@@ -38118,5 +38110,25 @@
  "Completar cadastro": {
   "en": "Complete sign-up",
   "es": "Completar registro"
+ },
+ "Seu perfil ainda não aparece para alunos. Falta publicar.": {
+  "en": "Your profile isn't visible to clients yet. You still need to publish it.",
+  "es": "Tu perfil todavía no aparece para los alumnos. Falta publicarlo."
+ },
+ "Seu perfil ainda não aparece para alunos. Complete o básico e publique.": {
+  "en": "Your profile isn't visible to clients yet. Complete the basics and publish.",
+  "es": "Tu perfil todavía no aparece para los alumnos. Completa lo básico y publica."
+ },
+ "Publicar meu perfil": {
+  "en": "Publish my profile",
+  "es": "Publicar mi perfil"
+ },
+ " · falta publicar": {
+  "en": " · not published yet",
+  "es": " · falta publicar"
+ },
+ " · ainda fora da busca": {
+  "en": " · not in search yet",
+  "es": " · todavía fuera de la búsqueda"
  }
 }

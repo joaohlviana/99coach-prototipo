@@ -214,7 +214,7 @@ class Component extends DCLogic {
       summary: (minOk ? 'Pronto para publicar' : 'Falta o básico para publicar') + ' · recomendadas ' + recDone + ' de 4 · ' + (st.payout === 'ok' ? 'vendas habilitadas' : 'vendas ainda não habilitadas'),
       badge: st.published ? 'Publicado' : 'Rascunho', badgeCls: 'badge ' + (st.published ? 'badge--ok' : 'badge--plain'),
       saved: 'Rascunho salvo às ' + st.savedAt + ' · versão ' + st.version,
-      cta: done ? 'Continuar cadastro' : 'Começar cadastro', pubCta: st.published ? 'Publicar alterações' : 'Revisar e publicar',
+      cta: done ? 'Continuar cadastro' : 'Começar cadastro', hojeCta: !st.published && minOk ? 'Revisar e publicar' : (done ? 'Continuar cadastro' : 'Começar cadastro'), pubCta: st.published ? 'Publicar alterações' : 'Revisar e publicar',
       secs: SEC.map(([kk, t, s, ic]) => ({ title: t, sub: kk === 'servicos' && st.services.length ? st.services.map(svcPrice).join(' · ') : s, ic: 'ic ic--sm i-' + ic, icCls: 'onb-secs__ic' + (STAT[kk][1] === 'ok' ? ' is-ok' : ''), st: STAT[kk][0], stCls: TONE[STAT[kk][1]], go: goSec(kk) }))
     };
     const si = Math.max(0, SEC.findIndex(([kk]) => kk === st.sec));
@@ -432,9 +432,9 @@ class Component extends DCLogic {
     // ---------- Hoje do treinador (TRE01) ----------
     const h = {
       date: window.TODAY ? window.TODAY() : 'Segunda, 26 de outubro',
-      title: 'Oi, ' + first, sub: st.published ? 'Seu perfil está no ar. Próximo passo natural: trazer os alunos que você já tem.' : 'Sua conta está pronta. Nada abaixo é obrigatório agora.',
+      title: 'Oi, ' + first, sub: st.published ? 'Seu perfil está no ar. Próximo passo natural: trazer os alunos que você já tem.' : (minOk ? 'Seu perfil ainda não aparece para alunos. Falta publicar.' : 'Seu perfil ainda não aparece para alunos. Complete o básico e publique.'),
       paths: [
-        { title: st.published ? 'Editar meu cadastro' : 'Completar meu cadastro', sub: cad.progress + (st.published ? ' · publicado' : ' · publique quando quiser'), ic: 'ic ic--sm i-user', go: go('cad'), meta: st.published ? 'No ar' : 'Rascunho' },
+        { title: st.published ? 'Editar meu cadastro' : (minOk ? 'Publicar meu perfil' : 'Completar meu cadastro'), sub: cad.progress + (st.published ? ' · publicado' : (minOk ? ' · falta publicar' : ' · ainda fora da busca')), ic: 'ic ic--sm i-user', go: !st.published && minOk ? go('pub') : go('cad'), meta: st.published ? 'No ar' : 'Rascunho' },
         { title: 'Convidar um aluno', sub: 'Ele aceita uma vez e pronto. Sem cartão, sem Pro.', ic: 'ic ic--sm i-user-plus', go: goInvite, meta: st.invCreated ? (st.invShared ? 'Enviado' : 'Criado') : '1 min' },
         { title: 'Criar uma rotina', sub: 'Para usar com qualquer aluno', ic: 'ic ic--sm i-dumbbell', go: () => (window.GO ? window.GO('H06') : toast('Rotinas ainda não estão disponíveis.')), meta: '' }
       ]
@@ -915,7 +915,7 @@ class Component extends DCLogic {
       goHome: () => NAV && NAV.go('home', {}, this), goLogin: () => { set(this.base('entrar', '')); top(); },
       intents, intentErr: st.intentErr, continueIntent, conta, f, c, d, k, g, pb, h, iv, cv, p, a, inv, stu, cad, sx, b, ph, ap, at, sv, pg, av, pay, pro,
       pronto: PR,
-      goHoje: go('hoje'), goCad: () => { if (+cad.done > 0 && window.TRACK) window.TRACK('onboarding.resume_clicked', { flow: 'treinador', sections_done: +cad.done }); go('cad')(); }, viewProfile: () => { if (st.pubSlug) { location.href = '/treinador/' + encodeURIComponent(st.pubSlug); return; } NAV && NAV.go('perfil', { id: 'thiago' }, this); }, goPub: go('pub'), goPublicado: go('publicado'), goConvidar: goInvite, goConta: go('acct'), ct, cx, lg, sg, pv, sh: shs, nt, goPrep: go('prep', { prepQ: 0 }),
+      goHoje: go('hoje'), goCad: () => { if (+cad.done > 0 && window.TRACK) window.TRACK('onboarding.resume_clicked', { flow: 'treinador', sections_done: +cad.done }); go('cad')(); }, viewProfile: () => { if (st.pubSlug) { location.href = '/treinador/' + encodeURIComponent(st.pubSlug); return; } NAV && NAV.go('perfil', { id: 'thiago' }, this); }, goPub: go('pub'), goHojeCad: () => { if (!st.published && minOk) return go('pub')(); if (+cad.done > 0 && window.TRACK) window.TRACK('onboarding.resume_clicked', { flow: 'treinador', sections_done: +cad.done }); go('cad')(); }, goPublicado: go('publicado'), goConvidar: goInvite, goConta: go('acct'), ct, cx, lg, sg, pv, sh: shs, nt, goPrep: go('prep', { prepQ: 0 }),
       prepLater: () => { set({ step: 'alunoHoje', toast: 'Tudo bem. A preparação fica salva em Hoje.' }); top(); },
       copy: () => { if (st.pubSlug) { try { navigator.clipboard.writeText(location.origin + '/treinador/' + st.pubSlug).catch(() => {}); } catch (_) {} return toast('Link do perfil copiado.'); } toast('Copiado. (Demonstração: a área de transferência pode estar bloqueada nesta janela.)'); },
       msg: () => (window.GO ? window.GO(student ? 'ALU05' : 'TRE25') : toast('Mensagens ainda não estão disponíveis.')),
