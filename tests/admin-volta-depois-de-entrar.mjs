@@ -9,6 +9,7 @@ await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', async (r) => {
   const j = (d) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(d) });
   if (/\/auth\/v1\/token/.test(u)) return j({ access_token: 'tok', refresh_token: 'ref', user: { id: UID, email: 'equipe@x.com', user_metadata: {} } });
   if (/\/auth\/v1\/user/.test(u)) return j({ id: UID, email: 'equipe@x.com', user_metadata: {}, factors: [] });
+  if (/\/auth\/v1\/factors/.test(u) && q.method() === 'POST') return j({ id: 'f1', type: 'totp', totp: { qr_code: 'data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#ffffff"/><rect x="2" y="2" width="3" height="3" fill="#000000"/></svg>', secret: 'ABCDEF', uri: 'otpauth://totp/x' } });
   if (/\/auth\/v1\/factors/.test(u)) return j([]);
   if (/rpc\/is_admin/.test(u)) return j(true);
   if (/\/rest\/v1\/profiles/.test(u)) return j([{ id: UID, roles: ['aluno'], display_name: 'Equipe' }]);
@@ -41,5 +42,8 @@ ok('  e o login leva ao painel', /publico-admin/.test(q.url()), /Cadastrar app a
 await q.goto('http://localhost:5173/admin', { waitUntil: 'load' }); await q.waitForTimeout(4000);
 t = await q.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
 ok('5 /admin com login vai direto ao painel', /publico-admin/.test(q.url()), /Verificação em duas etapas/i.test(t));
+// o QR do app autenticador aparece como imagem (o servidor manda SVG cru; precisa ser codificado)
+await p.evaluate(() => { const x = [...document.querySelectorAll('#app button')].find((y) => /Cadastrar app autenticador/.test(y.textContent) && y.offsetParent); x.click(); }); await p.waitForTimeout(1500);
+ok('6 QR do autenticador carrega como imagem', await p.evaluate(() => { const i = document.querySelector('#app img[alt^="Código QR"]'); return !!i && i.complete && i.naturalWidth > 0; }), /ABCDEF/.test(await txt()));
 if (process.env.FOTO) await p.screenshot({ path: process.env.FOTO });
 console.log('errs', errs); await b.close(); if (falhas) process.exitCode = 1;

@@ -470,7 +470,12 @@
     // verificação em duas etapas (app autenticador, TOTP) — exigida pelo banco para a administração (aal2)
     aal: function () { try { return JSON.parse(atob(String(sess.access_token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal || 'aal1'; } catch (_) { return 'aal1'; } },
     mfaFactors: function () { return auth('GET', '/auth/v1/user').then(function (r) { return r.ok ? ((r.data && r.data.factors) || []).filter(function (f) { return f.factor_type === 'totp'; }) : null; }); },
-    mfaEnroll: function () { return auth('POST', '/auth/v1/factors', { factor_type: 'totp', friendly_name: '99coach ' + new Date().toISOString().slice(0, 10) }); },
+    // o servidor devolve o QR como SVG cru dentro de um endereço data: (com #, <, aspas); sem codificar, o navegador não mostra a imagem
+    mfaEnroll: function () { return auth('POST', '/auth/v1/factors', { factor_type: 'totp', friendly_name: '99coach ' + new Date().toISOString().slice(0, 10) }).then(function (r) {
+      var t = r && r.data && r.data.totp, q = t && t.qr_code, i = q ? q.indexOf('<svg') : -1;
+      if (i >= 0) t.qr_code = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q.slice(i));
+      return r;
+    }); },
     mfaUnenroll: function (id) { return auth('DELETE', '/auth/v1/factors/' + id); },
     mfaVerify: function (id, code) {
       return auth('POST', '/auth/v1/factors/' + id + '/challenge', {}).then(function (c) {
