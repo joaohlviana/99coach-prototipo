@@ -59,10 +59,13 @@
       // chave estável por decisão (pedido + ação): repetir depois de queda não decide duas vezes
       var idem = function (k) { return k; };
       var KIND = { corrigir: 'Corrigir dados', retirar: 'Retirar perfil' }, ST = { recebido: 'Recebido', em_analise: 'Em análise', precisa_complemento: 'Precisa de complemento' };
+      var pn = (ui.isAdmin && window.ADMP) ? window.ADMP(ctx) : { show: false, isFilas: true }, naFila = !!pn.isFilas;
+      if (!aal2) pn.isFilas = false;
       return {
         anon: false, checking: ui.isAdmin == null, denied: ui.isAdmin === false,
-        needMfa: !!ui.isAdmin && !aal2, ready: !!ui.isAdmin && aal2,
-        pn: (ui.isAdmin && aal2 && window.ADMP) ? window.ADMP(ctx) : { show: false, isFilas: true },
+        // ler o painel pede só a conta da equipe; decidir pedidos (filas) pede também a segunda etapa
+        needMfa: !!ui.isAdmin && !aal2 && naFila, ready: !!ui.isAdmin,
+        pn: pn,
         hasFactor: !!verified && !ui.pending, noFactor: !verified && !ui.pending && ui.factors != null, pending: !!ui.pending,
         qr: ui.pending ? ui.pending.qr : '', secret: ui.pending ? ui.pending.secret : '',
         enroll: enroll, enrollLabel: ui.busy ? 'Preparando…' : 'Cadastrar app autenticador',

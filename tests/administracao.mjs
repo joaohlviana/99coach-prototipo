@@ -21,7 +21,8 @@ await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', async (route) => {
   if (/\/verify$/.test(path)) { if (body.code !== '123456') return j(422, { msg: 'Invalid TOTP code entered' }); srv.factors[0].status = 'verified'; return j(200, { access_token: jwt('aal2'), refresh_token: 'r2', user: { id: 'adm', email: 'adm@x.com' } }); }
   const p = path.replace('/rest/v1/', '');
   if (p === 'rpc/is_admin') return j(200, srv.admin);
-  if (/^rpc\/admin_/.test(p) && !aal2) return j(403, { message: 'exige papel admin com verificação em duas etapas (aal2)' });
+  // leitura do painel pede só o papel admin; filas e decisões pedem também a segunda etapa (mesma regra do banco)
+  if (/^rpc\/admin_/.test(p) && !/^rpc\/admin_(overview|users|metrics|reviews|payments|deletions|health)$/.test(p) && !aal2) return j(403, { message: 'exige papel admin com verificação em duas etapas (aal2)' });
   if (p === 'rpc/admin_removal_queue') return j(200, srv.rem);
   if (p === 'rpc/admin_claim_queue') return j(200, srv.claim);
   if (p === 'rpc/admin_cref_queue') return j(200, srv.cref);
@@ -42,7 +43,9 @@ await p.evaluate((tk) => localStorage.setItem('c99.sessao', JSON.stringify({ acc
 srv.admin = false; t = await open(); console.log('  conta comum: sem acesso:', /Sem acesso/.test(t), '| não chamou filas:', !srv.calls.some((c) => /admin_/.test(c)));
 // 2. admin sem 2 etapas: cadastra app autenticador
 srv.admin = true; t = await open();
-console.log('2 pede duas etapas:', /Verificação em duas etapas/.test(t), '| filas escondidas:', !/Correção e retirada/.test(t));
+console.log('2 sem duas etapas, o painel abre para leitura:', /Visão geral/.test(t) && /Contas/.test(t), !/Verificação em duas etapas/.test(t), '| não chamou filas:', !srv.calls.some((c) => /admin_\w+_queue/.test(c)));
+await press(/^Filas de pedidos$/); await p.waitForTimeout(600); t = await txt();
+console.log('  filas pedem duas etapas:', /Verificação em duas etapas/.test(t), '| filas escondidas:', !/Correção e retirada/.test(t));
 await press(/Cadastrar app autenticador/); t = await txt();
 console.log('  mostra QR e chave:', !!(await p.$('#app img[alt^="Código QR"]')), /ABCDEF/.test(t));
 await p.fill('#ad-code', '000000'); await press(/Confirmar código/); t = await txt();
