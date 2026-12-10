@@ -1,0 +1,29 @@
+// Quem abre o painel da administração sem estar logado e clica em Entrar volta para o painel depois do login,
+// e vê o passo do app autenticador (a conta é da equipe, mas ainda não confirmou a segunda etapa).
+const { chromium } = (await import('node:module')).createRequire('/')(process.env.PW);
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const errs = []; let falhas = 0;
+const ok = (nome, ...c) => { if (c.some((x) => !x)) falhas++; console.log(nome + ':', c.join(' ')); };
+const UID = '33333333-3333-4333-8333-333333333333';
+await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', async (r) => {
+  const q = r.request(), u = q.url().replace(/^https:\/\/[^/]+/, '');
+  const j = (d) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(d) });
+  if (/\/auth\/v1\/token/.test(u)) return j({ access_token: 'tok', refresh_token: 'ref', user: { id: UID, email: 'equipe@x.com', user_metadata: {} } });
+  if (/\/auth\/v1\/user/.test(u)) return j({ id: UID, email: 'equipe@x.com', user_metadata: {}, factors: [] });
+  if (/\/auth\/v1\/factors/.test(u)) return j([]);
+  if (/rpc\/is_admin/.test(u)) return j(true);
+  if (/\/rest\/v1\/profiles/.test(u)) return j([{ id: UID, roles: ['aluno'], display_name: 'Equipe' }]);
+  if (/\/rest\/v1\/rpc\//.test(u)) return j(null);
+  return j([]);
+});
+await ctx.route('**/api/v1/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }));
+const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
+const txt = () => p.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
+await p.goto('http://localhost:5173/app#publico-admin', { waitUntil: 'load' }); await p.waitForTimeout(4000);
+let t = await txt(); ok('1 sem login, o painel pede para entrar', /Administração/i.test(t), /Entrar/.test(t), !/app autenticador/i.test(t));
+await p.evaluate(() => { const x = [...document.querySelectorAll('#app button')].find((y) => /^Entrar$/.test(y.textContent.trim()) && y.offsetParent); x.click(); }); await p.waitForTimeout(1500);
+await p.fill('#onb-email', 'equipe@x.com'); await p.fill('#onb-senha', 'senha-forte-123'); await p.focus('#onb-senha'); await p.keyboard.press('Enter'); await p.waitForTimeout(3500);
+t = await txt();
+ok('2 depois de entrar, volta para o painel', /publico-admin/.test(p.url()), /Administração/i.test(t), !/Você entrou/.test(t));
+ok('3 mostra o passo do app autenticador', /Verificação em duas etapas/i.test(t), /Cadastrar app autenticador/.test(t));
+if (process.env.FOTO) await p.screenshot({ path: process.env.FOTO });
+console.log('errs', errs); await b.close(); if (falhas) process.exitCode = 1;

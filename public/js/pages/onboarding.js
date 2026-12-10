@@ -349,6 +349,8 @@ class Component extends DCLogic {
         // voltar para onde a pessoa estava quando precisou entrar (ex.: "é meu perfil")
         let back = '', until = 0; try { back = localStorage.getItem('c99.depoisEntrar') || ''; until = +(localStorage.getItem('c99.depoisEntrarAte') || 0); localStorage.removeItem('c99.depoisEntrar'); localStorage.removeItem('c99.depoisEntrarAte'); } catch (_) {}
         if (until && until < Date.now()) back = '';
+        // quem clicou em Entrar no painel da administração volta para ele
+        if (back === '#publico-admin' && window.NAV) return window.NAV.go('publico', { s: 'admin' }, this);
         const m = /^#publico-(perfilpedido|pedir)-(.+)$/.exec(back);
         if (m && window.NAV) return window.NAV.go('publico', { s: m[1], id: m[2] }, this);
         afterAuth();

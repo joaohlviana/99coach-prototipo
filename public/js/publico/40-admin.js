@@ -13,7 +13,7 @@
     page: 'publico', key: 'admin', id: 'ADMR', title: 'Administração', nav: 'conta',
     vals: function (ctx) {
       var ui = ctx.ui, logged = !!(C() && C().session());
-      if (!logged) return { anon: true, login: function () { GO('@onboarding', { flow: 'entrar' }); } };
+      if (!logged) return { anon: true, login: function () { try { localStorage.setItem('c99.depoisEntrar', '#publico-admin'); localStorage.setItem('c99.depoisEntrarAte', String(Date.now() + 15 * 60000)); } catch (_) {} GO('@onboarding', { flow: 'entrar' }); } };
       // 1. é admin?
       if (ui.isAdmin == null && !ui.chk) { ctx.setUi({ chk: true }); C().rpc('is_admin', { p_require_mfa: false }).then(function (r) { ctx.setUi({ isAdmin: r.ok && r.data === true }); }); }
       var aal2 = C().aal() === 'aal2';
