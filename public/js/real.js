@@ -429,7 +429,7 @@
     // título da aba acompanha a página (plano SEO: título descreve o que a pessoa está vendo)
     // título: o servidor já entregou o certo para o endereço em que a pessoa chegou; o app só troca ao navegar para outra página
     var T0 = window.__T0 || (window.__T0 = { path: location.pathname, title: document.title });
-    var pm = page === 'perfil' ? /\/treinador\/([^/?#]+)/.exec(location.pathname) : null, pt = pm ? byId[decodeURIComponent(pm[1])] : null;
+    var pm = page === 'perfil' ? /\/(?:treinador|en\/coach|es\/entrenador)\/([^/?#]+)/.exec(location.pathname) : null, pt = pm ? byId[decodeURIComponent(pm[1])] : null;
     if (window.__NEXT && location.pathname === T0.path && (page === 'perfil' || page === 'home')) { try { document.title = T0.title; } catch (_) {} }
     else if (pt) { try { document.title = perfilTitle(pt) + ' | 99coach'; } catch (_) {} }
     else if (!(window.__NEXT && page === 'esporte')) try { var h1 = root.querySelector('h1'); var tt = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : ''; document.title = page === 'home' || !tt ? '99coach — encontre seu treinador' : tt + ' | 99coach'; } catch (_) {}
@@ -596,11 +596,11 @@
   var first = (window.__ROUTE && window.__ROUTE.name) || (/^#?([a-z]+)/.exec(location.hash || '') || [])[1] || 'home';
   var rp = (window.__ROUTE && window.__ROUTE.params) || {};
   if (first === 'esporte' && rp.slug) fetchSlice('/dados/esporte/' + encodeURIComponent(rp.slug), 'e:' + rp.slug);
-  else if (first === 'perfil' && rp.id && /^\/treinador\//.test(location.pathname)) fetchSlice('/dados/treinador/' + encodeURIComponent(rp.id), 'p:' + rp.id);
+  else if (first === 'perfil' && rp.id && /^\/(treinador|en\/coach|es\/entrenador)\//.test(location.pathname)) fetchSlice('/dados/treinador/' + encodeURIComponent(rp.id), 'p:' + rp.id);
   else if (first === 'publico' && /^#publico-(pedir|perfilpedido)-([a-z0-9-]+)$/.test(location.hash || '')) { var mh = /^#publico-(pedir|perfilpedido)-([a-z0-9-]+)$/.exec(location.hash); fetchSlice('/dados/treinador/' + encodeURIComponent(mh[2]), 'p:' + mh[2]); }
   // página inicial: o começo da lista (por relevância) chega já; o catálogo inteiro vem em seguida, na mesma ordem
-  else if (first === 'home' && location.pathname === '/') { if (!document.documentElement.classList.contains('demo')) fetchSlice('/dados/inicio', 'inicio'); ensureSoon(); }
-  else if (PUBLIC[first] || location.pathname === '/' || /^\/(treinadores|treinador|cidade)\//.test(location.pathname)) ensureBase();
+  else if (first === 'home' && /^\/(en|es)?$/.test(location.pathname)) { if (!document.documentElement.classList.contains('demo')) fetchSlice('/dados/inicio', 'inicio'); ensureSoon(); }
+  else if (PUBLIC[first] || location.pathname === '/' || /^\/((en|es)\/)?(treinadores|treinador|cidade|coaches|coach|city|entrenadores|entrenador|ciudad)\//.test(location.pathname)) ensureBase();
 
   // ---------- favoritos ----------
   // Visitante: ficam neste aparelho. Com conta: ficam na conta (servidor) e valem em qualquer aparelho.

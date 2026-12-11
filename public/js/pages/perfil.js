@@ -212,7 +212,8 @@ class Component extends DCLogic {
 
     others.forEach((r) => { r.noPrice = !r.hasPrice; });
     if (others.length < 4) others.push({ href: '#', name: 'Diego Moraes', role: 'Treinador de CrossFit e Lutas', hasPhoto: true, noPhoto: false, photo: B('348bafe032c42fc5274e3de9d8004df2'), ini: 'DM', avCls: 'vfp-avnone', avIc: '', avText: '', sport: 'CrossFit', verified: true, hasRating: true, noRating: false, avg: '4,8', n: 56, hasPrice: true, noPrice: false, pre: '', price: 'R$ 90', unit: '/ sessão', offName: 'Sessão presencial', open: open('outro') });
-    // perfil real: só profissionais reais do catálogo, cada um abre o próprio perfil
+    // perfil real: só profissionais reais do catálogo, cada um abre o próprio perfil (nunca os cartões de demonstração)
+    if (!TR[x.id]) others.length = 0;
     if (window.REAL && window.REAL.has(x.id)) {
       others.length = 0;
       window.REAL.similar(x.id, 4).forEach((t) => others.push({ href: '/treinador/' + encodeURIComponent(t.id), name: t.name, role: t.spec + (t.city ? ' · ' + t.city : ''), hasPhoto: !!t.photo, noPhoto: !t.photo, photo: t.photo, ini: t.ini, avCls: 'vfp-avnone', avIc: '', avText: '', sport: t.sport, verified: false, hasRating: false, noRating: true, avg: '', n: 0, hasPrice: false, noPrice: true, pre: '', price: '', unit: '', offName: '', open: () => window.NAV.go('perfil', { id: t.id }, this) }));

@@ -7162,5 +7162,49 @@
  "Boliche": {
   "en": "Bowling",
   "es": "Bolos"
+ },
+ "Sem credencial informada": {
+  "en": "No credentials stated",
+  "es": "Sin credencial informada"
+ },
+ "Perfil criado e mantido pelo próprio profissional na 99Coach": {
+  "en": "Profile created and kept up to date by the professional on 99Coach",
+  "es": "Perfil creado y mantenido por el propio profesional en 99Coach"
+ },
+ "Só alunos com contratação concluída pela 99Coach podem avaliar. Nenhuma nota aparece até lá.": {
+  "en": "Only clients who hired through 99Coach can leave a review. No rating shows until then.",
+  "es": "Solo los alumnos que contrataron por 99Coach pueden dejar una reseña. Ninguna nota aparece hasta entonces."
+ },
+ "Ainda sem serviços publicados": {
+  "en": "No services published yet",
+  "es": "Aún no hay servicios publicados"
+ },
+ "Quando houver, programas de compra única aparecem aqui com duração, preço e prazo de acesso.": {
+  "en": "When available, one-off programs show up here with duration, price and access period.",
+  "es": "Cuando haya, los programas de compra única aparecen aquí con duración, precio y plazo de acceso."
+ },
+ "Aula presencial em grupo": {
+  "en": "In-person group class",
+  "es": "Clase presencial en grupo"
+ },
+ "Treinadores · Mundo todo": {
+  "en": "Coaches · Worldwide",
+  "es": "Entrenadores · Todo el mundo"
+ },
+ "Todos os esportes · Mundo todo": {
+  "en": "All sports · Worldwide",
+  "es": "Todos los deportes · Todo el mundo"
+ },
+ "Treinador de Funcional": {
+  "en": "Functional training coach",
+  "es": "Entrenador funcional"
+ },
+ "Treinador de Corrida": {
+  "en": "Running coach",
+  "es": "Entrenador de running"
+ },
+ "Voltar para a busca:": {
+  "en": "Back to search:",
+  "es": "Volver a la búsqueda:"
  }
 }
