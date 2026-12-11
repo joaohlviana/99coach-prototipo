@@ -84,6 +84,12 @@ export default [
   ['Para continuar falta (.+?)\\.', 'To continue, you still need $t1.', 'Para continuar falta $t1.'],
   ['Regiões de ' + X, 'Areas in $1', 'Zonas de $1'],
   ['opcional · ' + X, 'optional · $t1', 'opcional · $t1'],
+  // título do perfil ("Treinador de Musculação", "Personal Trainer de Musculação e Condicionamento", "Instrutora de Pilates")
+  ['(?:Personal [Tt]rainer|Personal) de (.+?)', '$t1 personal trainer', 'Entrenador personal de $t1'],
+  ['Treinador(?:a|\\(a\\))? de (.+?)', '$t1 coach', 'Entrenador de $t1'],
+  ['Professor(?:a|\\(a\\))? de (.+?)', '$t1 teacher', 'Profesor de $t1'],
+  ['Instrutor(?:a|\\(a\\))? de (.+?)', '$t1 instructor', 'Instructor de $t1'],
+  ['Fisioterapeuta e Instrutor(?:a|\\(a\\))? de (.+?)', 'Physiotherapist and $t1 instructor', 'Fisioterapeuta e instructor de $t1'],
   // especialidades: "Musculação, Funcional e CrossFit"
   ['([A-ZÀ-Ú][^,]{1,24}(?:, [A-ZÀ-Ú][^,]{1,24})*) e ([A-ZÀ-Ú][^,]{1,24})', '$l1 and $t2', '$l1 y $t2'],
   ['((?:[^,]{2,30}, )+[^,]{2,30})', '$l1', '$l1'],
