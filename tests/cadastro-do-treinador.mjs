@@ -41,6 +41,7 @@ console.log('6 base de municípios (Cascavel PR e CE):', ops.some((x) => /Cascav
 await p.evaluate(() => [...document.querySelectorAll('#cv-list [role=option]')].find((x) => /CE$/.test(x.textContent.trim())).click()); await p.waitForTimeout(400);
 t = await txt(); console.log('  escolhida com a UF, sem bairro de Londrina:', /Cascavel, CE/.test(t), !/Gleba Palhano/.test(t));
 await clicar(/^Musculação$/); await clicar(/Salvar e continuar/); await p.waitForTimeout(2500);
+console.log('6b o primeiro passo já grava o perfil no servidor (sem depender de salvar outra seção):', reqs.some((x) => /\/rest\/v1\/trainers/.test(x[1]) && x[0] === 'POST' && /"name":"Teste da Silva"/.test(x[2])));
 // publica o rascunho no servidor? o cadastro grava ao salvar seções; força a gravação
 await p.evaluate(() => { const st = window.STORE.loadOnb('treinador'); return window.CONTA.saveTrainer(st); }); await p.waitForTimeout(800);
 const ec = reqs.find((x) => /rpc\/ensure_city/.test(x[1])), tr = reqs.filter((x) => /\/rest\/v1\/trainers/.test(x[1]) && /POST|PATCH/.test(x[0])).pop();
@@ -59,5 +60,9 @@ console.log('8 fora do Brasil só com cidade da base:', recusa, lista.some((x) =
 await p.evaluate(() => window.CONTA.saveTrainer(window.STORE.loadOnb('treinador'))); await p.waitForTimeout(800);
 const tr2 = reqs.filter((x) => /\/rest\/v1\/trainers/.test(x[1]) && /POST|PATCH/.test(x[0])).pop();
 console.log('9 servidor recebe país e local:', !!tr2 && /"country":"US"/.test(tr2[2]) && /"locality":"Miami, Estados Unidos"/.test(tr2[2]) && /"city_id":null/.test(tr2[2]));
+// bairro que só existe em Londrina não é oferecido como região de outra cidade
+const regioes = async (cidade) => { await p.evaluate((c) => { const st = Object.assign(window.STORE.loadOnb('treinador'), { step: 'sec', sec: 'atendimento', city: c, pais: '', pres: true, regions: {} }); window.STORE.saveOnb(st); window.NAV.go('onboarding', { flow: 'treinador' }, null); }, cidade); await p.waitForTimeout(1200); return p.evaluate(() => [...document.querySelectorAll('#app [aria-labelledby="ct-lreg"] button')].map((x) => x.textContent.trim()).join(',')); };
+const rC = await regioes('Curitiba, PR'), rL = await regioes('Londrina, PR');
+console.log('10 regiões: Gleba Palhano só em Londrina:', /Centro/.test(rC) && !/Gleba/.test(rC), /Gleba Palhano/.test(rL));
 console.log('errs', errs);
 await b.close();

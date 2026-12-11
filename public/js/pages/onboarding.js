@@ -172,7 +172,8 @@ class Component extends DCLogic {
     const saved = (extra, msg) => { const t = now(); sync(Object.assign({}, st, extra || {}), false); set(Object.assign({ savedAt: t, version: st.version + 1, toast: msg || ('Salvo às ' + t + ' · versão ' + (st.version + 1) + (st.published ? '. Publique de novo para atualizar o perfil.' : '. Ainda não publicado.')) }, extra || {})); };
     const KIND = { recorrente: ['Recorrente mensal', 'Acompanhamento com ciclo mensal', '/ mês', 'calendar'], avulsa: ['Sessão avulsa', 'Uma sessão, sem renovação', '/ sessão', 'dumbbell'], pacote: ['Pacote de aulas', 'Número fechado de aulas, um pagamento', '/ pacote', 'grid'], consulta: ['Sob consulta', 'Valor combinado antes de marcar', '', 'message'] };
     const svcPrice = (s) => s.kind === 'consulta' ? 'Sob consulta' : 'R$ ' + (s.price || '—') + ' ' + KIND[s.kind][2];
-    const REG = [['centro', 'Centro'], ['zonasul', 'Zona Sul'], ['zonanorte', 'Zona Norte'], ['zonaleste', 'Zona Leste'], ['zonaoeste', 'Zona Oeste'], ['gleba', 'Gleba Palhano']];
+    // o bairro Gleba Palhano só existe em Londrina: não é oferecido para outras cidades
+    const REG = [['centro', 'Centro'], ['zonasul', 'Zona Sul'], ['zonanorte', 'Zona Norte'], ['zonaleste', 'Zona Leste'], ['zonaoeste', 'Zona Oeste'], ['gleba', 'Gleba Palhano']].filter((r) => r[0] !== 'gleba' || /^Londrina, PR$/.test(st.city || ''));
     const PLC = [['box', 'Box ou academia parceira'], ['parque', 'Parque ou ao ar livre'], ['domicilio', 'Na casa do aluno'], ['estudio', 'Estúdio próprio']];
     const regTxt = REG.filter(([kk]) => st.regions[kk]).map(([, l]) => l).join(', ');
     const minOk = sportsOn.length > 0 && !!(st.city || '').trim() && (st.pres || st.onl);
@@ -727,6 +728,8 @@ class Component extends DCLogic {
       ctaCls: 'btn btn--primary btn--lg btn--block btn--arrow' + (valid ? '' : ' is-dim'), ctaDis: String(!valid),
       save: () => {
         if (!valid) { set({ dErr: true, dd: null }); setTimeout(() => { const el = document.querySelector('.cv .field__err'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 40); return; }
+        // grava já no servidor: quem para aqui não perde o cadastro ao trocar de aparelho, e a equipe enxerga o rascunho
+        sync(Object.assign({}, st, { dadosSaved: true }), false);
         set({ step: 'sec', sec: 'foto', dadosSaved: true, dErr: false, savedAt: now(), toast: 'Primeiros dados salvos às ' + now() + '. Passo 2 de 3: foto e apresentação. Nada foi publicado.' }); top();
       },
       showWhy: !valid, why: 'Para continuar falta ' + missing.join(' e ') + '.',
