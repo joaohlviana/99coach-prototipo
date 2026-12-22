@@ -381,7 +381,7 @@ class Component extends DCLogic {
       nvFalta, nvFaltaOn: nvFalta.length > 0, nvFaltaTxt: nvFirst + ' ainda não informou esses dados. Pergunte antes de contratar.', nvSide: nv && !nvTemOf, nvAceita: x.avail === 'aceita',
       anchors, bioOpen: !!st.bio, bioExp: String(!!st.bio), bioLabel: st.bio ? 'Ler menos' : 'Ler mais', toggleBio: () => set({ bio: !st.bio }),
       sSlots: !x.imported, sFaq: !x.pending && !x.imported, sMsgNo: false,
-      sCred: !(x.imported && !x.creds.length), sAvr: !x.imported, sOf: !((x.imported || nv) && !offers.length), sPg: !((x.imported || nv) && !progs.length), sAvHead: !x.imported, sTwo: !(x.imported && !x.creds.length) && !nv,
+      sCred: !(x.imported && !x.creds.length), sAvr: !x.imported && !nv, sOf: !((x.imported || nv) && !offers.length), sPg: !((x.imported || nv) && !progs.length), sAvHead: !x.imported, sTwo: !(x.imported && !x.creds.length) && !(nv && !x.creds.length),
       svcSub, hasOffers: offers.length > 0, noOffers: offers.length === 0, offers, noOffersTitle, noOffersText,
       hasProgs: progs.length > 0, noProgs: progs.length === 0, progs, noProgsText: x.imported ? 'Perfis importados não mostram programas.' : 'Quando houver, programas de compra única aparecem aqui com duração, preço e prazo de acesso.',
       showSlots: x.id === 'rafael', noSlots: x.id !== 'rafael', noSlotsText: x.avail === 'nao' ? x.first + ' não está recebendo novos alunos; a agenda não é exibida.' : x.imported ? 'Perfis importados não mostram agenda.' : x.first + ' não publicou agenda. Os horários são combinados depois da contratação ou do aceite.', slotDays, mapOff: !st.map, mapOn: !!st.map, loadMap: () => set({ map: true }),
