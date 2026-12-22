@@ -1413,3 +1413,46 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-crow[data-tip]:is(:hover,:focus-within)::after{opacity:1;visibility:visible;transform:none}
 @media (prefers-reduced-motion:reduce){.vfp-crow[data-tip]::after{transition:none}}
 .sec-sub:empty{display:none}
+/* ---------- perfil do próprio treinador: layout enxuto ---------- */
+.vfp-nvh{align-items:center}
+.vfp-nvh__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.vfp-nvh__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.vfp-own{flex:none;display:inline-flex;width:26px;height:26px;color:var(--ink)}
+.vfp-name .vfp-own svg{width:26px;height:26px;display:block}
+.vfp-nvh__act{display:flex;gap:8px;flex:none}
+.vfp-ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:inline-grid;place-items:center;cursor:pointer;color:var(--fg)}
+.vfp-ib:hover{border-color:var(--ink)}
+.vfp-nvh__sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-family:var(--display);font-size:26px;line-height:1;text-transform:uppercase;margin:0}
+.vfp-nvh__sp{color:var(--brand-text,var(--brand))}
+.vfp-nvh__city{display:inline-flex;align-items:center;gap:6px;color:var(--fg)}
+.vfp-nvh__meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0 0;font-size:14px;color:var(--text-2)}
+.vfp-nvh__rate{display:inline-flex;align-items:center;gap:4px;color:var(--fg);cursor:pointer}
+.vfp-nvh__rate svg{width:15px;height:15px}
+.vfp-nvh__dot{color:var(--text-3)}
+.vfp-nvrev__g{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
+.vfp-nvrev__s{display:flex;gap:12px;align-items:flex-start}
+.vfp-nvrev__s .vfp-nvrev__n{font-family:var(--display);font-size:64px;line-height:.85;color:var(--fg);flex:none}
+.vfp-nvrev__s b{display:block;font-size:13px;margin-top:4px}
+.vfp-nvrev__s span{display:block;font-size:12px;color:var(--text-3);line-height:1.35}
+.vfp-nvrev__s .vfp-nvrev__st{display:block;letter-spacing:2px;font-size:16px;color:var(--fg)}
+.vfp-nvrev__q{margin:0;padding:16px 18px;border-radius:12px;background:var(--paper-2);font-size:14px;line-height:1.6}
+.vfp-nvrev__q cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--text-3)}
+.vfp-nvrev__nota{display:flex;gap:6px;align-items:center;margin-top:16px}
+.vfp-nvfalta{border:1px dashed var(--line-2,var(--line));border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.vfp-nvfalta__l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vfp-nvfalta__l li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--paper-2);font-size:13px;font-weight:600}
+.vfp-nvfalta__f{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vfp-nvfalta__f p{margin:0;font-size:14px;color:var(--text-2)}
+.vfp-nvside__h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vfp-nvside__ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--success-ink,#16794a)}
+.vfp-nvside__ok::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.vfp-nvside__t{font-size:22px;font-weight:700;margin:0}
+.vfp-nvside__p{margin:0;font-size:14px;line-height:1.5;color:var(--text-2)}
+.vfp-nvside__ar{width:16px;height:16px}
+.vfp-about{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+.vfp-about__k{color:var(--text-3)}
+.vfp-about__l{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.vfp-about__l button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--fg);font-weight:600}
+.vfp-about__u{text-decoration:underline}
+@media (max-width:767px){.vfp-nvrev__g{grid-template-columns:minmax(0,1fr)}.vfp-nvh__sub{font-size:22px}}
+@media (max-width:599px){.vfp-nvfalta{order:7;margin-top:12px}.vfp-about{order:11;flex-direction:column;align-items:flex-start}.vfp-about__l{flex-direction:column;align-items:flex-start;gap:10px}}

@@ -216,7 +216,7 @@ class Component extends DCLogic {
     if (!TR[x.id]) others.length = 0;
     if (window.REAL && window.REAL.has(x.id)) {
       others.length = 0;
-      window.REAL.similar(x.id, 4).forEach((t) => others.push({ href: '/treinador/' + encodeURIComponent(t.id), name: t.name, role: t.spec + (t.city ? ' · ' + t.city : ''), hasPhoto: !!t.photo, noPhoto: !t.photo, photo: t.photo, ini: t.ini, avCls: 'vfp-avnone', avIc: '', avText: '', sport: t.sport, verified: false, hasRating: false, noRating: true, avg: '', n: 0, hasPrice: false, noPrice: true, pre: '', price: '', unit: '', offName: '', open: () => window.NAV.go('perfil', { id: t.id }, this) }));
+      window.REAL.similar(x.id, 4).forEach((t) => others.push({ href: '/treinador/' + encodeURIComponent(t.id), name: t.name, role: t.spec + (t.city ? ' · ' + t.city : ''), hasPhoto: !!t.photo, noPhoto: !t.photo, photo: t.photo, ini: t.ini, avCls: 'vfp-avnone', avIc: '', avText: '', sport: t.sport, verified: false, hasRating: false, noRating: false, avg: '', n: 0, hasPrice: false, noPrice: false, pre: '', price: '', unit: '', offName: '', open: () => window.NAV.go('perfil', { id: t.id }, this) }));
     }
     // ---------- folhas ----------
     const btn = (label, go, k) => ({ label: label, go: go, cls: 'btn btn--block btn--lg v4-wrapbtn ' + (k === 2 ? 'btn--outline' : k === 3 ? 'btn--ghost' : k === 4 ? 'btn--brand' : 'btn--primary') });
@@ -321,7 +321,19 @@ class Component extends DCLogic {
 
     // seção vazia não aparece para visitante: só o dono vê o que falta preencher
     const mine = own || ownReal;
-    const anchors = [['Visão geral', 'visao'], ['Ofertas', 'ofertas'], ['Programas', 'programas'], ['Avaliações', 'avaliacoes'], ['Atendimento', 'atendimento'], ['Perguntas', 'perguntas']].filter(([l]) => !x.imported || (l === 'Ofertas' ? offers.length > 0 : l === 'Programas' ? progs.length > 0 : l !== 'Avaliações' && l !== 'Perguntas')).map(([l, h]) => ({ label: l, cls: 'seg__it' + (st.sec === l ? ' is-on' : ''), cur: st.sec === l ? 'true' : 'false', pick: () => { set({ sec: l }); goSec(h); } }));
+    // ---------- perfil do próprio treinador (cadastro, não importado): layout enxuto ----------
+    const nv = !TR[x.id] && !x.imported && !x.pending;
+    const nvFirst = x.first || String(x.name || '').split(' ')[0];
+    const nvSport = (x.crumb && x.crumb.sport) || String(x.role || '').split(/ e |, /)[0].replace(/^Treinador(a)? de /, '');
+    const nvCity = x.city && !/não informado|Atende online/i.test(x.city) ? x.city : (/online/i.test(x.formats || '') ? 'Online' : '');
+    const nvLang = (/em (.+)$/.exec(t.lang || '') || [])[1] || '';
+    const nvFmt = String(x.formats || '').toLowerCase();
+    const nvAtende = (nvFmt && !/não informado/.test(nvFmt) ? 'Atende ' + nvFmt + (nvLang ? ', em ' + nvLang : '') : (nvLang ? 'Atende em ' + nvLang : ''));
+    // texto de apresentação: corta no fim de uma frase, nunca no meio da palavra
+    const nvPitch = (() => { const p0 = String(t.pitch || ''); if (!nv || !t.hasBio || p0.length < 120) return p0; const m = p0.match(/^[\s\S]*[.!?…](?=\s|$)/); return m && m[0].length > 60 ? m[0] : p0.replace(/\s+\S*$/, '') + '…'; })();
+    const nvTemOf = offers.length > 0, nvTemPg = progs.length > 0, nvNota = !!x.avg;
+    const nvFalta = nv ? [[!nvTemOf, 'Serviços', 'ic ic--xs i-tag'], [!nvTemPg, 'Programas', 'ic ic--xs i-book'], [true, 'Agenda', 'ic ic--xs i-calendar'], [!x.creds.length, 'CREF ou formação', 'ic ic--xs i-file']].filter((f) => f[0]).map((f) => ({ t: f[1], ic: f[2] })) : [];
+    const anchors = [['Visão geral', 'visao'], ['Ofertas', 'ofertas'], ['Programas', 'programas'], ['Avaliações', 'avaliacoes'], ['Atendimento', 'atendimento'], ['Perguntas', 'perguntas']].filter(([l]) => !nv || (l === 'Ofertas' ? nvTemOf : l === 'Programas' ? nvTemPg : l === 'Avaliações' ? nvNota : l !== 'Atendimento')).map(([l, h]) => [l, nv && l === 'Avaliações' ? 'avr-nv' : h]).filter(([l]) => !x.imported || (l === 'Ofertas' ? offers.length > 0 : l === 'Programas' ? progs.length > 0 : l !== 'Avaliações' && l !== 'Perguntas')).map(([l, h]) => ({ label: l, cls: 'seg__it' + (st.sec === l ? ' is-on' : ''), cur: st.sec === l ? 'true' : 'false', pick: () => { set({ sec: l }); goSec(h); } }));
 
     return {
       rootCls: 'w v4 vfp' + (barOn ? ' v4-has-bar' : '') + (raw ? ' has-sheet' : ''), scnChips, flowChips, reset: () => set(this.base(st.scn)),
@@ -365,15 +377,17 @@ class Component extends DCLogic {
       removed, showProfile: !removed, note, t, showSocial: !own || preview,
       favOn: String(!!st.fav), favIc: st.fav ? 'color: var(--brand)' : '', favLabel: st.fav ? 'Salvo' : 'Salvar', toggleFav, favNote: !!st.favNote, undoFav: () => set({ fav: false, favNote: false }), openShare: open('share', { copied: false }),
       claimable: !own, openClaim: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: x.imported ? 'inicio' : 'conflito' }), openExt: x.imported ? igGo : open('ext'),
+      nv, nvNo: !nv, nvFirst, nvSport, nvCity, nvAtende, nvPitch: nv ? nvPitch : t.pitch, nvRev: nv && nvNota, hasRev1: x.reviews.length > 0, nvStars: '★★★★★', nvRevSub: x.n === 1 ? 'de aluno com contratação concluída' : 'de alunos com contratação concluída',
+      nvFalta, nvFaltaOn: nvFalta.length > 0, nvFaltaTxt: nvFirst + ' ainda não informou esses dados. Pergunte antes de contratar.', nvSide: nv && !nvTemOf, nvAceita: x.avail === 'aceita',
       anchors, bioOpen: !!st.bio, bioExp: String(!!st.bio), bioLabel: st.bio ? 'Ler menos' : 'Ler mais', toggleBio: () => set({ bio: !st.bio }),
       sSlots: !x.imported, sFaq: !x.pending && !x.imported, sMsgNo: false,
-      sCred: !(x.imported && !x.creds.length), sAvr: !x.imported, sOf: !(x.imported && !offers.length), sPg: !(x.imported && !progs.length), sAvHead: !x.imported, sTwo: !(x.imported && !x.creds.length),
+      sCred: !(x.imported && !x.creds.length), sAvr: !x.imported, sOf: !((x.imported || nv) && !offers.length), sPg: !((x.imported || nv) && !progs.length), sAvHead: !x.imported, sTwo: !(x.imported && !x.creds.length) && !nv,
       svcSub, hasOffers: offers.length > 0, noOffers: offers.length === 0, offers, noOffersTitle, noOffersText,
       hasProgs: progs.length > 0, noProgs: progs.length === 0, progs, noProgsText: x.imported ? 'Perfis importados não mostram programas.' : 'Quando houver, programas de compra única aparecem aqui com duração, preço e prazo de acesso.',
       showSlots: x.id === 'rafael', noSlots: x.id !== 'rafael', noSlotsText: x.avail === 'nao' ? x.first + ' não está recebendo novos alunos; a agenda não é exibida.' : x.imported ? 'Perfis importados não mostram agenda.' : x.first + ' não publicou agenda. Os horários são combinados depois da contratação ou do aceite.', slotDays, mapOff: !st.map, mapOn: !!st.map, loadMap: () => set({ map: true }),
       reviews, revBtn: x.reviews.length > 3, revBtnLabel: st.revMore ? 'Mostrar menos' : 'Mostrar mais avaliações', moreRev: () => set({ revMore: !st.revMore }), goRev: () => { set({ sec: 'Avaliações' }); goSec('avaliacoes'); },
       openFix: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('fix'), openReport: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('report'),
-      hasA: !!A, A: A || {}, goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
+      hasA: !!A && !(nv && !nvTemOf), A: (nv && !nvTemOf && A) ? Object.assign({}, A, { title: 'Fale com ' + nvFirst, barLine: 'Tire dúvidas e combine o acompanhamento', short: 'Contato', label: 'Entrar em contato', isAnchor: false, hasAction: true, go: preview ? open('previa') : open('msg', { topic: msgTopic }) }) : (A || {}), goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
       sheetOn: !!raw, sh, close, payOpts, dlgCls: 'card v4-sheet' + (st.sheet === 'menu' ? ' v4-sheet--menu' : ''), sheetTop: st.y + 'px', toastTop: st.ty + 'px',
       vline: LINE[x.id] || (x.role + ' · ' + x.city), vrole: x.role + ' · ' + x.city + ({ rafael: ' · Centro e Zona Sul', gabriel: ' · Gleba Palhano', carolina: ' · Zona Sul' }[x.id] || ''), dist, how, hasHow: how.length > 0, faqs,
       faqSub: x.id === 'rafael' ? 'Respostas escritas pelo Rafael. Regras de pagamento e reembolso são da 99Coach.' : '',
@@ -384,10 +398,10 @@ class Component extends DCLogic {
       cmpProgCls: 'btn btn--sm ' + (st.offer === 'base' ? 'btn--primary' : 'btn--outline'), cmpProgLbl: st.bought === 'base' ? 'Comprado' : st.offer === 'base' ? 'Escolhido' : 'Escolher programa',
       cmpOnCls: 'btn btn--sm ' + (st.offer === 'online' ? 'btn--primary' : 'btn--outline'), cmpOnLbl: st.user === 'ana' ? 'Seu acompanhamento' : st.offer === 'online' ? 'Escolhido' : 'Escolher acompanhamento',
       dayTabs, dayTimes, dayHas: dayTimes.length > 0, dayNone: dayTimes.length === 0, dayName: dayCur[0],
-      mrole: x.role, mcity: x.city + ({ rafael: ' · Centro e Zona Sul', gabriel: ' · Gleba Palhano', carolina: ' · Zona Sul' }[x.id] || ''),
+      mrole: nv ? nvSport : x.role, mcity: x.city + ({ rafael: ' · Centro e Zona Sul', gabriel: ' · Gleba Palhano', carolina: ' · Zona Sul' }[x.id] || ''),
       mcref: { on: x.cref === 'ver' || x.cref === 'inf', ver: x.cref === 'ver', inf: x.cref === 'inf', t: x.cref === 'ver' ? 'CREF ' + x.crefNum : 'CREF informado · não verificado' },
-      mchips: x.role.replace(/^Treinadora? de /, '').split(/ e |, /).filter(Boolean).concat([x.formats.replace(' (informação pública)', '')]),
-      showMstats: !x.imported,
+      mchips: nv ? [nvSport, x.formats].filter(Boolean) : x.role.replace(/^Treinadora? de /, '').split(/ e |, /).filter(Boolean).concat([x.formats.replace(' (informação pública)', '')]),
+      showMstats: !x.imported && !nv,
       mstats: [
         { v: x.avg ? '★ ' + x.avg : 'Sem nota', k: 'nota' },
         { v: x.n ? String(x.n) : 'Nenhuma', k: 'avaliações' },

@@ -70,6 +70,7 @@
       <div class="vfp-col">
         <!-- Identidade do treinador (G18 · pf-avatar, pf-name) + selos de confiança (G03) + seletor de seções (G05) -->
         <section class="card vfp-id" aria-labelledby="nome">
+          <sc-if value="{{nvNo}}" hint-placeholder-val="{{ true }}">
           <div class="vfp-id__top">
             <span class="vfp-av"><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ true }}"><img class="pf-avatar" src="{{t.photo}}" alt="Foto de perfil de {{t.name}}"></sc-if><sc-if value="{{t.noPhoto}}" hint-placeholder-val="{{ false }}"><span class="pf-avatar vfp-ini" role="img" aria-label="Sem foto de perfil">{{t.ini}}</span></sc-if></span>
             <div class="vfp-id__txt">
@@ -87,6 +88,17 @@
               </ul>
             </div>
           </div>
+          </sc-if>
+          <!-- perfil do próprio treinador: nome com o selo de titularidade, esporte e cidade em destaque, uma linha de resumo -->
+          <sc-if value="{{nv}}" hint-placeholder-val="{{ false }}"><div class="vfp-id__top vfp-nvh">
+            <span class="vfp-av"><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ true }}"><img class="pf-avatar" src="{{t.photo}}" alt="Foto de perfil de {{t.name}}"></sc-if><sc-if value="{{t.noPhoto}}" hint-placeholder-val="{{ false }}"><span class="pf-avatar vfp-ini" role="img" aria-label="Sem foto de perfil">{{t.ini}}</span></sc-if></span>
+            <div class="vfp-nvh__txt">
+              <div class="vfp-nvh__head"><div class="vfp-name"><h1 id="nome" class="pf-name vfp-dh1">{{t.name}}</h1><span class="vfp-own" role="img" aria-label="Titularidade confirmada" title="Titularidade confirmada"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <sc-if value="{{showSocial}}" hint-placeholder-val="{{ true }}"><div class="vfp-nvh__act"><button type="button" class="vfp-ib" aria-label="{{favLabel}} perfil" aria-pressed="{{favOn}}" onClick="{{toggleFav}}"><i class="ic ic--sm i-heart" aria-hidden="true" style="{{favIc}}"></i></button><button type="button" class="vfp-ib" aria-label="Compartilhar perfil" onClick="{{openShare}}"><i class="ic ic--sm i-share" aria-hidden="true"></i></button></div></sc-if></div>
+              <p class="vfp-nvh__sub"><sc-if value="{{nvSport}}" hint-placeholder-val="{{ true }}"><span class="vfp-nvh__sp">{{nvSport}}</span></sc-if><sc-if value="{{nvCity}}" hint-placeholder-val="{{ true }}"><span class="vfp-nvh__city"><i class="ic ic--sm i-pin" aria-hidden="true"></i>{{nvCity}}</span></sc-if></p>
+              <p class="vfp-nvh__meta"><sc-if value="{{t.hasRating}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset vfp-nvh__rate" onClick="{{goRev}}" aria-label="Nota {{t.avg}} de 5, {{t.nLabel}}. Ver avaliações"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><b>{{t.avg}}</b><span>· {{t.nLabel}}</span></button><span class="vfp-nvh__dot" aria-hidden="true">·</span></sc-if><span>{{nvAtende}}</span></p>
+            </div>
+          </div></sc-if>
               <sc-if value="{{showMstats}}" hint-placeholder-val="{{ true }}"><ul class="vfp-mstats" aria-label="Números do perfil"><sc-for list="{{mstats}}" as="d" hint-placeholder-count="3"><li><b>{{d.v}}</b><span>{{d.k}}</span></li></sc-for></ul></sc-if>
           <div class="vfp-mav"><sc-if value="{{t.showAv}}" hint-placeholder-val="{{ true }}"><span class="{{t.avChip}}"><i class="{{t.avIc}}" aria-hidden="true"></i>{{t.avText}}</span></sc-if><span class="fact"><i class="ic ic--sm i-monitor" aria-hidden="true"></i>{{t.formats}}</span><sc-if value="{{t.lang}}" hint-placeholder-val="{{ true }}"><span><i class="ic ic--sm i-message" aria-hidden="true"></i>{{t.lang}}</span></sc-if></div>
           <nav class="vfp-tabs no-sb" aria-label="Seções do perfil"><div class="seg seg--fit seg--sm"><sc-for list="{{anchors}}" as="a" hint-placeholder-count="6"><button type="button" class="{{a.cls}}" aria-current="{{a.cur}}" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div></nav>
@@ -95,12 +107,27 @@
         <!-- Como trabalho (G11 · card) -->
         <sc-if value="{{hasPitch}}" hint-placeholder-val="{{ true }}"><section class="card vfp-card" aria-labelledby="como">
           <h2 id="como" class="vf-h3">Como trabalho</h2>
-          <p class="vfp-text">{{t.pitch}}</p>
+          <p class="vfp-text">{{nvPitch}}</p>
           <sc-if value="{{bioOpen}}" hint-placeholder-val="{{ false }}"><p class="vfp-text t2">{{t.bio}}</p></sc-if>
           <sc-if value="{{hasHow}}" hint-placeholder-val="{{ true }}"><ol class="vfp-how"><sc-for list="{{how}}" as="h" hint-placeholder-count="3"><li><span class="label">{{h.k}}</span><b>{{h.v}}</b></li></sc-for></ol></sc-if>
           <sc-if value="{{t.hasBio}}" hint-placeholder-val="{{ true }}"><button type="button" class="link-arrow v4-reset vfp-more" aria-expanded="{{bioExp}}" onClick="{{toggleBio}}">{{bioLabel}}<i class="ic ic--sm i-chev-d" aria-hidden="true" style="{{bioRot}}"></i></button></sc-if>
         </section></sc-if>
 
+        <!-- perfil do próprio treinador: a avaliação aparece uma vez só -->
+        <sc-if value="{{nvRev}}" hint-placeholder-val="{{ false }}"><section id="avr-nv" class="card vfp-card vfp-nvrev" aria-labelledby="h-avnv">
+          <h2 id="h-avnv" class="vf-h3">Avaliações</h2>
+          <div class="vfp-nvrev__g">
+            <div class="vfp-nvrev__s"><span class="vfp-nvrev__n">{{t.avg}}</span><div><span class="vfp-nvrev__st" role="img" aria-label="Nota {{t.avg}} de 5">{{nvStars}}</span><b>{{t.nLabel}}</b><span>{{nvRevSub}}</span></div></div>
+            <sc-if value="{{hasRev1}}" hint-placeholder-val="{{ true }}"><blockquote class="vfp-nvrev__q">“{{rev1.text}}”<cite>{{rev1.who}} · {{rev1.what}}</cite></blockquote></sc-if>
+          </div>
+          <p class="vfp-small vfp-nvrev__nota"><i class="ic ic--xs i-info" aria-hidden="true"></i>Só avalia quem teve acompanhamento com este profissional pela 99Coach. A média não usa seguidores nem curtidas.</p>
+        </section></sc-if>
+        <!-- tudo que ainda falta num bloco só -->
+        <sc-if value="{{nvFaltaOn}}" hint-placeholder-val="{{ false }}"><div class="vfp-nvfalta">
+          <span class="label">Ainda não publicado</span>
+          <ul class="vfp-nvfalta__l"><sc-for list="{{nvFalta}}" as="m" hint-placeholder-count="4"><li><i class="{{m.ic}}" aria-hidden="true"></i>{{m.t}}</li></sc-for></ul>
+          <div class="vfp-nvfalta__f"><p>{{nvFaltaTxt}}</p><sc-if value="{{canMsg}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--sm" onClick="{{openMsg}}"><i class="ic ic--xs i-message" aria-hidden="true"></i>Entrar em contato</button></sc-if></div>
+        </div></sc-if>
         <sc-if value="{{sTwo}}" hint-placeholder-val="{{ true }}"><div class="vfp-two">
           <!-- Credenciais (G18) com situação de cada uma (G03 · selos) -->
           <sc-if value="{{sCred}}" hint-placeholder-val="{{ true }}"><section class="card vfp-card" aria-labelledby="cred">
@@ -125,6 +152,14 @@
 
       <!-- Cartão lateral de ofertas (G18 · contato) — fixo no desktop; no tablet e no celular vira a barra fixa -->
       <aside class="vfp-aside" aria-label="Serviços e próxima etapa">
+        <sc-if value="{{nvSide}}" hint-placeholder-val="{{ false }}"><div class="card vfp-side vfp-nvside">
+          <div class="vfp-nvside__h"><span class="label">Contato</span><sc-if value="{{nvAceita}}" hint-placeholder-val="{{ true }}"><span class="vfp-nvside__ok">Aceita novos alunos</span></sc-if></div>
+          <h2 class="vfp-nvside__t">Fale com {{nvFirst}}</h2>
+          <p class="vfp-nvside__p">Tire suas dúvidas e combine o acompanhamento direto com {{nvFirst}}.</p>
+          <sc-if value="{{canMsg}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--primary btn--lg btn--block btn--arrow v4-wrapbtn" onClick="{{openMsg}}" style="justify-content: space-between">Entrar em contato<span class="btn__dot"><i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></span></button></sc-if>
+          <sc-if value="{{t.hasExt}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--lg btn--block vfp-nvside__ig" onClick="{{openExt}}" style="justify-content: space-between">Instagram<svg class="vfp-nvside__ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></sc-if>
+          <p class="vfp-fine"><i class="ic ic--sm i-info" aria-hidden="true"></i><span>Você acompanha a resposta em Minha área.</span></p>
+        </div></sc-if>
         <sc-if value="{{hasA}}" hint-placeholder-val="{{ true }}">
         <div class="card vfp-side">
           <span class="label">{{sideLabel}}</span>
@@ -196,6 +231,7 @@
       <sc-if value="{{noProgs}}" hint-placeholder-val="{{ false }}"><div class="emp"><span class="emp__ic"><i class="ic  i-book" aria-hidden="true"></i></span><b>Nenhum programa publicado</b><span>{{noProgsText}}</span></div></sc-if>
     </section></sc-if>
 
+    <sc-if value="{{nvNo}}" hint-placeholder-val="{{ true }}">
     <!-- Avaliações: número (G08) + distribuição (barra) + Avaliação (G18 · rev) -->
     <section id="avaliacoes" class="vf-sec vfp-sec" aria-labelledby="h-av">
       <sc-if value="{{sAvHead}}" hint-placeholder-val="{{ true }}"><div class="sec-head"><div><h2 id="h-av" class="sec-title sec-title--nonum">Avaliações</h2></div></div></sc-if>
@@ -251,6 +287,7 @@
         </div>
       </div>
     </section>
+    </sc-if>
 
     <sc-if value="{{hasRprogs}}" hint-placeholder-val="{{ false }}"><section id="programas-venda" class="vf-sec vfp-sec" aria-labelledby="h-pgv"><div class="sec-head"><div><h2 id="h-pgv" class="sec-title sec-title--nonum">Programas</h2></div></div>
       <p class="mod-small mod-muted">Planos prontos para seguir no seu ritmo, sem acompanhamento individual. Acesso pelo período indicado; garantia de 7 dias.</p>
@@ -277,6 +314,10 @@
         </div>
       </li></sc-for></ul>
     </section>
+    <sc-if value="{{nv}}" hint-placeholder-val="{{ false }}"><div class="vfp-about">
+      <span class="vfp-about__k">Sobre este perfil</span>
+      <div class="vfp-about__l"><sc-if value="{{claimable}}" hint-placeholder-val="{{ true }}"><span>É o seu perfil? <button type="button" class="v4-reset vfp-about__u" onClick="{{openClaim}}">É meu perfil</button></span></sc-if><button type="button" class="v4-reset" onClick="{{openFix}}"><i class="ic ic--xs i-edit" aria-hidden="true"></i>Corrigir ou retirar dados públicos</button><button type="button" class="v4-reset" onClick="{{openReport}}"><i class="ic ic--xs i-alert" aria-hidden="true"></i>Denunciar perfil</button></div>
+    </div></sc-if>
   </main>
   </sc-if>
 
