@@ -19,8 +19,9 @@ jobs:
           for f in public/js/*.js public/js/*/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" || { echo "erro em $f"; exit 1; }; done
       - name: Build (usa o catálogo já versionado; não acessa o banco)
         run: npm run build
+      # versão fixa: o 1.66.1 (Chrome 161) fez três roteiros falharem sem mudança no site; atualizar de propósito, com os testes passando
       - name: Navegador para os roteiros
-        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+        run: npm i --no-save playwright@1.66.0 && npx playwright install --with-deps chromium
       - name: Roteiros (servidor simulado com as recusas do banco real)
         run: |
           npm start > /tmp/servidor.log 2>&1 &
