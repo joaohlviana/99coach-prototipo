@@ -217,7 +217,7 @@
           });
         });
       }
-      var tr = null;
+      var tr = null, cidadeErro = null;
       // cidade: no Brasil, pelo nome e pelo estado (o servidor acha ou cria a partir da base de municípios);
       // fora do Brasil, o perfil guarda o país (ISO) e "Cidade, País"
       var uf = (/, ([A-Z]{2})$/.exec(st.city || '') || [])[1] || '', foraBr = /^[A-Z]{2}$/.test(st.pais || '') && st.pais !== 'BR';
@@ -225,6 +225,8 @@
       row.country = foraBr ? st.pais : 'BR'; row.locality = foraBr ? String(st.city || '').slice(0, 120) : null;
       return photoP.then(function () { return city && uf && !foraBr ? CONTA.rpc('ensure_city', { p_name: city, p_uf: uf }) : Promise.resolve({ ok: true, data: null }); }).then(function (r) {
         if (r.offline) return r;
+        // cidade recusada: o resto do perfil é salvo, mas a pessoa fica sabendo (antes seguia calada, e sem cidade não dá para publicar)
+        if (!r.ok) cidadeErro = r.msg || ('erro ' + r.status);
         row.city_id = r.ok && r.data ? r.data : null;
         return db('GET', 'trainers?select=id,slug&user_id=eq.' + encodeURIComponent(uid));
       }).then(function (r) {
@@ -259,7 +261,7 @@
             if (!x.ok) return x;
             return db('PATCH', 'offers?trainer_id=eq.' + encodeURIComponent(tr.id) + '&key=not.in.(' + keys.join(',') + ')&status=eq.publicada', { status: 'retirada' }).then(function () { return x; });
           });
-        }).then(function (x) { return { ok: true, slug: tr.slug, offer: x }; });
+        }).then(function (x) { return cidadeErro ? { ok: false, slug: tr.slug, msg: 'a cidade "' + city + '" não foi salva. Confira o nome e o estado e salve de novo.' } : { ok: true, slug: tr.slug, offer: x }; });
       });
     },
     // lê o perfil do treinador desta conta no servidor, no formato do cadastro (para retomar em outro aparelho)
