@@ -30,11 +30,10 @@ const novo = async (papeis, temPerfil) => {
 
 // 1. entra sem papel: escolhe como quer usar, com os Termos, e vira treinador com o cadastro vazio
 let s = await novo([], false); await s.entrar(); let t = await s.txt();
-ok('1 depois de entrar, pergunta como quer usar', /Como você quer usar o 99Coach/i.test(t), !/Você entrou/.test(t), /Tenho 18 anos ou mais/.test(t), !/Já tem conta/.test(t));
+ok('1 depois de entrar, pergunta como quer usar', /Como você quer usar o 99Coach/i.test(t), !/Você entrou/.test(t), /você confirma que tem 18 anos ou mais/.test(t), !(await s.p.locator('#app [role=checkbox]').count()), !/Já tem conta/.test(t));
 await s.clicar(/^Continuar/); await s.p.waitForTimeout(300); ok('  sem escolher, avisa', /Escolha uma opção para continuar/.test(await s.txt()));
 await s.p.evaluate(() => { const x = [...document.querySelectorAll('#app [role=radio]')].find((y) => /Sou treinador/i.test(y.textContent)); if (x) x.click(); }); await s.p.waitForTimeout(300);
-await s.clicar(/^Continuar/); await s.p.waitForTimeout(300); ok('  sem aceitar os Termos, avisa', /confirme que tem 18 anos ou mais e aceite os Termos/.test(await s.txt()));
-await s.p.evaluate(() => document.querySelector('#app [role=checkbox]').click()); await s.p.waitForTimeout(200); await s.clicar(/^Continuar/); await s.p.waitForTimeout(2000); t = await s.txt();
+await s.clicar(/^Continuar/); await s.p.waitForTimeout(2000); t = await s.txt();
 const st1 = await s.p.evaluate(() => { const x = window.__onbState || {}; return { step: x.step, flow: x.flow, city: x.city, mods: Object.keys(x.sports || {}).filter((k) => x.sports[k]).length, onl: x.onl }; });
 ok('  papel gravado e cadastro de treinador aberto', s.est.roles.join() === 'treinador', s.reqs.some((x) => x[0] === 'PATCH' && /adult_confirmed_at/.test(x[2])), st1.step === 'dados' && st1.flow === 'treinador');
 ok('  cadastro começa vazio (sem Londrina, sem modalidade marcada)', st1.city === '', st1.mods === 0, st1.onl === false, !/Londrina/.test(t));
@@ -42,7 +41,7 @@ await s.ctx.close();
 
 // 2. entra sem papel e escolhe treinar: papel de aluno e segue
 s = await novo([], false); await s.entrar();
-await s.p.evaluate(() => { const x = [...document.querySelectorAll('#app [role=radio]')].find((y) => /Quero treinar/i.test(y.textContent)); if (x) x.click(); document.querySelector('#app [role=checkbox]').click(); }); await s.p.waitForTimeout(300);
+await s.p.evaluate(() => { const x = [...document.querySelectorAll('#app [role=radio]')].find((y) => /Quero treinar/i.test(y.textContent)); if (x) x.click(); }); await s.p.waitForTimeout(300);
 await s.clicar(/^Continuar/); await s.p.waitForTimeout(2000);
 ok('2 quem quer treinar vira aluno', s.est.roles.join() === 'aluno', !/Como você quer usar/i.test(await s.txt()));
 await s.ctx.close();

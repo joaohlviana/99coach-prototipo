@@ -47,7 +47,7 @@ await p.goto(B + '/app#onboarding-treinador', { waitUntil: 'load' }); await p.wa
 let t = await txt();
 ok('1 criar conta não pede CPF nem CREF', !/CPF|CREF/.test(t), (t.match(/.{0,30}(CPF|CREF).{0,30}/) || [])[0]);
 await p.fill('#onb-nome', 'Samuel Martinez'); await p.fill('#onb-email', 'samuel@teste.co'); await p.fill('#onb-senha', 'senha-forte-123');
-await p.evaluate(() => document.querySelector('#app [role=checkbox]').click()); await p.focus('#onb-senha'); await p.keyboard.press('Enter'); await p.waitForTimeout(2500);
+await p.focus('#onb-senha'); await p.keyboard.press('Enter'); await p.waitForTimeout(2500);
 // 2. só online, em espanhol, fora do Brasil
 await clicar(/^Musculação$/); await clicar(/^Online/); await p.waitForTimeout(200); await clicar(/^Presencial/); await clicar(/^Espanhol$/); await clicar(/^Português$/); await p.waitForTimeout(300);
 ok('2 "Atendo fora do Brasil" está à vista sem digitar nada', await p.evaluate(() => [...document.querySelectorAll('#app button')].some((x) => /^Atendo fora do Brasil$/.test(x.textContent.trim()) && x.offsetParent)));

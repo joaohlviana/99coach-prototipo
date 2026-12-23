@@ -84,7 +84,7 @@ class Component extends DCLogic {
       flow: flow, scn: scn || '', step: 'conta', intent: flow === 'aluno' ? 'aluno' : (flow === 'treinador' ? 'treinador' : ''), intentErr: false,
       // site de verdade: nome e e-mail começam vazios em qualquer caminho (inclusive Entrar → Criar conta); exemplos só na demonstração
       name: !document.documentElement.classList.contains('demo') ? '' : (flow === 'aluno' ? 'Marina Costa' : 'Thiago Pereira'), email: !document.documentElement.classList.contains('demo') ? '' : (flow === 'aluno' ? 'marina@email.com' : (flow === 'convite' ? 'ana@email.com' : 'thiago@email.com')),
-      terms: false, termsErr: false, emailExists: false, code: '482913', codeErr: false, codeExp: false, session: false,
+      emailExists: false, code: '482913', codeErr: false, codeExp: false, session: false,
       sports: { crossfit: true, funcional: true }, city: 'Londrina, PR', pres: true, onl: true, langs: { pt: true }, dadosSaved: false,
       title: 'Treinador de CrossFit e Funcional', pitch: '', bio: '', since: '', photoUrl: '', photoOk: false, photoErr: false,
       regions: {}, places: {}, onlineScope: 'brasil',
@@ -334,8 +334,8 @@ class Component extends DCLogic {
     // conta confirmada no servidor (e-mail e senha ou Google): grava o papel, retoma o cadastro salvo e segue
     const finishReal = (role, email, login) => {
       window.CONTA.setName(st.name);
-      // conta nova: a pessoa declarou 18+ junto com os Termos; grava a declaração na conta
-      if (role && !login && st.terms && window.CONTA.confirmAdult) window.CONTA.confirmAdult();
+      // conta nova: a pessoa declara 18+ e aceita os Termos ao continuar (texto junto do botão); grava a declaração na conta
+      if (role && !login && window.CONTA.confirmAdult) window.CONTA.confirmAdult();
       const p = role ? window.CONTA.addRole(role) : Promise.resolve();
       p.then(() => window.CONTA.syncRoles()).then((roles) => (login && (roles || []).indexOf('treinador') >= 0 ? window.CONTA.loadTrainer() : null)).then((srv) => {
         if (!srv && login && window.STORE && (window.CONTA.roles() || []).indexOf('treinador') >= 0) { const loc = window.STORE.loadOnb('treinador'); if (loc && loc.dadosSaved && !loc.scn && Object.keys(loc.sports || {}).some((x) => loc.sports[x])) { window.STORE.saveOnb(Object.assign(loc, { email: email, conta: true, real: true, step: 'hoje' })); window.CONTA.saveTrainer(loc); } }
@@ -363,7 +363,7 @@ class Component extends DCLogic {
       let volta = false; try { volta = !!localStorage.getItem('c99.oauthVolta'); } catch (_) {}
       if (REALP && !volta && st.flow === 'treinador' && st.step === 'conta' && !st.session) setTimeout(() => {
         if ((window.CONTA.roles() || []).indexOf('treinador') >= 0) return this.setState({ conta: true, real: true, step: st.dadosSaved ? 'hoje' : 'dados' });
-        this.setState({ step: 'escolha', semPapel: true, intent: 'treinador', intentErr: false, termsErr: false });
+        this.setState({ step: 'escolha', semPapel: true, intent: 'treinador', intentErr: false });
       }, 0);
     }
     if (window.CONTA && window.CONTA.oauthBack && !this.__oa) {
@@ -480,7 +480,7 @@ class Component extends DCLogic {
     const afterAuth = () => {
       if (invite) return go('confirmando')();
       if (st.session) { set({ step: 'sec', sec: 'apresentacao', session: false, toast: 'Você voltou para o mesmo rascunho, salvo às ' + st.savedAt + '.' }); return top(); }
-      if (login && contaAberta() && !(window.CONTA.roles() || []).length) { set({ step: 'escolha', semPapel: true, intent: '', intentErr: false, termsErr: false, toast: '' }); return top(); }
+      if (login && contaAberta() && !(window.CONTA.roles() || []).length) { set({ step: 'escolha', semPapel: true, intent: '', intentErr: false, toast: '' }); return top(); }
       if (login) return go('pronto')();
       if (st.intent === 'treinador') return go('dados')();
       return go('pronto')();
@@ -502,7 +502,6 @@ class Component extends DCLogic {
         forgot: () => { const em = (st.email || '').trim(); if (em.indexOf('@') < 1) return toast('Informe o e-mail da conta primeiro.'); window.CONTA.recover(em).then((r) => toast(r.ok ? 'Se houver uma conta com ' + em + ', enviamos um link para criar uma senha nova.' : (r.offline ? 'Sem conexão com o servidor.' : 'Não foi possível enviar: ' + (r.msg || r.status)))); },
       emailCls: 'input' + (st.emailExists ? ' is-err' : ''), emailExists: st.emailExists, noExists: !st.emailExists,
       loginExisting: () => { set(window.CONTA ? { flow: 'entrar', scn: '', emailExists: false, step: 'conta', pw: '', toast: 'Digite a senha da sua conta.' } : { flow: 'entrar', scn: '', emailExists: false, step: 'codigo', toast: '' }); top(); },
-      termsOn: String(!!st.terms), termsCls: 'check' + (st.terms ? ' is-on' : ''), termsErr: st.termsErr, toggleTerms: () => set({ terms: !st.terms, termsErr: false }),
       submit: () => {
         if (np) {
           const pw1 = st.pw || '';
@@ -518,8 +517,8 @@ class Component extends DCLogic {
         // conta real: confere todos os campos de uma vez e leva o cursor ao primeiro que falta
         if (window.CONTA && !st.scn) {
           const email = (st.email || '').trim(), pw = st.pw || '';
-          const er = { nameErr: !login && !!conta.askName && !(st.name || '').trim(), emailErr: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), pwErr: pw.length < (login ? 1 : 8), termsErr: !!conta.askTerms && !st.terms };
-          if (er.nameErr || er.emailErr || er.pwErr || er.termsErr) {
+          const er = { nameErr: !login && !!conta.askName && !(st.name || '').trim(), emailErr: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), pwErr: pw.length < (login ? 1 : 8) };
+          if (er.nameErr || er.emailErr || er.pwErr) {
             set(Object.assign(er, { toast: '' }));
             const alvo = er.nameErr ? 'onb-nome' : er.emailErr ? 'onb-email' : er.pwErr ? 'onb-senha' : '';
             if (alvo) setTimeout(() => { const el = document.getElementById(alvo); if (el) el.focus(); }, 30);
@@ -544,7 +543,6 @@ class Component extends DCLogic {
         set({ step: 'codigo', toast: '' }); top();
       },
       social: (e) => {
-        if (conta.askTerms && !st.terms) return set({ termsErr: true });
         // produto: login real com Google (o servidor devolve a pessoa já autenticada para esta página)
         if (window.CONTA && !st.scn && !document.documentElement.classList.contains('demo')) {
           if (/Apple/.test((e && e.target && e.target.textContent) || '')) return toast('Entrar com Apple ainda não está disponível. Use o Google ou e-mail e senha.');
@@ -588,7 +586,6 @@ class Component extends DCLogic {
       if (!st.intent) return set({ intentErr: true });
       const tr = st.intent === 'treinador';
       if (st.semPapel && contaAberta()) {
-        if (!st.terms) return set({ termsErr: true });
         if (window.CONTA.confirmAdult) window.CONTA.confirmAdult();
         set({ busy: true });
         return window.CONTA.addRole(st.intent).then(() => window.CONTA.syncRoles()).then(() => {
@@ -600,7 +597,7 @@ class Component extends DCLogic {
       }
       set(Object.assign({ step: 'conta', flow: tr ? 'treinador' : 'aluno' }, tr && !st.dadosSaved ? LIMPO : {})); top();
     };
-    const esc = { eyebrow: st.semPapel ? 'Sua conta' : 'Criar conta', terms: !!st.semPapel, alt: !st.semPapel, termsErr: !!st.termsErr };
+    const esc = { eyebrow: st.semPapel ? 'Sua conta' : 'Criar conta', terms: !!st.semPapel, alt: !st.semPapel };
 
     // ---------- primeiros dados (ACC05 · Cadastro VFINAL + Componentes-16 · cidade) ----------
     const MODS = ['crossfit', 'musculacao', 'funcional', 'lpo', 'corrida', 'pilates', 'yoga', 'lutas'];
