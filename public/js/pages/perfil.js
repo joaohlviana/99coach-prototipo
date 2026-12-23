@@ -69,7 +69,8 @@ class Component extends DCLogic {
     const removed = st.scn === 'retirado';
     const own = st.user === 'rafael';
     const preview = own && st.preview;
-    const U = st.user ? USERS[st.user] : null;
+    // perfil real: o login de demonstração ("Criar conta mínima" do protótipo) não vale; a conta real vem da sessão
+    const U = st.user && !(x.realLive || (window.REAL && window.REAL.has(x.id))) ? USERS[st.user] : null;
     const all = x.offers.concat(x.progs);
     const o = st.offer && all.indexOf(st.offer) >= 0 ? OF[st.offer] : null;
     // perfil real: a trilha e a busca do topo falam do esporte e da cidade DESTE profissional, não de uma busca padrão
@@ -220,7 +221,7 @@ class Component extends DCLogic {
     }
     // ---------- folhas ----------
     const btn = (label, go, k) => ({ label: label, go: go, cls: 'btn btn--block btn--lg v4-wrapbtn ' + (k === 2 ? 'btn--outline' : k === 3 ? 'btn--ghost' : k === 4 ? 'btn--brand' : 'btn--primary') });
-    const logged = !!st.user;
+    const logged = !!U;
     const login = (after) => () => set({ sheet: 'entrar', after: after });
     const so = o && o.flow === 'contratar' ? o : OF.sessao;   // pagamento: oferta apta (sessão ou programa)
     const sp = o && o.flow === 'pedido' ? o : OF.online;     // pedido sujeito a aceite
@@ -321,6 +322,7 @@ class Component extends DCLogic {
 
     // seção vazia não aparece para visitante: só o dono vê o que falta preencher
     const mine = own || ownReal;
+    const realContato = x.realLive ? (x.receives === false ? () => window.NAV.toSearch(this) : () => (window.TRACK && window.TRACK('contact.intent_started', { trainer_slug: x.id, canal: 'pedido' }), GO('@publico', { s: 'pedir', id: x.id }))) : null;
     // ---------- perfil do próprio treinador (cadastro, não importado): layout enxuto ----------
     const nv = !TR[x.id] && !x.imported && !x.pending;
     const nvFirst = x.first || String(x.name || '').split(' ')[0];
@@ -387,13 +389,13 @@ class Component extends DCLogic {
       showSlots: x.id === 'rafael', noSlots: x.id !== 'rafael', noSlotsText: x.avail === 'nao' ? x.first + ' não está recebendo novos alunos; a agenda não é exibida.' : x.imported ? 'Perfis importados não mostram agenda.' : x.first + ' não publicou agenda. Os horários são combinados depois da contratação ou do aceite.', slotDays, mapOff: !st.map, mapOn: !!st.map, loadMap: () => set({ map: true }),
       reviews, revBtn: x.reviews.length > 3, revBtnLabel: st.revMore ? 'Mostrar menos' : 'Mostrar mais avaliações', moreRev: () => set({ revMore: !st.revMore }), goRev: () => { set({ sec: 'Avaliações' }); goSec('avaliacoes'); },
       openFix: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('fix'), openReport: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('report'),
-      hasA: !!A && !(nv && !nvTemOf), A: (nv && !nvTemOf && A) ? Object.assign({}, A, { title: 'Fale com ' + nvFirst, barLine: 'Tire dúvidas e combine o acompanhamento', short: 'Contato', label: 'Entrar em contato', isAnchor: false, hasAction: true, go: preview ? open('previa') : open('msg', { topic: msgTopic }) }) : (A || {}), goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
+      hasA: !!A && !(nv && !nvTemOf), A: (nv && !nvTemOf && A) ? Object.assign({}, A, { title: 'Fale com ' + nvFirst, barLine: 'Tire dúvidas e combine o acompanhamento', short: 'Contato', label: 'Entrar em contato', isAnchor: false, hasAction: true, go: preview ? open('previa') : (realContato || open('msg', { topic: msgTopic })) }) : (A || {}), goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
       sheetOn: !!raw, sh, close, payOpts, dlgCls: 'card v4-sheet' + (st.sheet === 'menu' ? ' v4-sheet--menu' : ''), sheetTop: st.y + 'px', toastTop: st.ty + 'px',
       vline: LINE[x.id] || (x.role + ' · ' + x.city), vrole: x.role + ' · ' + x.city + ({ rafael: ' · Centro e Zona Sul', gabriel: ' · Gleba Palhano', carolina: ' · Zona Sul' }[x.id] || ''), dist, how, hasHow: how.length > 0, faqs,
       faqSub: x.id === 'rafael' ? 'Respostas escritas pelo Rafael. Regras de pagamento e reembolso são da 99Coach.' : '',
       ownLine, rev1: reviews[0] || { who: '', what: '', text: '' }, rev2: reviews[1] || { who: '', what: '', text: '' }, hasRev2: reviews.length > 1, bioRot: st.bio ? 'transform: rotate(180deg)' : '',
       noPicker: !showPicker, showBox: !showPicker || !o || !(A && A.price), sideLabel: showPicker ? 'Serviços' : 'Próxima etapa',
-      showMsg: x.id === 'rafael' && !(own && !preview), canMsg: !x.imported && !(own && !preview), noMsg: false, openMsg: preview ? open('previa') : open('msg', { topic: msgTopic }),
+      showMsg: x.id === 'rafael' && !(own && !preview), canMsg: !x.imported && !(own && !preview), noMsg: false, openMsg: preview ? open('previa') : (realContato || open('msg', { topic: msgTopic })),
       showCmp: x.id === 'rafael', pickBase: () => set({ offer: 'base' }), pickOnline: () => set({ offer: 'online' }),
       cmpProgCls: 'btn btn--sm ' + (st.offer === 'base' ? 'btn--primary' : 'btn--outline'), cmpProgLbl: st.bought === 'base' ? 'Comprado' : st.offer === 'base' ? 'Escolhido' : 'Escolher programa',
       cmpOnCls: 'btn btn--sm ' + (st.offer === 'online' ? 'btn--primary' : 'btn--outline'), cmpOnLbl: st.user === 'ana' ? 'Seu acompanhamento' : st.offer === 'online' ? 'Escolhido' : 'Escolher acompanhamento',
