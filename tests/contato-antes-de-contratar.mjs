@@ -103,6 +103,7 @@ await a2.evaluate(() => GO('CONT03', { id: 'C9' })); ok('B9 aluno é levado a ou
 await a2.evaluate(() => GO('CONT03', { id: 'nao-existe' })); ok('B10 conversa de outra pessoa não abre', await ve(a2, /Conversa não encontrada/));
 await a2.evaluate(() => { location.hash = '#publico-pedir-walner-teste'; }); ok('B11 link antigo de pedido abre o contato', await ve(a2, /FALE COM WALNER/i));
 await perfil(a2, 'jb-teste'); await a2.locator('.vfp-side button', { hasText: 'Entrar em contato' }).click(); ok('B12 escrever de novo ao mesmo treinador começa do zero', await ve(a2, /FALE COM JB/i) && await a2.inputValue('#ct-msg') === '');
+await a2.setViewportSize({ width: 390, height: 844 }); ok('celular: tela de contato sem a barra de baixo', await a2.evaluate(() => !document.querySelector('.onb-tabbar') || getComputedStyle(document.querySelector('.onb-tabbar')).display === 'none')); await a2.setViewportSize({ width: 1280, height: 900 });
 const larg = await Promise.all([al, t2].map((p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))); ok('sem rolagem lateral no celular', larg.every(Boolean), larg);
 const errs = [al, t1, a2, t2].flatMap((p) => p.errs); ok('sem erro de script', !errs.length, errs);
 await b.close(); console.log(falhas ? falhas + ' FALHA(S)' : 'TUDO OK'); process.exit(falhas ? 1 : 0);

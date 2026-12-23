@@ -1803,6 +1803,9 @@ div.p2-mrow__main{cursor:default}
 /* contato antes de contratar: escrever, lista e conversa */
 .ct{width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding-bottom:48px}
 .ct--novo{max-width:560px}
+/* escrever para o treinador é uma tarefa só: sem a barra de baixo no celular ("Voltar ao perfil" fica no topo) */
+#app:has(.ct--novo) .onb-tabbar{display:none}
+@media (max-width:599px){#app .onb-app:has(.ct--novo){padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.ct--novo{padding-bottom:0}}
 .ct p{margin:0}
 .ct-back{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
 .ct-card{padding:28px;display:flex;flex-direction:column;gap:24px}
