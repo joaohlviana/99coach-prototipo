@@ -1082,6 +1082,8 @@ html,body{margin:0;background:#EFEDEA}
 /* camadas: 30 barra fixa · 50 folha · 60 diálogo · 70 aviso rápido */
 .v4-bar,.v4-tabbar{display:none}
 .v4-bar__t{flex:1;min-width:0;line-height:1.25}
+/* nome comprido na barra de baixo: sempre uma linha, cortado com reticências */
+.vfp .v4-bar__t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v4 .tabbar__it{background:none;border:0;color:inherit;font-size:11px;min-width:64px;min-height:44px;justify-content:center}
 .v4-scrim{position:absolute;inset:0;background:rgba(18,18,20,.45);z-index:50}
 .v4-sheet{position:absolute;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));z-index:60;padding:0;box-shadow:var(--sh-float)}
