@@ -14,7 +14,7 @@ REG.screen({
     var run = function () {
       if (ui.busy) return;
       ctx.setUi({ busy: true, err: '', done: '' });
-      var out = { geradoEm: new Date().toISOString(), origem: '99coach — exportação feita no navegador da própria conta', conta: null, treinador: null, vinculos: [], pedidos: [], horarios: [], sessoes: [], mensagens: [], falhas: [] };
+      var out = { geradoEm: new Date().toISOString(), origem: '99coach — exportação feita no navegador da própria conta', conta: null, treinador: null, vinculos: [], pedidos: [], horarios: [], sessoes: [], mensagens: [], contatos: [], falhas: [] };
       var fail = function (what, r) { if (!r || !r.ok) out.falhas.push(what); return r && r.ok; };
       C.me().then(function (r) { if (fail('conta', r)) out.conta = (r.data || [])[0] || null; return C.links(); })
         .then(function (L) {
@@ -30,6 +30,8 @@ REG.screen({
           });
           return chain;
         })
+        // conversas de antes do acompanhamento, com as mensagens
+        .then(function () { return C.rpc('contacts_list').then(function (r) { if (!fail('contatos', r)) return null; var ch = Promise.resolve(); (r.data || []).forEach(function (c) { ch = ch.then(function () { return C.rpc('contact_get', { p_contact: c.id }); }).then(function (x) { if (fail('mensagens de contato', x) && x.data) out.contatos.push(x.data); }); }); return ch; }); })
         .then(function () { return area === 'treinador' && C.loadTrainer ? C.loadTrainer().then(function (t) { out.treinador = t || null; }) : null; })
         .then(function () {
           var day = new Date().toISOString().slice(0, 10);

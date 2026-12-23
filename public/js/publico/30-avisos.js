@@ -1,11 +1,11 @@
 /* AVISOS · Avisos dentro do app (conta real). Calculados no servidor a partir do que já existe: mensagens, pedidos,
    treinos, formulários e horários. O aviso diz o tipo e de quem veio, nunca o texto da mensagem, da resposta ou do treino.
-   A pessoa escolhe os tipos que não quer ver. Não há aviso por e-mail nem no celular ainda, e a tela diz isso. */
+   A pessoa escolhe os tipos que não quer ver. O e-mail é opcional e leva só o tipo do aviso; no celular ainda não há aviso. */
 REG.screen({
   page: 'publico', key: 'avisos', id: 'AVISOS', title: 'Avisos', nav: 'conta',
   vals: function (ctx) {
     var C = window.CONTA, ui = ctx.ui, logged = !!(C && C.session());
-    var KINDS = [['mensagem', 'Mensagens'], ['pedido', 'Pedidos de acompanhamento'], ['treino', 'Treino novo ou alterado'], ['registro', 'Registros de treino'], ['comentario', 'Comentários no registro'], ['formulario', 'Formulários'], ['horario', 'Horários']];
+    var KINDS = [['contato', 'Contatos antes de contratar'], ['mensagem', 'Mensagens'], ['pedido', 'Pedidos de acompanhamento'], ['treino', 'Treino novo ou alterado'], ['registro', 'Registros de treino'], ['comentario', 'Comentários no registro'], ['formulario', 'Formulários'], ['horario', 'Horários']];
     var load = function () { ctx.setUi({ asked: true, loading: true }); C.rpc('my_notices', {}).then(function (r) { ctx.setUi({ loading: false, fail: !r.ok, data: r.ok ? (r.data || { items: [], muted: [] }) : ui.data }); }); };
     if (logged && !ui.asked) load();
     var d = ui.data || { items: [], muted: [] }, muted = d.muted || [];
@@ -13,6 +13,8 @@ REG.screen({
     var when = function (s) { var t = new Date(s), now = new Date(); return t.toDateString() === now.toDateString() ? 'hoje às ' + t.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : t.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + t.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
     var text = function (n) {
       var w = first(n.who);
+      if (n.kind === 'contato') return n.extra === 'novo' ? [w + ' entrou em contato', 'Responder'] : n.extra === 'proposta' ? [w + ' enviou uma proposta', 'Ver proposta'] : n.extra === 'lembrete' ? [w + ' espera sua resposta há mais de 48 horas', 'Responder']
+        : n.extra === 'sem_resposta' ? [w + ' ainda não respondeu. Que tal falar com outro treinador?', 'Abrir conversa'] : n.extra === 'inicio' ? ['Seu acompanhamento com ' + w + ' começou', 'Abrir'] : [w + ' respondeu sua mensagem', 'Abrir conversa'];
       if (n.kind === 'mensagem') return [U.plural(n.n, 'mensagem não lida', 'mensagens não lidas') + ' de ' + w, 'Abrir conversa'];
       if (n.kind === 'pedido') return n.mine === 'treinador' ? [w + ' pediu acompanhamento', 'Ver pedidos'] : [w + (n.extra === 'aceito' ? ' aceitou seu pedido' : ' respondeu seu pedido: não pode atender agora'), 'Abrir'];
       if (n.kind === 'treino') return [n.extra === 'versao' ? w + ' alterou seu treino (versão ' + n.n + ')' : w + ' atribuiu um treino a você', 'Ver treino'];
@@ -24,6 +26,7 @@ REG.screen({
     };
     var open = function (n) {
       return function () {
+        if (n.kind === 'contato' && n.extra !== 'inicio') return GO('CONT03', { id: n.link });
         if (n.mine === 'treinador') { if (n.kind === 'pedido') return GO('REL06'); if (n.kind === 'horario') return GO('TRE20'); if (n.kind === 'mensagem') return GO('TRE25'); return window.NAV.go('treinador', { s: 'alunoreal', id: 'lk_' + n.link }, null); }
         if (n.link && window.ACCT && window.ACCT.pickTrainer) window.ACCT.pickTrainer(n.link);
         GO(n.kind === 'mensagem' ? 'ALU05' : 'H10');

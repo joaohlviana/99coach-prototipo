@@ -85,12 +85,12 @@ const p2 = await c2.newPage(); p2.on('pageerror', (e) => errs.push(e.message.sli
 await p2.goto(B + '/treinador/' + slug, { waitUntil: 'load' });
 await p2.waitForFunction(() => /SENA/.test(document.getElementById('app').innerText), null, { timeout: 20000 }).catch(() => {});
 const t2 = await p2.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
-ok('13 perfil público mostra a formação como declarada pelo treinador', /Formação.{0,10}Tecnólogo en Actividad Física — SENA \(Colombia\).{0,10}Declarada pelo treinador/i.test(t2), (t2.match(/.{0,60}SENA.{0,60}/) || ['sem formação na tela'])[0]);
-const sv = await p2.evaluate(() => [...document.querySelectorAll('#app .vfp-plans .plan')].map((e) => e.innerText.replace(/\s+/g, ' ')));
+ok('13 perfil público mostra a formação como declarada pelo treinador', /Formação declarada.{0,4}Tecnólogo en Actividad Física — SENA \(Colombia\)/i.test(t2), (t2.match(/.{0,60}SENA.{0,60}/) || ['sem formação na tela'])[0]);
+const sv = await p2.evaluate(() => [...document.querySelectorAll('#app .cx-s')].map((e) => e.innerText.replace(/\s+/g, ' ')));
 ok('14a seção de serviços lista os 3 publicados (sem o rascunho), o principal primeiro', sv.length === 3 && /Pacote de 8 aulas/.test(sv[0]) && /Clase individual online/.test(sv[1]) && /Pacote de 16 aulas/.test(sv[2]) && !sv.some((x) => /Rascunho/.test(x)), sv);
-ok('14b cada serviço com preço e unidade', /R\$ ?600.{0,4}\/ pacote/i.test(sv[0] || '') && /R\$ ?90.{0,4}\/ sessão/i.test(sv[1] || '') && /R\$ ?1\.050.{0,4}\/ pacote/i.test(sv[2] || ''), sv);
+ok('14b cada serviço com preço e unidade', /R\$ ?600.{0,4}pagamento único/i.test(sv[0] || '') && /R\$ ?90.{0,4}por sessão/i.test(sv[1] || '') && /R\$ ?1\.050.{0,4}pagamento único/i.test(sv[2] || ''), sv);
 ok('14c a seção não diz que não há serviços', !/Ainda sem serviços publicados/.test(t2), (t2.match(/.{0,40}Ainda sem serviços.{0,40}/) || [''])[0]);
-ok('14 preço do pacote aparece como "/ pacote"', /Pacote de 8 aulas · R\$ ?600[^/]{0,6}\/ pacote/.test(t2), (t2.match(/Pacote de 8 aulas.{0,40}/) || ['sem pacote na tela'])[0]);
+ok('14 o preço do pacote aparece também na caixa de contato', /Pacote de 8 aulas ?R\$ ?600/.test(t2), (t2.match(/Pacote de 8 aulas.{0,40}/) || ['sem pacote na tela'])[0]);
 await c2.close();
 ok('15 sem erro na página', errs.length === 0, errs);
 await b.close();

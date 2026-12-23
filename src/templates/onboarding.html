@@ -415,6 +415,7 @@
             <div class="onb-grid2">
               <div class="field"><label class="field__label" for="cc-cref">Número do CREF</label><div class="input"><input id="cc-cref" type="text" value="{{k.cref}}" onInput="{{k.setCref}}"></div></div>
               <div class="field"><label class="field__label" for="cc-for">Formação</label><div class="input"><input id="cc-for" type="text" value="{{k.formacao}}" onInput="{{k.setFormacao}}"></div></div>
+              <div class="field"><label class="field__label" for="cc-exp">Tempo de experiência</label><div class="input"><input id="cc-exp" type="text" maxlength="80" placeholder="Ex.: 8 anos como personal trainer" value="{{k.experiencia}}" onInput="{{k.setExperiencia}}"></div><span class="field__help">Aparece em destaque no seu perfil.</span></div>
             </div>
             <div class="onb-upload"><i class="ic ic--sm i-upload" aria-hidden="true"></i><div><b>{{k.docTitle}}</b><span class="v4-sub">{{k.docSub}}</span></div><sc-if value="{{k.canSend}}" hint-placeholder-val="{{ true }}"><label class="btn btn--outline btn--sm onb-file"><input type="file" accept="image/*,application/pdf" class="onb-file__in" onChange="{{k.send}}">Enviar foto ou PDF</label></sc-if><sc-if value="{{k.sent}}" hint-placeholder-val="{{ false }}"><span class="badge badge--warn">Em conferência</span></sc-if></div>
             <div class="field"><span class="field__label">Certificações (declaradas)</span>

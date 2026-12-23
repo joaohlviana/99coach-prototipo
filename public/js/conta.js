@@ -184,6 +184,7 @@
       row.area = row.regions[0] || null;
       // formação declarada (curso e instituição): aparece no perfil como declarada pelo treinador
       if (st.formacao != null) row.education = String(st.formacao || '').trim().slice(0, 160) || null;
+      if (st.experiencia != null) row.experience = String(st.experiencia || '').trim().slice(0, 80) || null;
       // apresentação e disponibilidade para novos alunos (com a data em que foi informada); só vai o que a pessoa preencheu
       if (st.pitch != null) row.pitch = String(st.pitch || '').trim().slice(0, 300) || null;
       if (st.bio != null) row.bio = String(st.bio || '').trim().slice(0, 4000) || null;
@@ -270,12 +271,12 @@
       var uid = sess.user.id, out = null;
       var BACK = {}; Object.keys(SPORT).forEach(function (k) { BACK[SPORT[k]] = k; });
       var REG_BACK = {}; Object.keys(REGIAO).forEach(function (k) { REG_BACK[REGIAO[k]] = k; });
-      return db('GET', 'trainers?select=id,slug,name,city_id,regions,formats,languages,specialty,cref,status,pitch,bio,availability,availability_informed_on&user_id=eq.' + encodeURIComponent(uid)).then(function (r) {
+      return db('GET', 'trainers?select=id,slug,name,city_id,regions,formats,languages,specialty,cref,status,pitch,bio,education,experience,availability,availability_informed_on&user_id=eq.' + encodeURIComponent(uid)).then(function (r) {
         var t = r.ok && r.data && r.data[0]; if (!t) return null;
         keepSlug(t.slug);
         out = { name: t.name || '', cref: t.cref || '', pres: (t.formats || []).indexOf('presencial') >= 0, onl: (t.formats || []).indexOf('online') >= 0,
           regions: {}, langs: {}, sports: {}, published: t.status === 'publicado', dadosSaved: true, serverSlug: t.slug, pubSlug: t.status === 'publicado' ? t.slug : '',
-          pitch: t.pitch || '', bio: t.bio || '', avail: t.availability === 'aceita' ? 'sim' : (t.availability === 'sem_vaga' ? 'nao' : (t.availability_informed_on ? 'nd' : '')), availOn: t.availability_informed_on || '' };
+          pitch: t.pitch || '', bio: t.bio || '', formacao: t.education || '', experiencia: t.experience || '', avail: t.availability === 'aceita' ? 'sim' : (t.availability === 'sem_vaga' ? 'nao' : (t.availability_informed_on ? 'nd' : '')), availOn: t.availability_informed_on || '' };
         (t.regions || []).forEach(function (x) { out.regions[REG_BACK[x] || x] = true; });
         (t.languages && t.languages.length ? t.languages : ['pt']).forEach(function (x) { out.langs[x] = true; });
         return Promise.all([

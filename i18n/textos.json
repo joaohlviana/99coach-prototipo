@@ -7206,5 +7206,77 @@
  "Voltar para a busca:": {
   "en": "Back to search:",
   "es": "Volver a la búsqueda:"
+ },
+ "Quero este": {
+  "en": "I want this one",
+  "es": "Quiero este"
+ },
+ "De qualquer lugar": {
+  "en": "From anywhere",
+  "es": "Desde cualquier lugar"
+ },
+ "Ver menos": {
+  "en": "See less",
+  "es": "Ver menos"
+ },
+ "por mês": {
+  "en": "per month",
+  "es": "por mes"
+ },
+ "por sessão": {
+  "en": "per session",
+  "es": "por sesión"
+ },
+ "por aula": {
+  "en": "per class",
+  "es": "por clase"
+ },
+ "Sobre mim": {
+  "en": "About me",
+  "es": "Sobre mí"
+ },
+ "Formação declarada": {
+  "en": "Stated education",
+  "es": "Formación declarada"
+ },
+ "Experiência": {
+  "en": "Experience",
+  "es": "Experiencia"
+ },
+ "Informado, ainda não verificado": {
+  "en": "Provided, not verified yet",
+  "es": "Informado, aún sin verificar"
+ },
+ "Tire suas dúvidas sem compromisso. Mensagem não é contratação.": {
+  "en": "Ask anything, no commitment. A message is not a purchase.",
+  "es": "Resuelve tus dudas sin compromiso. Un mensaje no es una contratación."
+ },
+ "Tire suas dúvidas": {
+  "en": "Ask your questions",
+  "es": "Resuelve tus dudas"
+ },
+ "Como faço o pagamento?": {
+  "en": "How do I pay?",
+  "es": "¿Cómo hago el pago?"
+ },
+ "Direto com o treinador, pelo meio que vocês combinarem. O pagamento pela 99Coach ainda não está disponível.": {
+  "en": "Directly with the coach, however you both agree. Paying through 99Coach is not available yet.",
+  "es": "Directamente con el entrenador, por el medio que acuerden. El pago por 99Coach aún no está disponible."
+ },
+ "Não. Mensagem serve para tirar dúvidas. O acompanhamento só começa quando você e o treinador confirmam.": {
+  "en": "No. Messages are for asking questions. Coaching only starts when you and the coach both confirm.",
+  "es": "No. Los mensajes son para resolver dudas. El acompañamiento solo comienza cuando tú y el entrenador lo confirman."
+ },
+ "Use “Corrigir ou retirar dados públicos” ou “Denunciar perfil”, no fim desta página. Para pedir correção não precisa de cadastro.": {
+  "en": "Use “Correct or remove public data” or “Report profile” at the end of this page. You don't need an account to ask for a correction.",
+  "es": "Usa “Corregir o retirar datos públicos” o “Denunciar perfil”, al final de esta página. No necesitas cuenta para pedir una corrección."
+ },
+ "Sem vagas agora": {
+  "en": "No openings right now",
+  "es": "Sin cupos ahora"
+ },
+ "Salve o perfil para voltar depois ou veja outros treinadores.": {
+  "en": "Save the profile to come back later, or see other coaches.",
+  "es": "Guarda el perfil para volver después o mira otros entrenadores."
  }
 }

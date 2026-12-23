@@ -3,6 +3,8 @@
 REG.screen({
   page: 'publico', key: 'pedir', id: 'PUB17', title: 'Pedir acompanhamento', nav: 'explorar',
   vals: function (ctx) {
+    // o pedido virou conversa: links antigos (#publico-pedir-...) abrem a tela de contato
+    if (!document.documentElement.classList.contains('demo') && window.CONTA && window.CONTA.rpc) setTimeout(function () { GO('CONT01', { id: String(ctx.id || '') }); }, 0);
     var C = window.CONTA, ui = ctx.ui, slug = String(ctx.id || ''), t = window.REAL ? window.REAL.get(slug) : null, logged = !!(C && C.session());
     var name = t ? t.name : 'o treinador', first = String(name).split(' ')[0];
     var send = function () {

@@ -38158,5 +38158,481 @@
  "Sua conta": {
   "en": "Your account",
   "es": "Tu cuenta"
+ },
+ "Emagrecer": {
+  "en": "Lose weight",
+  "es": "Bajar de peso"
+ },
+ "Ganhar massa": {
+  "en": "Build muscle",
+  "es": "Ganar masa"
+ },
+ "Quantas vezes por semana": {
+  "en": "How many times a week",
+  "es": "Cuántas veces por semana"
+ },
+ "1 a 2": {
+  "en": "1 to 2",
+  "es": "1 a 2"
+ },
+ "4 ou mais": {
+  "en": "4 or more",
+  "es": "4 o más"
+ },
+ "Quando quer começar": {
+  "en": "When do you want to start",
+  "es": "Cuándo quieres empezar"
+ },
+ "Este mês": {
+  "en": "This month",
+  "es": "Este mes"
+ },
+ "Ainda vendo": {
+  "en": "Still deciding",
+  "es": "Todavía viendo"
+ },
+ "Ex.: quero voltar a treinar, tenho 1 hora por dia.": {
+  "en": "E.g. I want to get back to training, I have 1 hour a day.",
+  "es": "Ej.: quiero volver a entrenar, tengo 1 hora por día."
+ },
+ "Ex.: treino à noite, tenho halteres em casa.": {
+  "en": "E.g. I train at night, I have dumbbells at home.",
+  "es": "Ej.: entreno de noche, tengo mancuernas en casa."
+ },
+ "Escreva sua mensagem ou marque uma opção acima.": {
+  "en": "Write your message or pick an option above.",
+  "es": "Escribe tu mensaje o marca una opción arriba."
+ },
+ "Mensagem não é contratação. Nada é cobrado.": {
+  "en": "A message is not a purchase. Nothing is charged.",
+  "es": "Un mensaje no es una contratación. No se cobra nada."
+ },
+ "Ao enviar, você aceita os": {
+  "en": "By sending, you accept the",
+  "es": "Al enviar, aceptas los"
+ },
+ "Para onde vai a resposta?": {
+  "en": "Where should the reply go?",
+  "es": "¿A dónde va la respuesta?"
+ },
+ "Continuar com o Google": {
+  "en": "Continue with Google",
+  "es": "Continuar con Google"
+ },
+ "Seu nome": {
+  "en": "Your name",
+  "es": "Tu nombre"
+ },
+ "Enviamos um código de 6 números para": {
+  "en": "We sent a 6-digit code to",
+  "es": "Enviamos un código de 6 números a"
+ },
+ "Confirmar e enviar mensagem": {
+  "en": "Confirm and send message",
+  "es": "Confirmar y enviar mensaje"
+ },
+ "Escreva seu nome.": {
+  "en": "Write your name.",
+  "es": "Escribe tu nombre."
+ },
+ "Confira o e-mail.": {
+  "en": "Check the email address.",
+  "es": "Revisa el correo."
+ },
+ "Código incorreto ou vencido.": {
+  "en": "Wrong or expired code.",
+  "es": "Código incorrecto o vencido."
+ },
+ "Sem conexão. O que você escreveu continua aqui.": {
+  "en": "No connection. What you wrote is still here.",
+  "es": "Sin conexión. Lo que escribiste sigue aquí."
+ },
+ "Aguarde um minuto para pedir outro código.": {
+  "en": "Wait a minute before asking for another code.",
+  "es": "Espera un minuto para pedir otro código."
+ },
+ "Não foi possível enviar o código. Confira o e-mail.": {
+  "en": "We couldn't send the code. Check the email address.",
+  "es": "No se pudo enviar el código. Revisa el correo."
+ },
+ "Não foi possível concluir agora.": {
+  "en": "We couldn't finish this now.",
+  "es": "No se pudo completar ahora."
+ },
+ "A resposta aparece em Minhas conversas.": {
+  "en": "The reply will show up in My conversations.",
+  "es": "La respuesta aparece en Mis conversaciones."
+ },
+ "Vocês combinam": {
+  "en": "You agree on the details",
+  "es": "Se ponen de acuerdo"
+ },
+ "Serviço, horários e pagamento, direto entre vocês.": {
+  "en": "Service, schedule and payment, directly between you.",
+  "es": "Servicio, horarios y pago, directo entre ustedes."
+ },
+ "O acompanhamento começa": {
+  "en": "Coaching starts",
+  "es": "Comienza el acompañamiento"
+ },
+ "Só quando os dois confirmarem. Nada é cobrado pela 99Coach.": {
+  "en": "Only when both of you confirm. 99Coach charges nothing.",
+  "es": "Solo cuando los dos confirmen. 99Coach no cobra nada."
+ },
+ "Ver conversa": {
+  "en": "Open conversation",
+  "es": "Ver conversación"
+ },
+ "Enquanto isso, veja também": {
+  "en": "Meanwhile, take a look at",
+  "es": "Mientras tanto, mira también"
+ },
+ "Serviço escolhido": {
+  "en": "Chosen service",
+  "es": "Servicio elegido"
+ },
+ "Tirar o serviço escolhido": {
+  "en": "Remove the chosen service",
+  "es": "Quitar el servicio elegido"
+ },
+ "Minhas conversas": {
+  "en": "My conversations",
+  "es": "Mis conversaciones"
+ },
+ "Entrar em contato": {
+  "en": "Get in touch",
+  "es": "Contactar"
+ },
+ "Quem escreveu para você antes de começar o acompanhamento.": {
+  "en": "People who wrote to you before starting coaching.",
+  "es": "Quienes te escribieron antes de empezar el acompañamiento."
+ },
+ "Treinadores com quem você falou antes de começar.": {
+  "en": "Coaches you talked to before starting.",
+  "es": "Entrenadores con quienes hablaste antes de empezar."
+ },
+ "Quem escreveu para você pelo perfil": {
+  "en": "People who wrote to you from your profile",
+  "es": "Quienes te escribieron desde tu perfil"
+ },
+ "Treinadores com quem você falou": {
+  "en": "Coaches you talked to",
+  "es": "Entrenadores con quienes hablaste"
+ },
+ "Contatos antes de contratar": {
+  "en": "Contacts before hiring",
+  "es": "Contactos antes de contratar"
+ },
+ "Entre na sua conta para ver suas conversas.": {
+  "en": "Log in to see your conversations.",
+  "es": "Entra en tu cuenta para ver tus conversaciones."
+ },
+ "Entre na sua conta para abrir esta conversa.": {
+  "en": "Log in to open this conversation.",
+  "es": "Entra en tu cuenta para abrir esta conversación."
+ },
+ "Carregando conversas…": {
+  "en": "Loading conversations…",
+  "es": "Cargando conversaciones…"
+ },
+ "Abrindo a conversa…": {
+  "en": "Opening the conversation…",
+  "es": "Abriendo la conversación…"
+ },
+ "Não deu para carregar as conversas agora. Isso não quer dizer que não há nenhuma.": {
+  "en": "We couldn't load the conversations now. That doesn't mean there are none.",
+  "es": "No se pudieron cargar las conversaciones ahora. Eso no quiere decir que no haya ninguna."
+ },
+ "Nenhuma conversa encerrada": {
+  "en": "No closed conversations",
+  "es": "Ninguna conversación cerrada"
+ },
+ "Ninguém escreveu ainda": {
+  "en": "No one has written yet",
+  "es": "Nadie ha escrito todavía"
+ },
+ "Quando alguém escrever pelo seu perfil, a conversa aparece aqui e avisamos por e-mail.": {
+  "en": "When someone writes from your profile, the conversation shows up here and we email you.",
+  "es": "Cuando alguien escriba desde tu perfil, la conversación aparece aquí y te avisamos por correo."
+ },
+ "Escolha um treinador e toque em Entrar em contato.": {
+  "en": "Choose a coach and tap Get in touch.",
+  "es": "Elige un entrenador y toca Contactar."
+ },
+ "Acompanhamento iniciado": {
+  "en": "Coaching started",
+  "es": "Acompañamiento iniciado"
+ },
+ "Quer começar": {
+  "en": "Wants to start",
+  "es": "Quiere empezar"
+ },
+ "Respondeu": {
+  "en": "Replied",
+  "es": "Respondió"
+ },
+ "Quer saber mais": {
+  "en": "Wants to know more",
+  "es": "Quiere saber más"
+ },
+ "Não lidas": {
+  "en": "Unread",
+  "es": "Sin leer"
+ },
+ "Todas as conversas": {
+  "en": "All conversations",
+  "es": "Todas las conversaciones"
+ },
+ "Entrou em contato pelo seu perfil": {
+  "en": "Got in touch from your profile",
+  "es": "Te contactó desde tu perfil"
+ },
+ "Interesse": {
+  "en": "Interested in",
+  "es": "Interés"
+ },
+ "Você perguntou sobre": {
+  "en": "You asked about",
+  "es": "Preguntaste por"
+ },
+ "Aceitar e começar": {
+  "en": "Accept and start",
+  "es": "Aceptar y empezar"
+ },
+ "Substituída por uma proposta mais nova": {
+  "en": "Replaced by a newer offer",
+  "es": "Reemplazada por una propuesta más nueva"
+ },
+ "Sua proposta": {
+  "en": "Your offer",
+  "es": "Tu propuesta"
+ },
+ "Valor em reais": {
+  "en": "Price in Brazilian reais",
+  "es": "Valor en reales"
+ },
+ "Ex.: Acompanhamento online": {
+  "en": "E.g. Online coaching",
+  "es": "Ej.: Acompañamiento online"
+ },
+ "Ex.: 4 treinos por semana e ajuste a cada 15 dias": {
+  "en": "E.g. 4 workouts a week, adjusted every 15 days",
+  "es": "Ej.: 4 entrenamientos por semana y ajuste cada 15 días"
+ },
+ "Ex.: 180": {
+  "en": "E.g. 180",
+  "es": "Ej.: 180"
+ },
+ "Enviar proposta": {
+  "en": "Send offer",
+  "es": "Enviar propuesta"
+ },
+ "Enviar outra proposta": {
+  "en": "Send another offer",
+  "es": "Enviar otra propuesta"
+ },
+ "Dê um nome à proposta.": {
+  "en": "Give the offer a name.",
+  "es": "Ponle un nombre a la propuesta."
+ },
+ "Informe o valor da proposta.": {
+  "en": "Enter the offer price.",
+  "es": "Indica el valor de la propuesta."
+ },
+ "Confirmar início": {
+  "en": "Confirm start",
+  "es": "Confirmar inicio"
+ },
+ "Confirmar este serviço": {
+  "en": "Confirm this service",
+  "es": "Confirmar este servicio"
+ },
+ "Confirmar o serviço?": {
+  "en": "Confirm the service?",
+  "es": "¿Confirmar el servicio?"
+ },
+ "Enviar confirmação": {
+  "en": "Send confirmation",
+  "es": "Enviar confirmación"
+ },
+ "Sem vaga agora": {
+  "en": "No openings now",
+  "es": "Sin cupo ahora"
+ },
+ "Avisar que está sem vaga?": {
+  "en": "Say you have no openings?",
+  "es": "¿Avisar que no tienes cupo?"
+ },
+ "Avisar e encerrar": {
+  "en": "Tell them and close",
+  "es": "Avisar y cerrar"
+ },
+ "A conversa é encerrada.": {
+  "en": "The conversation is closed.",
+  "es": "La conversación se cierra."
+ },
+ "Quero começar": {
+  "en": "I want to start",
+  "es": "Quiero empezar"
+ },
+ "Quero começar.": {
+  "en": "I want to start.",
+  "es": "Quiero empezar."
+ },
+ "Nada é cobrado pela 99Coach.": {
+  "en": "99Coach charges nothing.",
+  "es": "99Coach no cobra nada."
+ },
+ "O pagamento é combinado direto entre vocês.": {
+  "en": "You arrange payment directly between you.",
+  "es": "El pago se acuerda directo entre ustedes."
+ },
+ "O acompanhamento começou": {
+  "en": "Coaching has started",
+  "es": "El acompañamiento comenzó"
+ },
+ "Acompanhamento iniciado.": {
+  "en": "Coaching started.",
+  "es": "Acompañamiento iniciado."
+ },
+ "A conversa continua na tela do aluno.": {
+  "en": "The conversation continues on the client's page.",
+  "es": "La conversación sigue en la pantalla del alumno."
+ },
+ "A conversa continua em Mensagens. Responda à preparação para receber seu treino.": {
+  "en": "The conversation continues in Messages. Answer the preparation questions to get your workout.",
+  "es": "La conversación sigue en Mensajes. Responde la preparación para recibir tu entrenamiento."
+ },
+ "Abrir meu acompanhamento": {
+  "en": "Open my coaching",
+  "es": "Abrir mi acompañamiento"
+ },
+ "Conversa encerrada": {
+  "en": "Conversation closed",
+  "es": "Conversación cerrada"
+ },
+ "Conversa encerrada.": {
+  "en": "Conversation closed.",
+  "es": "Conversación cerrada."
+ },
+ "Você avisou que está sem vaga": {
+  "en": "You said you have no openings",
+  "es": "Avisaste que no tienes cupo"
+ },
+ "Ver outros treinadores": {
+  "en": "See other coaches",
+  "es": "Ver otros entrenadores"
+ },
+ "Você bloqueou esta conversa.": {
+  "en": "You blocked this conversation.",
+  "es": "Bloqueaste esta conversación."
+ },
+ "Esta conversa está bloqueada.": {
+  "en": "This conversation is blocked.",
+  "es": "Esta conversación está bloqueada."
+ },
+ "Ninguém consegue enviar mensagem nesta conversa.": {
+  "en": "No one can send messages in this conversation.",
+  "es": "Nadie puede enviar mensajes en esta conversación."
+ },
+ "Você pode desbloquear depois.": {
+  "en": "You can unblock later.",
+  "es": "Puedes desbloquear después."
+ },
+ "Encerrar conversa": {
+  "en": "Close conversation",
+  "es": "Cerrar conversación"
+ },
+ "Encerrar a conversa?": {
+  "en": "Close the conversation?",
+  "es": "¿Cerrar la conversación?"
+ },
+ "As mensagens continuam guardadas em Encerradas.": {
+  "en": "Messages stay saved under Closed.",
+  "es": "Los mensajes quedan guardados en Cerradas."
+ },
+ "Escolha o motivo da denúncia.": {
+  "en": "Choose the reason for the report.",
+  "es": "Elige el motivo de la denuncia."
+ },
+ "Conte o que houve (opcional)": {
+  "en": "Tell us what happened (optional)",
+  "es": "Cuenta qué pasó (opcional)"
+ },
+ "Denúncia enviada. A equipe da 99Coach vai analisar.": {
+  "en": "Report sent. The 99Coach team will review it.",
+  "es": "Denuncia enviada. El equipo de 99Coach la va a analizar."
+ },
+ "Conversa não encontrada.": {
+  "en": "Conversation not found.",
+  "es": "Conversación no encontrada."
+ },
+ "Esta conversa já foi encerrada.": {
+  "en": "This conversation is already closed.",
+  "es": "Esta conversación ya fue cerrada."
+ },
+ "Este treinador não recebe mensagens por aqui.": {
+  "en": "This coach doesn't get messages here.",
+  "es": "Este entrenador no recibe mensajes por aquí."
+ },
+ "Este treinador não está aceitando novos alunos agora.": {
+  "en": "This coach isn't taking new clients right now.",
+  "es": "Este entrenador no está aceptando nuevos alumnos ahora."
+ },
+ "Este perfil é seu.": {
+  "en": "This profile is yours.",
+  "es": "Este perfil es tuyo."
+ },
+ "Não é possível enviar mensagem para este treinador.": {
+  "en": "You can't message this coach.",
+  "es": "No es posible enviar mensajes a este entrenador."
+ },
+ "Você já falou com 10 treinadores hoje. Tente de novo amanhã.": {
+  "en": "You've already contacted 10 coaches today. Try again tomorrow.",
+  "es": "Ya hablaste con 10 entrenadores hoy. Inténtalo mañana."
+ },
+ "Muitas mensagens em pouco tempo. Aguarde um pouco.": {
+  "en": "Too many messages in a short time. Wait a bit.",
+  "es": "Muchos mensajes en poco tiempo. Espera un poco."
+ },
+ "Esta proposta mudou. Confira a mais recente.": {
+  "en": "This offer changed. Check the latest one.",
+  "es": "Esta propuesta cambió. Revisa la más reciente."
+ },
+ "A pessoa ainda não confirmou que quer começar.": {
+  "en": "They haven't confirmed they want to start yet.",
+  "es": "La persona aún no confirmó que quiere empezar."
+ },
+ "Tempo de experiência": {
+  "en": "Years of experience",
+  "es": "Tiempo de experiencia"
+ },
+ "Ex.: 8 anos como personal trainer": {
+  "en": "E.g. 8 years as a personal trainer",
+  "es": "Ej.: 8 años como entrenador personal"
+ },
+ "Aparece em destaque no seu perfil.": {
+  "en": "Highlighted on your profile.",
+  "es": "Aparece destacado en tu perfil."
+ },
+ "Entrou em contato": {
+  "en": "Got in touch",
+  "es": "Te contactó"
+ },
+ "pelo seu perfil": {
+  "en": "from your profile",
+  "es": "desde tu perfil"
+ },
+ "Ver proposta": {
+  "en": "See offer",
+  "es": "Ver propuesta"
+ },
+ "Obrigado pelo contato! No momento estou sem vaga para novos alunos.": {
+  "en": "Thanks for getting in touch! I have no openings for new clients right now.",
+  "es": "¡Gracias por escribirme! En este momento no tengo cupo para nuevos alumnos."
+ },
+ "Tenho interesse em": {
+  "en": "I'm interested in",
+  "es": "Me interesa"
  }
 }

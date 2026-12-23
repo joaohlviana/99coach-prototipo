@@ -33,6 +33,9 @@ REG.screen({
           idl ? C.db('GET', 'form_sends?select=id,link_id,title,status,sent_at,answered_at&status=in.(enviado,respondido)&link_id=in.(' + idl + ')&order=sent_at.desc&limit=100') : Promise.resolve({ ok: true, data: [] })
         ]).then(function (x) { ctx.setUi({ wk: { unread: x[0].ok ? x[0].data || [] : null, regs: x[1].ok ? x[1].data || [] : null, inv: x[2].ok ? x[2].data || [] : null, forms: x[3].ok ? x[3].data || [] : null } }); });
       }
+      // contatos pelo perfil esperando resposta vêm primeiro: é aluno novo
+      if (!ui.ctAsked && C && C.rpc) { ctx.setUi({ ctAsked: true }); C.rpc('contacts_list', {}).then(function (r) { ctx.setUi({ cts: r.ok && Array.isArray(r.data) ? r.data : [] }); }); }
+      (ui.cts || []).filter(function (c) { return c.mine === 'treinador' && c.status === 'aberto' && !c.blocked && c.lastSide === 'aluno'; }).forEach(function (c) { mine.push({ name: c.who, why: c.ready ? 'Quer começar' : 'Entrou em contato', when: c.offer ? c.offer.title : 'pelo seu perfil', act: 'Responder', go: function () { GO('CONT03', { id: c.id }); }, lid: '' }); });
       var wk = ui.wk || {}, byL = {}; L.forEach(function (l) { byL[l.id] = l; });
       var un = {}; (wk.unread || []).forEach(function (m) { un[m.link_id] = (un[m.link_id] || 0) + 1; });
       Object.keys(un).forEach(function (k) { if (byL[k]) mine.push({ name: byL[k].studentName, why: U.plural(un[k], 'mensagem não lida', 'mensagens não lidas'), when: 'responda pela conversa', act: 'Abrir conversa', go: function () { GO('TRE25'); }, lid: k }); });
@@ -134,7 +137,7 @@ REG.screen({
         kpis: kpis,
         counts: U.plural(act, 'aluno ativo', 'alunos ativos') + (paused ? ' · ' + U.plural(paused, 'pausado', 'pausados') : '') + ' · ' + U.plural(R.length, 'pedido aguardando', 'pedidos aguardando'), hasCounts: !empty,
         invite: function () { ctx.go('REL01'); }, goAlunos: function () { ctx.go('H04'); }, goAgenda: function () { ctx.go('TRE20'); }, goMsgs: function () { ctx.go('TRE25'); }, goConteudo: function () { ctx.go('H06'); }, goInsights: function () { ctx.go('H08'); }, goMoney: function () { ctx.go('H09R'); },
-        refresh: function () { ctx.setUi({ apAsked: false, wkAsked: false, capAsked: false, pvAsked: false, tsAsked: false }); if (window.__refreshLinks) window.__refreshLinks(); ctx.toast('Atualizado às ' + U.now() + '.'); }
+        refresh: function () { ctx.setUi({ apAsked: false, ctAsked: false, wkAsked: false, capAsked: false, pvAsked: false, tsAsked: false }); if (window.__refreshLinks) window.__refreshLinks(); ctx.toast('Atualizado às ' + U.now() + '.'); }
       };
     }
     var go = function (to, p) { return function () { ctx.go(to, p || {}); }; };

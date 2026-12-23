@@ -91,7 +91,7 @@ class Component extends DCLogic {
       services: [], svcEdit: null, svcDraft: null, svcErr: false,
       programs: [], pgAdding: false, pgDraft: { title: 'CrossFit do zero', weeks: '8', workouts: '24', price: '97' },
       avail: '', agenda: false, days: { seg: true, qua: true, sex: true }, periods: { manha: true, noite: true },
-      cref: '', crefDoc: '', formacao: '', certs: [], certDraft: '',
+      cref: '', crefDoc: '', formacao: '', experiencia: '', certs: [], certDraft: '',
       ig: '@thiago.treina', igStep: '', igCode: '', igWrong: false, igTried: false,
       payout: '', payType: 'pf', payName: 'Thiago Pereira', payDoc: '', payPix: '', payErr: false,
       pro: '', proCycle: 'mensal', proOk: false, proErr: false, sec: 'basico',
@@ -306,7 +306,7 @@ class Component extends DCLogic {
     };
 
     const k = {
-      cref: st.cref, setCref: (ev) => set({ cref: val(ev) }), formacao: st.formacao, setFormacao: (ev) => set({ formacao: val(ev) }),
+      cref: st.cref, setCref: (ev) => set({ cref: val(ev) }), formacao: st.formacao, setFormacao: (ev) => set({ formacao: val(ev) }), experiencia: st.experiencia || '', setExperiencia: (ev) => set({ experiencia: val(ev).slice(0, 80) }),
       chip: st.cref ? 'CREF informado' : 'Sem credencial informada', chipCls: st.cref ? 'trust trust--decl' : 'badge badge--plain', chipIc: st.cref ? 'ic ic--xs i-file' : 'ic ic--xs i-info',
       how: st.cref ? 'O selo azul “CREF verificado” só aparece depois da conferência na fonte oficial, com data. Formação e certificações aparecem como “declaradas”.' : 'Sem número, o perfil não mostra selo de credencial. Você pode publicar mesmo assim.',
       docTitle: st.crefDoc ? st.crefDoc + ' enviado' : 'Comprovante do CREF (opcional)', docSub: st.crefDoc ? 'Conferimos na fonte oficial. Até lá, o perfil continua com “CREF informado”.' : 'Foto ou PDF da carteira. Conferimos na fonte oficial.',
@@ -352,7 +352,8 @@ class Component extends DCLogic {
         if (until && until < Date.now()) back = '';
         // quem clicou em Entrar no painel da administração volta para ele
         if (back === '#publico-admin' && window.NAV) return window.NAV.go('publico', { s: 'admin' }, this);
-        const m = /^#publico-(perfilpedido|pedir)-(.+)$/.exec(back);
+        const m = /^#publico-(perfilpedido|pedir|contato|conversa)-(.+)$/.exec(back);
+        if (back === '#publico-contatos' && window.NAV) return window.NAV.go('publico', { s: 'contatos' }, this);
         if (m && window.NAV) return window.NAV.go('publico', { s: m[1], id: m[2] }, this);
         afterAuth();
       });

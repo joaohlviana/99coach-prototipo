@@ -1417,7 +1417,7 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-nvh{align-items:center}
 .vfp-nvh__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .vfp-nvh__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.vfp-own{flex:none;display:inline-flex;width:26px;height:26px;color:var(--ink)}
+.vfp-name .vfp-own{flex:none;display:inline-flex;width:26px;height:26px;padding:0;border:0;color:var(--ink)}
 .vfp-name .vfp-own svg{width:26px;height:26px;display:block}
 .vfp-nvh__act{display:flex;gap:8px;flex:none}
 .vfp-ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:inline-grid;place-items:center;cursor:pointer;color:var(--fg)}
@@ -1438,11 +1438,6 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-nvrev__q{margin:0;padding:16px 18px;border-radius:12px;background:var(--paper-2);font-size:14px;line-height:1.6}
 .vfp-nvrev__q cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--text-3)}
 .vfp-nvrev__nota{display:flex;gap:6px;align-items:center;margin-top:16px}
-.vfp-nvfalta{border:1px dashed var(--line-2,var(--line));border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
-.vfp-nvfalta__l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.vfp-nvfalta__l li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--paper-2);font-size:13px;font-weight:600}
-.vfp-nvfalta__f{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.vfp-nvfalta__f p{margin:0;font-size:14px;color:var(--text-2)}
 .vfp-nvside__h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .vfp-nvside__ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--success-ink,#16794a)}
 .vfp-nvside__ok::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
@@ -1455,6 +1450,42 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-about__l button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--fg);font-weight:600}
 .vfp-about__u{text-decoration:underline}
 @media (max-width:767px){.vfp-nvrev__g{grid-template-columns:minmax(0,1fr)}.vfp-nvh__sub{font-size:22px}}
-@media (max-width:599px){.vfp-nvfalta{order:7;margin-top:12px}.vfp-about{order:11;flex-direction:column;align-items:flex-start}.vfp-about__l{flex-direction:column;align-items:flex-start;gap:10px}}
+@media (max-width:599px){.vfp-about{order:11;flex-direction:column;align-items:flex-start}.vfp-about__l{flex-direction:column;align-items:flex-start;gap:10px}}
 /* só um cartão na dupla (perfil do próprio treinador: credenciais sem o resumo de avaliações): largura toda */
 .vfp-two > :only-child{grid-column:1/-1}
+/* perfil do próprio treinador: destaques, textos e serviços */
+.vfp-card.cx-sobre{padding:28px;gap:24px}
+.cx-fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px 32px;margin:0;padding:0 0 24px;border-bottom:1px solid var(--line-2)}
+.cx-fatos:last-child{padding:0;border:0}
+.cx-fatos div{min-width:0}
+.cx-fatos dt{font-size:13px;color:var(--text-3)}
+.cx-fatos dd{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.cx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.cx-sobre .cx-txt{margin:12px 0 0;font-size:15px;line-height:1.6;max-width:68ch;white-space:pre-line;overflow-wrap:anywhere}
+.cx-txt.is-curto,.cx-s__d.is-curto{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.cx-txt.is-curto{-webkit-line-clamp:4}
+.cx-sobre .vfp-more{margin-top:-12px}
+.cx-cref{display:flex;gap:8px;align-items:flex-start;margin:0;padding-top:20px;border-top:1px solid var(--line-2);font-size:13px;line-height:1.5;color:var(--text-2)}
+.cx-cref .ic{flex:none;margin-top:3px}
+.cx-precos{list-style:none;margin:0;padding:0}
+.cx-precos li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line-2);font-size:14px;line-height:1.4}
+.cx-precos li:first-child{border-top:0}
+.cx-precos span{min-width:0;overflow-wrap:anywhere}
+.cx-precos b{flex:none;font-weight:600}
+.vfp-nvside__f{margin:0;font-size:13px;line-height:1.5;color:var(--text-2)}
+.cx-g{display:flex;flex-direction:column;gap:12px}
+.cx-g+.cx-g{margin-top:40px}
+.cx-g__h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:4px}
+.cx-g__h h3{margin:0;font:400 28px/1.1 var(--display);text-transform:uppercase}
+.cx-g__h span{font-size:14px;line-height:1.5;color:var(--text-2)}
+.cx-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center;padding:24px;border-radius:var(--r-card);background:var(--paper);box-shadow:var(--sh-card)}
+.cx-s h4{margin:0;font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.015em;overflow-wrap:anywhere}
+.cx-s .cx-s__d{margin:8px 0 0;max-width:68ch;font-size:14px;line-height:1.6;color:var(--text-2);white-space:pre-line;overflow-wrap:anywhere}
+.cx-s__d.is-curto{-webkit-line-clamp:2}
+.cx-s__m{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:-12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--fg)}
+.cx-s__p{display:flex;align-items:center;gap:24px}
+.cx-s__p div{min-width:112px;text-align:right}
+.cx-s__p b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.cx-s__p span{display:block;margin-top:2px;font-size:13px;color:var(--text-3)}
+@media (max-width:767px){.cx-s{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}.cx-s__p{justify-content:space-between;padding-top:16px;border-top:1px solid var(--line-2)}.cx-s__p div{text-align:left}.cx-two{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:599px){.vfp-card.cx-sobre{padding:20px;gap:20px}.cx-fatos{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:20px}.cx-fatos div{display:flex;justify-content:space-between;gap:16px}.cx-fatos dd{margin:0;text-align:right;font-size:14px}.cx-txt.is-curto{-webkit-line-clamp:3}.v4-bar .sticky-bar{padding-left:16px}}

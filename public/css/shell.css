@@ -176,7 +176,7 @@ html:not(.demo) #app .sx-ia,html:not(.demo) #app .sx-dia,html:not(.demo) #app .s
 
 /* AUDITORIA DE DESIGN
    1. Títulos em Anton só existem no peso 400: sem negrito sintético nem letras coladas */
-#app :is(h1,h2,h3,h4):is(.d1,.d2,.d3,.h-page,.sec-title,.pf-name,.vf-h3,.vfm-h,.vfm-h1,.vfm-h1b,.vfm-title,.onb-h1,.cv-h1,.pghead__title,.pc__title),#app :is(.d1,.d2,.d3,.h-page,.sec-title,.pf-name,.vf-h3,.vfm-h,.vfm-h1,.vfm-h1b,.vfm-title,.onb-h1,.cv-h1,.pghead__title){font-weight:400!important;letter-spacing:.005em!important;font-synthesis:none}
+#app :is(h1,h2,h3,h4):is(.d1,.d2,.d3,.h-page,.sec-title,.pf-name,.vf-h3,.vfm-h,.vfm-h1,.vfm-h1b,.vfm-title,.onb-h1,.cv-h1,.pghead__title,.pc__title,.ct-h,.cx-g__t),#app :is(.d1,.d2,.d3,.h-page,.sec-title,.pf-name,.vf-h3,.vfm-h,.vfm-h1,.vfm-h1b,.vfm-title,.onb-h1,.cv-h1,.pghead__title,.ct-h,.cx-g__t){font-weight:400!important;letter-spacing:.005em!important;font-synthesis:none}
 /* 2. No toque, todo botão pequeno tem pelo menos 44px de altura */
 @media (pointer:coarse){
   #app :is(.btn--sm,.vfp-u,.vf-u,.vfm-u,.link-arrow,.qchip,.vfe-mchip,.vf-hsb,.fbtn,.sortbtn,.v4-trail button){min-height:44px}
@@ -600,3 +600,5 @@ html body #app .onb-checkrow--docs{cursor:default}
 html body #app .onb-checkbox{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-12px -10px -12px -12px;padding:0;border:0;background:none;cursor:pointer}
 html body #app .onb-terms-hit{cursor:pointer}
 html body #app .onb-checkrow--docs a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+/* campo de texto com várias linhas: a caixa cresce com o texto (antes o texto vazava por cima do rótulo) */
+html body #app .input:has(>textarea){height:auto;align-items:stretch;padding-top:12px;padding-bottom:12px}

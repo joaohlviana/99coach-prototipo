@@ -161,7 +161,7 @@
       // produto: só destinos com dados reais
       sideReal: [
         { sec: 'Rotina', items: [['Hoje', 'home', 'H03', 'hoje'], ['Alunos', 'users', 'H04', 'alunos', 'alunos'], ['Conteúdo', 'book', 'H06', 'rotinas'], ['Exercícios', 'dumbbell', 'TRE10', 'exercicios'], ['Mensagens', 'message', 'TRE25', 'mensagens', 'mensagens']] },
-        { sec: 'Operação', items: [['Agenda', 'calendar', 'TRE20', 'agenda'], ['Pedidos', 'clipboard', 'REL06', 'pedidos'], ['Programas', 'book', 'PROGR', 'programas'], ['Insights', 'chart', 'H08', 'insights'], ['Recebimentos', 'card', 'H09R', 'recebimentos']] },
+        { sec: 'Operação', items: [['Contatos', 'message', 'CONT02', 'contatos'], ['Agenda', 'calendar', 'TRE20', 'agenda'], ['Pedidos', 'clipboard', 'REL06', 'pedidos'], ['Programas', 'book', 'PROGR', 'programas'], ['Insights', 'chart', 'H08', 'insights'], ['Recebimentos', 'card', 'H09R', 'recebimentos']] },
         { sec: 'Conta', items: [['Perfil', 'user', '@onboarding', 'perfil', '', { flow: 'treinador' }], ['Minha assinatura', 'card', 'ASSIN', 'assinatura'], ['Preferências e segurança', 'settings', 'tmenu', 'conta']] }
       ]
     },
@@ -172,7 +172,7 @@
       tabs: [['Hoje', 'home', 'H10', 'hoje'], ['Treinos', 'dumbbell', 'ALU06', 'treinos'], ['Evolução', 'trend', 'H10E', 'evolucao'], ['Mensagens', 'message', 'ALU05', 'mensagens'], ['Conta', 'user', 'amenu', 'conta']],
       tabOf: { contratacoes: 'conta', buscar: 'conta' },
       sideReal: [{ sec: 'Meu acompanhamento', items: [['Hoje', 'home', 'H10', 'hoje'], ['Treinos', 'dumbbell', 'ALU06', 'treinos'], ['Evolução', 'trend', 'H10E', 'evolucao'], ['Mensagens', 'message', 'ALU05', 'mensagens', 'amsg']] },
-        { sec: 'Conta', items: [['Meus programas', 'book', 'MPROG', 'programas'], ['Encontrar treinador', 'search', '@home', 'buscar'], ['Favoritos', 'heart', 'PUB07', 'salvos'], ['Conta', 'user', 'amenu', 'conta']] }]
+        { sec: 'Conta', items: [['Minhas conversas', 'message', 'CONT02', 'contatos'], ['Meus programas', 'book', 'MPROG', 'programas'], ['Encontrar treinador', 'search', '@home', 'buscar'], ['Favoritos', 'heart', 'PUB07', 'salvos'], ['Conta', 'user', 'amenu', 'conta']] }]
     },
     publico: {
       label: 'Navegação pública', me: null,

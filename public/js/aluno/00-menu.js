@@ -10,7 +10,7 @@ REG.screen({
       name: real && window.ROLES.aluno.me ? window.ROLES.aluno.me.name : 'Ana Carolina Souza', ini: real && window.ROLES.aluno.me ? U.ini(window.ROLES.aluno.me.name) : 'AC', badge: real ? 'Conta de aluno' : 'Aluna', role: window.ACCT && window.ACCT.area() && !document.documentElement.classList.contains('demo') && !(window.ACCT.hasLink && window.ACCT.hasLink()) ? 'Sem acompanhamento ainda' : (real ? 'Acompanhamento com ' + ((window.ACCT.myTrainer() || {}).trainerName || 'seu treinador') : 'Aluna de Rafael Lima · Acompanhamento online'),
       groups: real ? [
         // produto: só o que existe de verdade
-        { title: 'Meu acompanhamento', items: [row('Meu acompanhamento', linked ? 'Treino, registro, evolução e conversa' : 'Pedidos e como começar', 'calendar', 'semvinculo')] },
+        { title: 'Meu acompanhamento', items: [row('Meu acompanhamento', linked ? 'Treino, registro, evolução e conversa' : 'Pedidos e como começar', 'calendar', 'semvinculo'), row('Minhas conversas', 'Treinadores com quem você falou', 'message', 'CONT02')] },
         { title: 'Descobrir', items: [row('Meus programas', 'Programas que você comprou', 'book', 'MPROG'), row('Encontrar treinador', 'Buscar por modalidade e cidade', 'search', '@home'), row('Favoritos', window.FAV ? U.plural(window.FAV.count(), 'treinador salvo', 'treinadores salvos') + ' ' + window.FAV.where() : 'Treinadores salvos', 'heart', 'PUB07')] },
         { title: 'Conta', items: [row('Avisos', 'Novidades da sua conta e o que avisar', 'bell', 'AVISOS'), window.CONTA.presenceRow(ctx), row('Meus dados e segurança', 'Baixar cópia · sair dos outros aparelhos · excluir conta', 'file', 'ACC13R'), row('Sair da conta', 'Encerra a sessão neste aparelho', 'logout', '@sair')] }
       ] : [

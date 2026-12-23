@@ -1,4 +1,4 @@
-// Pedido de acompanhamento: busca ao vivo → perfil real → pedir → treinador aceita → vínculo.
+// Pedido antigo de acompanhamento: busca ao vivo → perfil real (hoje abre conversa) → treinador aceita o pedido que já existia → vínculo.
 import { linha, ehCatalogo } from './_banco.mjs';
 const { chromium } = (await import('node:module')).createRequire('/')(process.env.PW);
 const b = await chromium.launch();
@@ -56,13 +56,10 @@ const al = await mk('AL', 'tok-al', 'al', 'aluno');
 console.log('1 treinador ao vivo no catálogo:', await al.evaluate(() => REAL.isLive('marina-duarte-teste') && REAL.home()[0].name));
 await al.evaluate(() => NAV.go('perfil', { id: 'marina-duarte-teste' }, null)); await al.waitForTimeout(900);
 let t = await txt(al);
-console.log('2 perfil:', /Pedir acompanhamento/.test(t), /Acompanhamento online · R\$ 200 \/ mês/.test(t), /Pedido não é vínculo/.test(t));
-await click(al, /^Pedir acompanhamento$/); await al.waitForTimeout(500);
-await al.fill('#pd-msg', 'Quero treinar 3x por semana.');
-await click(al, /Enviar pedido/); await al.waitForTimeout(200);
-console.log('3 sem 18+:', /maiores de 18/.test(await txt(al)));
-await al.click('#app .onb-checkrow'); await click(al, /Enviar pedido/); await al.waitForTimeout(1200);
-t = await txt(al); console.log('  enviado:', /Pedido enviado a Marina/.test(t), '| no servidor:', srv.reqs.length, srv.reqs[0] && srv.reqs[0].message);
+console.log('2 perfil abre conversa, não pedido:', /Entrar em contato/.test(t), /Acompanhamento online/.test(t), /R\$ 200/.test(t), !/Pedir acompanhamento/.test(t));
+// pedidos feitos antes da mudança continuam valendo: entram direto no servidor simulado
+srv.reqs.push({ id: 'R1', status: 'pendente', message: 'Quero treinar 3x por semana.', created_at: '2026-11-10T21:00:00Z', expires_at: '2026-11-12T21:00:00Z', student_id: 'al', trainers: { slug: LIVE.slug, name: 'Marina Duarte', user_id: 'tr' }, offers: { key: 'principal', title: 'Acompanhamento online', price_cents: 20000, unit: 'mes' } });
+await al.evaluate(() => window.__refreshLinks()); await al.waitForTimeout(500);
 await al.evaluate(() => NAV.go('aluno', {}, null)); await al.waitForTimeout(800);
 t = await txt(al); console.log('4 aluno vê pedido:', /Seus acompanhamentos e pedidos/.test(t), /Aguardando resposta/.test(t));
 const tr = await mk('TR', 'tok-tr', 'tr', 'treinador');
@@ -82,7 +79,7 @@ await al.evaluate(() => NAV.go('aluno', {}, null)); await al.waitForTimeout(500)
 t = await txt(al); console.log('6 aluno conectado:', /VOCÊ E MARINA ESTÃO CONECTADOS/.test(t));
 // o dono do perfil não vê "Pedir acompanhamento" para si mesmo
 await tr.evaluate(() => NAV.go('perfil', { id: 'marina-duarte-teste' }, null)); await tr.waitForTimeout(1500);
-t = await txt(tr); console.log('7 dono vê o próprio perfil:', /Este é o seu perfil público/.test(t), /Editar perfil/.test(t), '| sem pedir para si:', !/Pedir acompanhamento/.test(t));
+t = await txt(tr); console.log('7 dono vê o próprio perfil:', /Este é o seu perfil público/.test(t), /Editar perfil/.test(t), '| sem pedir para si:', !/Entrar em contato/.test(t));
 console.log(srv.log.filter((l) => /requests|decide/.test(l)).map((l) => l.slice(0, 140)));
 console.log('errs', al.errs, tr.errs);
 await b.close();

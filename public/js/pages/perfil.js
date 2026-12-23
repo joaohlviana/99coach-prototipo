@@ -127,19 +127,32 @@ class Component extends DCLogic {
       ['Como funcionam pagamento e reembolso?', 'Pagamentos são feitos pela 99Coach, com Pix ou cartão, e seguem a política de Pagamentos e reembolsos.', 'Regra da 99Coach'],
       ['Como corrigir ou denunciar um perfil?', 'Use “Corrigir ou retirar dados públicos” ou “Denunciar perfil”, na seção Avaliações. Para pedir correção não precisa de cadastro.', 'Regra da 99Coach']
     ];
-    const faqs = (x.id === 'rafael' ? FAQ_R : FAQ_G).map((f, i) => ({ q: f[0], a: f[1], who: f[2], open: st.faq === i, exp: String(st.faq === i), rot: st.faq === i ? 'transform: rotate(180deg)' : '', pick: () => set({ faq: st.faq === i ? -1 : i }) }));
+    // perfil real: só o que já vale hoje (o pagamento pela plataforma ainda não está ligado)
+    const FAQ_N = [
+      ['Como faço o pagamento?', 'Direto com o treinador, pelo meio que vocês combinarem. O pagamento pela 99Coach ainda não está disponível.', 'Regra da 99Coach'],
+      ['Mensagem é contratação?', 'Não. Mensagem serve para tirar dúvidas. O acompanhamento só começa quando você e o treinador confirmam.', 'Regra da 99Coach'],
+      ['Como corrigir ou denunciar um perfil?', 'Use “Corrigir ou retirar dados públicos” ou “Denunciar perfil”, no fim desta página. Para pedir correção não precisa de cadastro.', 'Regra da 99Coach']
+    ];
+    const faqs = (x.id === 'rafael' ? FAQ_R : x.realLive ? FAQ_N : FAQ_G).map((f, i) => ({ q: f[0], a: f[1], who: f[2], open: st.faq === i, exp: String(st.faq === i), rot: st.faq === i ? 'transform: rotate(180deg)' : '', pick: () => set({ faq: st.faq === i ? -1 : i }) }));
     const ownLine = x.imported ? 'Perfil importado de dados públicos' : (x.own ? 'Titularidade confirmada em ' + x.own + ' pelo método oficial de verificação' : 'Perfil criado e mantido pelo próprio profissional na 99Coach');
     const msgTopic = x.id === 'rafael' ? 'servico' : x.avail === 'desconhecida' ? 'disp' : x.avail === 'nao' ? 'vaga' : 'geral';
     // produto: o dono do perfil não vê "Pedir acompanhamento" para si mesmo
     const ownReal = !!x.realLive && !document.documentElement.classList.contains('demo') && !!window.CONTA && !!window.CONTA.session() && window.CONTA.mySlug() === x.id;
     const igGo = () => { try { if (window.TRACK) window.TRACK('contact.intent_started', { trainer_slug: x.id, canal: 'instagram' }); } catch (_) {} try { window.open('https://www.instagram.com/' + encodeURIComponent(String(x.ext || '').replace(/^@/, '')) + '/', '_blank', 'noopener,noreferrer'); } catch (_) {} };
+    // perfil real: a mensagem é escrita na tela de contato; o serviço escolhido e o que já foi digitado ficam guardados até o envio
+    const irContato = (oferta) => () => {
+      try { const kk = 'c99.contato.' + x.id, d = JSON.parse(localStorage.getItem(kk) || '{}') || {}; d.offer = oferta; d.send = false; localStorage.setItem(kk, JSON.stringify(d)); } catch (_) {}
+      if (window.TRACK) window.TRACK('contact.intent_started', { trainer_slug: x.id, canal: oferta ? 'servico' : 'mensagem' });
+      window.scrollTo(0, 0); GO('@publico', { s: 'contato', id: x.id });
+    };
     // ---------- ação principal por situação ----------
     let A = null;
     if (removed || x.pending) A = null;
     else if (ownReal) A = { title: 'Seu perfil público', line: 'É assim que visitantes veem', sub: 'Para mudar algo, edite o cadastro: o que você salvar aparece aqui.', label: 'Editar perfil', go: () => window.NAV.go('onboarding', { flow: 'treinador' }, this), label2: 'Abrir meu painel', go2: () => window.NAV.go('treinador', {}, this) };
     else if (x.realLive && window.ACCT && window.ACCT.myTrainer && window.ACCT.myTrainer() && window.ACCT.myTrainer().trainerSlug === x.id) A = { title: 'Seu acompanhamento', line: 'Você e ' + x.first + ' estão conectados', sub: 'Treino, registro e conversa ficam na sua área.', label: 'Abrir acompanhamento', go: () => window.NAV.go('aluno', {}, this), label2: 'Voltar para a busca', go2: () => window.NAV.toSearch(this), noBar: true, fine: '' };
     else if (x.realLive && (window.__myRequests || []).some((r) => r.mine === 'aluno' && r.status === 'pendente' && r.trainerSlug === x.id)) A = { title: 'Pedido enviado', line: 'Aguardando a resposta de ' + x.first, sub: 'Pedido não é vínculo: nada começa nem é cobrado até ' + x.first + ' aceitar.', label: 'Acompanhar pedido', go: () => window.NAV.go('aluno', {}, this), label2: 'Voltar para a busca', go2: () => window.NAV.toSearch(this), noBar: true, fine: 'Um pedido por vez para o mesmo treinador.' };
-    else if (x.realLive) A = { title: 'Acompanhamento', line: x.offerTxt, sub: 'Pedido não é vínculo: ' + x.first + ' responde e, se aceitar, o acompanhamento começa. Nada é cobrado no pedido.', label: x.receives === false ? 'Voltar para a busca' : 'Pedir acompanhamento', go: x.receives === false ? () => window.NAV.toSearch(this) : () => (window.TRACK && window.TRACK('contact.intent_started', { trainer_slug: x.id, canal: 'pedido' }), GO('@publico', { s: 'pedir', id: x.id })), label2: 'Voltar para a busca', go2: () => window.NAV.toSearch(this), noBar: x.receives === false, short: 'Pedir', fine: x.receives === false ? x.first + ' não está recebendo pedidos agora.' : 'Você acompanha a resposta em Minha área.' };
+    else if (x.realLive && x.receives === false) A = { title: 'Sem vagas agora', line: x.first + ' não está recebendo mensagens', sub: 'Salve o perfil para voltar depois ou veja outros treinadores.', label: 'Voltar para a busca', go: () => window.NAV.toSearch(this), noBar: true, fine: '' };
+    else if (x.realLive) A = { contato: true, title: x.name, line: '', sub: '', label: 'Entrar em contato', short: 'Entrar em contato', go: irContato('') };
     else if (x.imported && x.ext) A = { title: 'Fale com ' + (x.first || x.name), line: x.ext, sub: '', label: 'Abrir Instagram', short: 'Instagram', go: igGo, label2: 'É meu perfil', go2: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: 'inicio' }), fine: '' };
     else if (x.imported) A = { title: x.first, line: 'Sem contato público', sub: '', label: 'Voltar para a busca', go: () => window.NAV.toSearch(this), label2: 'É meu perfil', go2: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: 'inicio' }), noBar: true, fine: x.ext ? 'Contato público informado: Instagram ' + x.ext + ', uma saída externa.' : 'Sem contato público informado.' };
     else if (own && !preview) A = { title: 'Seu perfil público', line: 'É assim que visitantes veem', sub: 'Alterações ficam em rascunho até você publicar.', label: 'Editar perfil', go: open('editar'), label2: 'Ver como visitante', go2: () => set({ preview: true }) };
@@ -322,7 +335,7 @@ class Component extends DCLogic {
 
     // seção vazia não aparece para visitante: só o dono vê o que falta preencher
     const mine = own || ownReal;
-    const realContato = x.realLive ? (x.receives === false ? () => window.NAV.toSearch(this) : () => (window.TRACK && window.TRACK('contact.intent_started', { trainer_slug: x.id, canal: 'pedido' }), GO('@publico', { s: 'pedir', id: x.id }))) : null;
+    const realContato = x.realLive ? (x.receives === false ? () => window.NAV.toSearch(this) : irContato('')) : null;
     // ---------- perfil do próprio treinador (cadastro, não importado): layout enxuto ----------
     const nv = !TR[x.id] && !x.imported && !x.pending;
     const nvFirst = x.first || String(x.name || '').split(' ')[0];
@@ -331,17 +344,35 @@ class Component extends DCLogic {
     const nvLang = (/em (.+)$/.exec(t.lang || '') || [])[1] || '';
     const nvFmt = String(x.formats || '').toLowerCase();
     const nvAtende = (nvFmt && !/não informado/.test(nvFmt) ? 'Atende ' + nvFmt + (nvLang ? ', em ' + nvLang : '') : (nvLang ? 'Atende em ' + nvLang : ''));
-    // texto de apresentação: corta no fim de uma frase, nunca no meio da palavra
-    const nvPitch = (() => { const p0 = String(t.pitch || ''); if (!nv || !t.hasBio || p0.length < 120) return p0; const m = p0.match(/^[\s\S]*[.!?…](?=\s|$)/); return m && m[0].length > 60 ? m[0] : p0.replace(/\s+\S*$/, '') + '…'; })();
+    // textos do treinador: aparecem curtos e abrem inteiros em "Ler mais"
+    const nvBio = nv && x.bio && String(x.bio).trim().indexOf(String(x.pitch || '#').trim().slice(0, 60)) !== 0 ? String(x.bio).trim() : '';
+    const nvComo = nv ? (nvBio || !x.bio ? String(t.pitch || '').trim() : String(x.bio).trim()) : '';
+    const nvLongo = Math.max(nvComo.length, nvBio.length) > (nvBio ? 150 : 330);
+    const nvTxt = 'cx-txt' + (nvLongo && !st.bio ? ' is-curto' : '');
+    const nvCidade = String(x.city || '').split(',')[0], nvPres = /presencial/i.test(x.formats || '');
+    const nvRegs = nvPres ? (x.regions || []).filter(Boolean) : [];
+    const nvFatos = nv ? [['Formação declarada', x.education], ['Experiência', x.experience], ['CREF', x.cref === 'ver' ? 'Verificado' : x.cref === 'inf' ? 'Informado, ainda não verificado' : ''],
+      nvRegs.length ? ['Atende em ' + nvCidade, nvRegs.length > 2 ? nvRegs.length + ' regiões' : nvRegs.join(' e ')] : ['', '']].filter((f) => f[1]).map((f) => ({ k: f[0], v: f[1] })) : [];
+    // serviços publicados, separados por online e presencial
+    const PER = { mes: 'por mês', sessao: 'por sessão', aula: 'por aula', pagamento_unico: 'pagamento único' };
+    const brl = (c) => 'R$ ' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+    const svA = st.svAberto || {}, podeFalar = nv && !!A && !!A.contato;
+    const nvServ = nv ? (x.realOffers || []).map((s, i) => { const kk = s.id || 's' + i, on = !!svA[kk], d = String(s.includes || '').trim(), rep = d.toLowerCase() === String(s.title || '').trim().toLowerCase(), longo = d.length > 170 || /\n/.test(d);
+      return { fmt: s.format, title: s.title || 'Acompanhamento', desc: rep ? '' : (on ? d : d.replace(/\s*\n+\s*/g, ' ')), hasDesc: !!d && !rep, descCls: 'cx-s__d' + (on || !longo ? '' : ' is-curto'), more: longo && !rep, moreL: on ? 'Ver menos' : 'Ver tudo', exp: String(on), rot: on ? 'transform: rotate(180deg)' : '',
+        toggle: () => set({ svAberto: Object.assign({}, svA, { [kk]: !on }) }), price: s.priceCents != null ? brl(s.priceCents) : 'Sob consulta', per: s.priceCents != null ? (PER[s.unit] || '') : 'combine com ' + nvFirst, side: s.priceCents != null ? brl(s.priceCents) + ({ mes: ' / mês', sessao: ' / sessão', aula: ' / aula' }[s.unit] || '') : 'Sob consulta',
+        can: podeFalar, aria: 'Quero este: ' + (s.title || 'Acompanhamento'), go: irContato(s.id || '') }; }) : [];
+    const nvGrupos = [['online', 'Online', 'De qualquer lugar'], ['presencial', 'Presencial', nvCidade + (nvRegs.length ? ': ' + nvRegs.join(', ') : '')], ['', 'Outros', '']].map((g) => ({ t: g[1], x: g[2], items: nvServ.filter((s) => g[0] ? s.fmt === g[0] : s.fmt !== 'online' && s.fmt !== 'presencial') })).filter((g) => g.items.length);
+    if (nvGrupos.length === 1 && nvGrupos[0].t === 'Outros') nvGrupos[0].t = '';
+    nvGrupos.forEach((g) => { g.hasT = !!g.t; });
+    const nvMin = Math.min.apply(null, (x.realOffers || []).map((s) => s.priceCents).filter((c) => c != null && c > 0));
     const nvTemOf = offers.length > 0, nvTemPg = progs.length > 0, nvNota = !!x.avg;
-    const nvFalta = nv ? [[!nvTemOf, 'Serviços', 'ic ic--xs i-tag'], [!nvTemPg, 'Programas', 'ic ic--xs i-book'], [true, 'Agenda', 'ic ic--xs i-calendar'], [!x.creds.length, 'CREF ou formação', 'ic ic--xs i-file']].filter((f) => f[0]).map((f) => ({ t: f[1], ic: f[2] })) : [];
-    const anchors = [['Visão geral', 'visao'], ['Ofertas', 'ofertas'], ['Programas', 'programas'], ['Avaliações', 'avaliacoes'], ['Atendimento', 'atendimento'], ['Perguntas', 'perguntas']].filter(([l]) => !nv || (l === 'Ofertas' ? nvTemOf : l === 'Programas' ? nvTemPg : l === 'Avaliações' ? nvNota : l !== 'Atendimento')).map(([l, h]) => [l, nv && l === 'Avaliações' ? 'avr-nv' : h]).filter(([l]) => !x.imported || (l === 'Ofertas' ? offers.length > 0 : l === 'Programas' ? progs.length > 0 : l !== 'Avaliações' && l !== 'Perguntas')).map(([l, h]) => ({ label: l, cls: 'seg__it' + (st.sec === l ? ' is-on' : ''), cur: st.sec === l ? 'true' : 'false', pick: () => { set({ sec: l }); goSec(h); } }));
+    const anchors = [['Visão geral', 'visao'], ['Ofertas', 'ofertas'], ['Programas', 'programas'], ['Avaliações', 'avaliacoes'], ['Atendimento', 'atendimento'], ['Perguntas', 'perguntas']].filter(([l]) => !nv || (l === 'Ofertas' ? nvTemOf : l === 'Programas' ? nvTemPg : l === 'Avaliações' ? nvNota : l !== 'Atendimento')).map(([l, h]) => [l, nv && l === 'Avaliações' ? 'avr-nv' : h]).filter(([l]) => !x.imported || (l === 'Ofertas' ? offers.length > 0 : l === 'Programas' ? progs.length > 0 : l !== 'Avaliações' && l !== 'Perguntas')).map(([l, h]) => ({ label: nv && l === 'Ofertas' ? 'Serviços' : l, cls: 'seg__it' + (st.sec === l ? ' is-on' : ''), cur: st.sec === l ? 'true' : 'false', pick: () => { set({ sec: l }); goSec(h); } }));
 
     return {
       rootCls: 'w v4 vfp' + (barOn ? ' v4-has-bar' : '') + (raw ? ' has-sheet' : ''), scnChips, flowChips, reset: () => set(this.base(st.scn)),
       // cabeçalho igual ao da lista: modalidade e lugar da busca de onde a pessoa veio
       hMod: (cr && cr.sport) || (ctxLabel.split(' · ')[0] || 'Treinadores'), hCity: cr ? (cr.city ? cr.city.split(',')[0] : (x.formats === 'Online' ? 'Online' : 'Todo o Brasil')) : (ctxLabel.split(' · ')[1] || 'Todo o Brasil'),
-      ctxLabel, crumbSport: cr ? cr.sport : 'CrossFit', crumbCity: cr ? cr.city : 'Londrina, PR', crumbSportHref: cr && cr.slug ? '/treinadores/' + cr.slug : '/', crumbCityHref: cr && cr.slug && cr.city ? '/treinadores/' + cr.slug + '/' + sl(cr.city) : '/', hasCrumbSport: !cr || !!cr.sport, hasCrumbCity: !cr || !!cr.city, goCrumbSport: cr ? crGo(false) : () => window.NAV.toSearch(this), goCrumbCity: cr ? crGo(true) : () => window.NAV.toSearch(this), hasPitch: !x.pending, fmtIc: 'ic ic--sm ' + (/Presencial/.test(x.formats || '') ? 'i-pin' : 'i-monitor'), anon: !st.user, signed: !!st.user, userName: U ? U.name : '', userDest: U ? U.dest : '', userIni: U ? U.ini : '', userAv: '', userPhoto: U && U.photo ? U.photo : '', userHasPhoto: !!(U && U.photo), userNoPhoto: !!U && !U.photo, openInbox: open('inbox'), openConta: U ? open('acct') : () => set({ sheet: 'entrar', after: null }), tabOn: !st.sheet,
+      ctxLabel, crumbSport: cr ? cr.sport : 'CrossFit', crumbCity: cr ? cr.city : 'Londrina, PR', crumbSportHref: cr && cr.slug ? '/treinadores/' + cr.slug : '/', crumbCityHref: cr && cr.slug && cr.city ? '/treinadores/' + cr.slug + '/' + sl(cr.city) : '/', hasCrumbSport: !cr || !!cr.sport, hasCrumbCity: !cr || !!cr.city, goCrumbSport: cr ? crGo(false) : () => window.NAV.toSearch(this), goCrumbCity: cr ? crGo(true) : () => window.NAV.toSearch(this), hasPitch: !nv && (!x.pending), fmtIc: 'ic ic--sm ' + (/Presencial/.test(x.formats || '') ? 'i-pin' : 'i-monitor'), anon: !st.user, signed: !!st.user, userName: U ? U.name : '', userDest: U ? U.dest : '', userIni: U ? U.ini : '', userAv: '', userPhoto: U && U.photo ? U.photo : '', userHasPhoto: !!(U && U.photo), userNoPhoto: !!U && !U.photo, openInbox: open('inbox'), openConta: U ? open('acct') : () => set({ sheet: 'entrar', after: null }), tabOn: !st.sheet,
       // remover: perfil importado e ainda sem dono sai do site na hora (pedido com protocolo; a equipe revisa depois)
       removable: !!(x.imported && window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')),
       openRemove: () => { try { window.localStorage.setItem('c99.pedidoTipo', 'retirar'); } catch (_) {} GO('@publico', { s: 'perfilpedido', id: x.id }); },
@@ -378,18 +409,19 @@ class Component extends DCLogic {
       })(),
       removed, showProfile: !removed, note, t, showSocial: !own || preview,
       favOn: String(!!st.fav), favIc: st.fav ? 'color: var(--brand)' : '', favLabel: st.fav ? 'Salvo' : 'Salvar', toggleFav, favNote: !!st.favNote, undoFav: () => set({ fav: false, favNote: false }), openShare: open('share', { copied: false }),
-      claimable: !own, openClaim: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: x.imported ? 'inicio' : 'conflito' }), openExt: x.imported ? igGo : open('ext'),
-      nv, nvNo: !nv, nvFirst, nvSport, nvCity, nvAtende, nvPitch: nv ? nvPitch : t.pitch, nvRev: nv && nvNota, hasRev1: x.reviews.length > 0, nvStars: '★★★★★', nvRevSub: x.n === 1 ? 'de aluno com contratação concluída' : 'de alunos com contratação concluída',
-      nvFalta, nvFaltaOn: nvFalta.length > 0, nvFaltaTxt: nvFirst + ' ainda não informou esses dados. Pergunte antes de contratar.', nvSide: nv && !nvTemOf, nvAceita: x.avail === 'aceita',
+      claimable: !own && !(nv && x.realLive), openClaim: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: x.imported ? 'inicio' : 'conflito' }), openExt: x.imported ? igGo : open('ext'),
+      nv, nvNo: !nv, nvFirst, nvSport, nvCity, nvAtende, nvPitch: t.pitch, nvRev: nv && nvNota, hasRev1: x.reviews.length > 0, nvStars: '★★★★★', nvRevSub: x.n === 1 ? 'de aluno com contratação concluída' : 'de alunos com contratação concluída',
+      nvSide: podeFalar, nvAceita: x.avail === 'aceita', nvSemOf: !nvTemOf, nvPrecos: nvServ.slice(0, 6).map((s) => ({ t: s.title, p: s.side, go: s.go })), nvTemOf, nvMaisOf: nvServ.length > 6, nvMaisOfL: 'Ver os ' + nvServ.length + ' serviços', nvGrupos, hasNvComo: !!nvComo, nvComo: st.bio ? nvComo : nvComo.replace(/\s*\n+\s*/g, ' '), nvBio, hasNvBio: !!nvBio, nvTxt, nvLongo, nvFatos, hasNvFatos: nvFatos.length > 0, nvDuas: nvBio ? 'cx-two' : 'cx-one', nvSobre: nv && !!(nvComo || nvFatos.length),
+      nvCref: nv && x.cref === 'nao' && nvPres, nvCrefTxt: nvFirst + ' ainda não informou o CREF. Pergunte antes de contratar aula presencial.',
       anchors, bioOpen: !!st.bio, bioExp: String(!!st.bio), bioLabel: st.bio ? 'Ler menos' : 'Ler mais', toggleBio: () => set({ bio: !st.bio }),
       sSlots: !x.imported, sFaq: !x.pending && !x.imported, sMsgNo: false,
-      sCred: !(x.imported && !x.creds.length), sAvr: !x.imported && !nv, sOf: !((x.imported || nv) && !offers.length), sPg: !((x.imported || nv) && !progs.length), sAvHead: !x.imported, sTwo: !(x.imported && !x.creds.length) && !(nv && !x.creds.length),
+      sCred: !(x.imported && !x.creds.length), sAvr: !x.imported && !nv, sOf: !nv && !(x.imported && !offers.length), sServ: nv && nvServ.length > 0, sPg: !((x.imported || nv) && !progs.length), sAvHead: !x.imported, sTwo: !nv && !(x.imported && !x.creds.length),
       svcSub, hasOffers: offers.length > 0, noOffers: offers.length === 0, offers, noOffersTitle, noOffersText,
       hasProgs: progs.length > 0, noProgs: progs.length === 0, progs, noProgsText: x.imported ? 'Perfis importados não mostram programas.' : 'Quando houver, programas de compra única aparecem aqui com duração, preço e prazo de acesso.',
       showSlots: x.id === 'rafael', noSlots: x.id !== 'rafael', noSlotsText: x.avail === 'nao' ? x.first + ' não está recebendo novos alunos; a agenda não é exibida.' : x.imported ? 'Perfis importados não mostram agenda.' : x.first + ' não publicou agenda. Os horários são combinados depois da contratação ou do aceite.', slotDays, mapOff: !st.map, mapOn: !!st.map, loadMap: () => set({ map: true }),
       reviews, revBtn: x.reviews.length > 3, revBtnLabel: st.revMore ? 'Mostrar menos' : 'Mostrar mais avaliações', moreRev: () => set({ revMore: !st.revMore }), goRev: () => { set({ sec: 'Avaliações' }); goSec('avaliacoes'); },
       openFix: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('fix'), openReport: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('report'),
-      hasA: !!A && !(nv && !nvTemOf), A: (nv && !nvTemOf && A) ? Object.assign({}, A, { title: 'Fale com ' + nvFirst, barLine: 'Tire dúvidas e combine o acompanhamento', short: 'Contato', label: 'Entrar em contato', isAnchor: false, hasAction: true, go: preview ? open('previa') : (realContato || open('msg', { topic: msgTopic })) }) : (A || {}), goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
+      hasA: !!A && !podeFalar, A: podeFalar ? Object.assign({}, A, { barLine: isFinite(nvMin) ? 'A partir de ' + brl(nvMin) : 'Tire suas dúvidas', barCls: 'btn btn--brand v4-wrapbtn' }) : (A || {}), goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
       sheetOn: !!raw, sh, close, payOpts, dlgCls: 'card v4-sheet' + (st.sheet === 'menu' ? ' v4-sheet--menu' : ''), sheetTop: st.y + 'px', toastTop: st.ty + 'px',
       vline: LINE[x.id] || (x.role + ' · ' + x.city), vrole: x.role + ' · ' + x.city + ({ rafael: ' · Centro e Zona Sul', gabriel: ' · Gleba Palhano', carolina: ' · Zona Sul' }[x.id] || ''), dist, how, hasHow: how.length > 0, faqs,
       faqSub: x.id === 'rafael' ? 'Respostas escritas pelo Rafael. Regras de pagamento e reembolso são da 99Coach.' : '',
@@ -402,7 +434,7 @@ class Component extends DCLogic {
       dayTabs, dayTimes, dayHas: dayTimes.length > 0, dayNone: dayTimes.length === 0, dayName: dayCur[0],
       mrole: nv ? nvSport : x.role, mcity: x.city + ({ rafael: ' · Centro e Zona Sul', gabriel: ' · Gleba Palhano', carolina: ' · Zona Sul' }[x.id] || ''),
       mcref: { on: x.cref === 'ver' || x.cref === 'inf', ver: x.cref === 'ver', inf: x.cref === 'inf', t: x.cref === 'ver' ? 'CREF ' + x.crefNum : 'CREF informado · não verificado' },
-      mchips: nv ? [nvSport, x.formats].filter(Boolean) : x.role.replace(/^Treinadora? de /, '').split(/ e |, /).filter(Boolean).concat([x.formats.replace(' (informação pública)', '')]),
+      mchips: nv ? [] : x.role.replace(/^Treinadora? de /, '').split(/ e |, /).filter(Boolean).concat([x.formats.replace(' (informação pública)', '')]),
       showMstats: !x.imported && !nv,
       mstats: [
         { v: x.avg ? '★ ' + x.avg : 'Sem nota', k: 'nota' },
