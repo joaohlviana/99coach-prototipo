@@ -133,6 +133,8 @@ class Component extends DCLogic {
       ['Mensagem é contratação?', 'Não. Mensagem serve para tirar dúvidas. O acompanhamento só começa quando você e o treinador confirmam.', 'Regra da 99Coach'],
       ['Como corrigir ou denunciar um perfil?', 'Use “Corrigir ou retirar dados públicos” ou “Denunciar perfil”, no fim desta página. Para pedir correção não precisa de cadastro.', 'Regra da 99Coach']
     ];
+    // quem já recebe pelo site: as respostas mudam
+    if (x.realLive && x.recebe) { FAQ_N[0][1] = 'Pelo site, na página segura do Stripe. Plano mensal é no cartão e renova todo mês até você cancelar; aula avulsa e pacote são pagamento único. Se desistir em até 7 dias, você recebe o valor de volta.'; FAQ_N[1][1] = 'Não. Mensagem serve para tirar dúvidas. O acompanhamento começa quando você compra um plano ou quando você e o treinador confirmam na conversa.'; }
     const faqOn = x.realLive && !st.faqT ? -1 : st.faq; // perfil real: perguntas começam fechadas
     const faqs = (x.id === 'rafael' ? FAQ_R : x.realLive ? FAQ_N : FAQ_G).map((f, i) => ({ q: f[0], a: f[1], who: f[2], open: faqOn === i, exp: String(faqOn === i), rot: faqOn === i ? 'transform: rotate(180deg)' : '', pick: () => set({ faq: faqOn === i ? -1 : i, faqT: true }) }));
     const ownLine = x.imported ? 'Perfil importado de dados públicos' : (x.own ? 'Titularidade confirmada em ' + x.own + ' pelo método oficial de verificação' : 'Perfil criado e mantido pelo próprio profissional na 99Coach');
@@ -145,6 +147,11 @@ class Component extends DCLogic {
       try { const kk = 'c99.contato.' + x.id, d = JSON.parse(localStorage.getItem(kk) || '{}') || {}; d.offer = oferta; d.send = false; localStorage.setItem(kk, JSON.stringify(d)); } catch (_) {}
       if (window.TRACK) window.TRACK('contact.intent_started', { trainer_slug: x.id, canal: oferta ? 'servico' : 'mensagem' });
       window.scrollTo(0, 0); GO('@publico', { s: 'contato', id: x.id });
+    };
+    const irCompra = (oferta) => () => {
+      try { localStorage.setItem('c99.compra.' + x.id, JSON.stringify({ offer: oferta })); } catch (_) {}
+      if (window.TRACK) window.TRACK('checkout.intent_started', { trainer_slug: x.id });
+      window.scrollTo(0, 0); GO('@publico', { s: 'comprar', id: x.id });
     };
     // ---------- ação principal por situação ----------
     let A = null;
@@ -383,7 +390,7 @@ class Component extends DCLogic {
       return { fmt: s.format, title: curto.length > 3 ? curto : inteiro, tipo: temP ? (TIPO[s.unit] || 'Serviço') : 'Sob consulta', ic: 'k k-' + (!temP ? 'sob-consulta' : s.unit === 'mes' ? 'recorrente' : s.unit === 'pagamento_unico' ? 'pacote' : 'aula-avulsa'), itens: rep ? [] : it.l.map((v) => ({ v })), hasItens: lista && !rep, desc: on ? d : d.replace(/\s*\n+\s*/g, ' '), hasDesc: !!d && !rep && (!lista || on), descCls: 'cx-s__d' + (on || !more ? '' : ' is-curto'),
         more, moreL: on ? 'Ver menos' : 'Ver tudo', moreA: (on ? 'Ver menos: ' : 'Ver tudo: ') + inteiro, exp: String(on), rot: on ? 'transform: rotate(180deg)' : '', toggle: () => set({ svAberto: Object.assign({}, svA, { [kk]: !on }) }),
         cents: temP ? s.priceCents : null, unit: UN[s.unit] || '', price: temP ? brl(s.priceCents) : 'Sob consulta', per: temP ? (UN[s.unit] || '') : '', sub: n > 1 ? brl(Math.round(s.priceCents / n)) : '', hasSub: n > 1, consulta: !temP, comQuem: 'Combine com ' + nvFirst,
-        can: podeFalar, btn: temP ? 'Quero este' : 'Consultar', aria: (temP ? 'Quero este: ' : 'Consultar: ') + inteiro, go: irContato(s.id || '') }; }) : [];
+        can: podeFalar, ...((vende) => ({ duvida: vende, irDuvida: irContato(s.id || ''), duvidaA: 'Tirar uma dúvida antes: ' + inteiro, btn: vende ? (s.unit === 'mes' ? 'Comprar plano' : 'Comprar') : temP ? 'Quero este' : 'Consultar', aria: (vende ? 'Comprar: ' : temP ? 'Quero este: ' : 'Consultar: ') + inteiro, go: vende ? irCompra(s.id) : irContato(s.id || '') }))(podeFalar && !!x.recebe && temP && !!s.id && !!s.unit) }; }) : [];
     const nvTem = { online: nvServ.filter((s) => s.fmt === 'online').length, presencial: nvServ.filter((s) => s.fmt === 'presencial').length }, svF = nvTem.online && nvTem.presencial ? (st.svF || '') : '';
     const nvGrupos = [['online', 'Online', ['De qualquer lugar']], ['presencial', 'Presencial', nvRegs.length ? nvRegs : [nvCidade].filter(Boolean)], ['', 'Outros', []]].map((g) => ({ f: g[0], t: g[1], x: g[2].map((v) => ({ v })), items: nvServ.filter((s) => g[0] ? s.fmt === g[0] : s.fmt !== 'online' && s.fmt !== 'presencial') })).filter((g) => g.items.length && (!svF || g.f === svF));
     if (nvGrupos.length === 1 && nvGrupos[0].t === 'Outros') nvGrupos[0].t = '';
@@ -439,7 +446,7 @@ class Component extends DCLogic {
       favOn: String(!!st.fav), favIc: st.fav ? 'color: var(--brand)' : '', nvFavIc: 'k k-favorito' + (st.fav ? '-on' : ''), favLabel: st.fav ? 'Salvo' : 'Salvar', toggleFav, favNote: !!st.favNote, undoFav: () => set({ fav: false, favNote: false }), openShare: open('share', { copied: false }),
       claimable: !own && !(nv && x.realLive), openClaim: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: x.imported ? 'inicio' : 'conflito' }), openExt: x.imported || nv ? igGo : open('ext'),
       nv, nvNo: !nv, nvFirst, nvSport, nvCity, nvAtende, nvPitch: t.pitch, nvRev: nv && nvNota, hasRev1: x.reviews.length > 0, nvStars: '★★★★★', nvRevSub: x.n === 1 ? 'de aluno com contratação concluída' : 'de alunos com contratação concluída',
-      nvSide: podeFalar, nvAceita: x.avail === 'aceita', nvLotado: x.avail === 'nao', nvPrecos, hasNvPrecos: nvPrecos.length > 0, nvTemP: !!nvMenor, nvDe: nvServ.length > 1 ? 'Serviços a partir de' : 'Serviço', nvPreco: nvMenor ? nvMenor.price : '', nvPrecoU: nvMenor ? nvMenor.unit : '', nvSemP: !nvMenor, nvFale: 'Fale com ' + nvFirst, nvVerSv: nvServ.length > 1, nvVerSvL: 'Ver os ' + nvServ.length + ' serviços', nvGrupos, nvFiltros, hasNvFiltros: !!(nvTem.online && nvTem.presencial), nvPaga: 'O pagamento é feito direto com ' + nvFirst + ', pelo meio que vocês combinarem. Mensagem não é contratação.',
+      nvSide: podeFalar, nvAceita: x.avail === 'aceita', nvLotado: x.avail === 'nao', nvPrecos, hasNvPrecos: nvPrecos.length > 0, nvTemP: !!nvMenor, nvDe: nvServ.length > 1 ? 'Serviços a partir de' : 'Serviço', nvPreco: nvMenor ? nvMenor.price : '', nvPrecoU: nvMenor ? nvMenor.unit : '', nvSemP: !nvMenor, nvFale: 'Fale com ' + nvFirst, nvVerSv: nvServ.length > 1, nvVerSvL: 'Ver os ' + nvServ.length + ' serviços', nvGrupos, nvFiltros, hasNvFiltros: !!(nvTem.online && nvTem.presencial), nvPaga: x.recebe ? 'Você paga pelo site, com segurança, e tem 7 dias para desistir.' : 'O pagamento é feito direto com ' + nvFirst + ', pelo meio que vocês combinarem. Mensagem não é contratação.',
       nvTextos, nvFatos, hasNvFatos: nvFatos.length > 0,
       anchors, bioOpen: !!st.bio, bioExp: String(!!st.bio), bioLabel: st.bio ? 'Ler menos' : 'Ler mais', toggleBio: () => set({ bio: !st.bio }),
       sSlots: !x.imported, sFaq: !x.pending && !x.imported, sMsgNo: false,

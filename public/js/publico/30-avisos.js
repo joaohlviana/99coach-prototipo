@@ -5,7 +5,7 @@ REG.screen({
   page: 'publico', key: 'avisos', id: 'AVISOS', title: 'Avisos', nav: 'conta',
   vals: function (ctx) {
     var C = window.CONTA, ui = ctx.ui, logged = !!(C && C.session());
-    var KINDS = [['contato', 'Contatos antes de contratar'], ['mensagem', 'Mensagens'], ['pedido', 'Pedidos de acompanhamento'], ['treino', 'Treino novo ou alterado'], ['registro', 'Registros de treino'], ['comentario', 'Comentários no registro'], ['formulario', 'Formulários'], ['horario', 'Horários']];
+    var KINDS = [['compra', 'Compras'], ['contato', 'Contatos antes de contratar'], ['mensagem', 'Mensagens'], ['pedido', 'Pedidos de acompanhamento'], ['treino', 'Treino novo ou alterado'], ['registro', 'Registros de treino'], ['comentario', 'Comentários no registro'], ['formulario', 'Formulários'], ['horario', 'Horários']];
     var load = function () { ctx.setUi({ asked: true, loading: true }); C.rpc('my_notices', {}).then(function (r) { ctx.setUi({ loading: false, fail: !r.ok, data: r.ok ? (r.data || { items: [], muted: [] }) : ui.data }); }); };
     if (logged && !ui.asked) load();
     var d = ui.data || { items: [], muted: [] }, muted = d.muted || [];
@@ -15,6 +15,7 @@ REG.screen({
       var w = first(n.who);
       if (n.kind === 'contato') return n.extra === 'novo' ? [w + ' entrou em contato', 'Responder'] : n.extra === 'proposta' ? [w + ' enviou uma proposta', 'Ver proposta'] : n.extra === 'lembrete' ? [w + ' espera sua resposta há mais de 48 horas', 'Responder']
         : n.extra === 'sem_resposta' ? [w + ' ainda não respondeu. Que tal falar com outro treinador?', 'Abrir conversa'] : n.extra === 'inicio' ? ['Seu acompanhamento com ' + w + ' começou', 'Abrir'] : [w + ' respondeu sua mensagem', 'Abrir conversa'];
+      if (n.kind === 'compra') return [w + ' comprou: ' + (n.extra || 'um serviço'), 'Ver aluno'];
       if (n.kind === 'mensagem') return [U.plural(n.n, 'mensagem não lida', 'mensagens não lidas') + ' de ' + w, 'Abrir conversa'];
       if (n.kind === 'pedido') return n.mine === 'treinador' ? [w + ' pediu acompanhamento', 'Ver pedidos'] : [w + (n.extra === 'aceito' ? ' aceitou seu pedido' : ' respondeu seu pedido: não pode atender agora'), 'Abrir'];
       if (n.kind === 'treino') return [n.extra === 'versao' ? w + ' alterou seu treino (versão ' + n.n + ')' : w + ' atribuiu um treino a você', 'Ver treino'];
@@ -27,7 +28,7 @@ REG.screen({
     var open = function (n) {
       return function () {
         if (n.kind === 'contato' && n.extra !== 'inicio') return GO('CONT03', { id: n.link });
-        if (n.mine === 'treinador') { if (n.kind === 'pedido') return GO('REL06'); if (n.kind === 'horario') return GO('TRE20'); if (n.kind === 'mensagem') return GO('TRE25'); return window.NAV.go('treinador', { s: 'alunoreal', id: 'lk_' + n.link }, null); }
+        if (n.mine === 'treinador') { if (n.kind === 'pedido') return GO('REL06'); if (n.kind === 'horario') return GO('TRE20'); if (n.kind === 'compra' && !n.link) return GO('H09'); if (n.kind === 'mensagem') return GO('TRE25'); return window.NAV.go('treinador', { s: 'alunoreal', id: 'lk_' + n.link }, null); }
         if (n.link && window.ACCT && window.ACCT.pickTrainer) window.ACCT.pickTrainer(n.link);
         GO(n.kind === 'mensagem' ? 'ALU05' : 'H10');
       };

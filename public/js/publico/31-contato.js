@@ -1,5 +1,5 @@
 /* CONT · Contato antes de contratar (conta real).
-   CONT01 escrever para o treinador: a conta só é pedida na hora de enviar, sem sair da tela, e a mensagem não se perde.
+   CONT01 escrever para o treinador, em etapas: mensagem, conta e envio. A mensagem não se perde no caminho.
    CONT02 lista de conversas: "Contatos" para o treinador, "Minhas conversas" para quem procura.
    CONT03 a conversa: mensagens, proposta e início. O acompanhamento só começa com o sim dos dois lados (regra no banco). */
 (function () {
@@ -27,7 +27,7 @@
       var C = window.CONTA, slug = String(ctx.id || ''), k = tela(ctx, 'novo:' + slug), S = k.S, set = k.set, LSK = 'c99.contato.' + slug;
       var lido = {}; try { lido = JSON.parse(localStorage.getItem(LSK) || '{}') || {}; } catch (_) {}
       // tocou de novo em "Entrar em contato" ou "Quero este" depois de enviar: começa uma mensagem nova
-      if (S.done && lido.offer !== undefined) { S.done = null; S.d = null; S.ja = null; S.jaPediu = false; S.auto = false; S.conta = ''; }
+      if (S.done && lido.offer !== undefined) { S.done = null; S.d = null; S.ja = null; S.jaPediu = false; S.auto = false; S.etapa = ''; S.sub = ''; }
       if (!S.d) S.d = lido; else S.d.offer = lido.offer !== undefined ? lido.offer : S.d.offer;
       var d = S.d, logged = !!(C && C.session());
       var guarda = function (o) { Object.assign(d, o || {}); try { localStorage.setItem(LSK, JSON.stringify(d)); } catch (_) {} };
@@ -59,55 +59,42 @@
           if (v.outcome === 'vinculo_ativo') { MEM['novo:' + slug] = {}; try { localStorage.removeItem(LSK); } catch (_) {} if (window.__refreshLinks) window.__refreshLinks(); ctx.toast('Você já treina com ' + p1 + '. A conversa fica em Mensagens.'); return GO('ALU05'); }
           C.syncRoles(); if (window.TRACK) window.TRACK('contact.sent', { trainer_slug: slug, canal: of ? 'servico' : 'mensagem' });
           try { localStorage.removeItem(LSK); } catch (_) {}
-          S.d = { offer: '' }; set({ busy: false, conta: '', done: v }); window.scrollTo(0, 0);
+          S.d = { offer: '' }; S.etapa = ''; S.criou = false; set({ busy: false, done: v }); window.scrollTo(0, 0);
         });
       };
       // voltou do Google com a mensagem pronta: envia uma vez só
       if (logged && d.send && !S.auto) { S.auto = true; setTimeout(mandar, 0); }
       if (logged && !S.jaPediu) { S.jaPediu = true; C.rpc('contacts_list').then(function (r) { if (r.ok && Array.isArray(r.data)) set({ ja: r.data.filter(function (c) { return c.slug === slug && c.mine === 'aluno' && c.status === 'aberto'; })[0] || null }); }); }
-      var enviar = function () {
+      if (logged) PASSOS.adulto(S, set);
+      var done = S.done || null, vai = function () { window.scrollTo(0, 0); GO('@perfil', { id: slug }); }, mini = of ? PASSOS.mini(t, of.title, valor(ofV) + ' · com ' + nome) : PASSOS.mini(t, nome, t ? [t.spec, t.city || 'Atende online'].filter(Boolean).join(' · ') : '');
+      var base = { passo: true, first: p1, backL: 'Voltar', back: vai, err: S.err || '', hasErr: !!S.err };
+      var pe = function (b, go, extra) { return Object.assign({ on: true, b: b, go: go, seta: !S.busy, cls: 'btn btn--brand btn--lg btn--block' }, extra || {}); };
+      var adulto = { adultOn: String(!!d.adult), adultCls: 'check' + (d.adult ? ' is-on' : ''), toggleAdult: function () { S.mostrouAdulto = true; guarda({ adult: !d.adult }); set({ err: '' }); } };
+      var comprar = of && x && x.recebe && of.priceCents != null ? function () { try { localStorage.setItem('c99.compra.' + slug, JSON.stringify({ offer: of.id })); } catch (_) {} window.scrollTo(0, 0); GO('@publico', { s: 'comprar', id: slug }); } : null;
+
+      if (done) {
+        var outros = !comprar && window.REAL && window.REAL.similar ? window.REAL.similar(slug, 3).map(function (o) { return { name: o.name, sub: [o.spec, o.city].filter(Boolean).join(' · '), ini: o.ini, photo: o.mini || o.photo || '', hasPhoto: !!(o.mini || o.photo), noPhoto: !(o.mini || o.photo), go: function () { window.scrollTo(0, 0); GO('@perfil', { id: o.id }); } }; }) : [];
+        return Object.assign(base, { ok: true, h1: 'Mensagem enviada', hasP: true, p: done.emailOn ? 'Avisamos você por e-mail quando ' + p1 + ' responder.' : 'A resposta aparece em Minhas conversas.',
+          mini: mini, comprar: !!comprar, cpP: comprar ? valor(ofV) : '', cpGo: comprar, outros: outros, hasOutros: outros.length > 0,
+          pe: pe('Ver conversa', function () { GO('CONT03', { id: done.contactId }); }, { seta: false, cls: 'btn btn--primary btn--lg btn--block' }) });
+      }
+      base.hasSteps = !logged || !!S.criou; base.steps = PASSOS.etapas(['Mensagem', 'Conta', 'Enviar'], S.etapa !== 'conta' ? (S.criou ? 'Enviar' : 'Mensagem') : S.sub === 'codigo' ? 'Enviar' : 'Conta');
+      if (S.etapa === 'conta' && !logged) {
+        var c = PASSOS.conta({ S: S, set: set, d: d, guarda: guarda, sub: 'É por ela que chega a resposta de ' + p1 + '.', volta: '#publico-contato-' + slug, antes: function () { guarda({ send: true, cid: d.cid || nid() }); }, confirmar: 'Enviar mensagem', pronto: function () { S.criou = true; S.auto = true; mandar(); } });
+        base.back = function () { if (c.cod) return c.trocar(); window.scrollTo(0, 0); set({ etapa: '', err: '' }); };
+        return Object.assign(base, adulto, { h1: c.titulo, hasP: !!c.sub, p: c.sub, conta: c.dados, cod: c.cod, c: c, adulto: c.dados, resumo: c.cod, resumoT: corpo(), pe: pe(c.botao, c.go) });
+      }
+      var perguntaIdade = logged && (!S.adulto && !d.adult || !!S.mostrouAdulto);
+      var continuar = function () {
+        if (S.busy) return;
         if (!corpo()) return set({ err: 'Escreva sua mensagem ou marque uma opção acima.' });
-        if (!d.adult) return set({ adultErr: true });
-        if (logged) return mandar();
-        set({ conta: 'dados', err: '' });
-        setTimeout(function () { var el = document.getElementById('ct-conta'); if (el) { try { el.scrollIntoView({ block: 'center' }); } catch (_) {} el.focus({ preventScroll: true }); } }, 60);
+        if (logged) { if (!S.adulto && !d.adult) return set({ err: 'Confirme que você tem 18 anos ou mais.' }); return mandar(); }
+        window.scrollTo(0, 0); set({ etapa: 'conta', sub: '', err: '' });
       };
-      var codigo = function () {
-        if (S.busy) return; var em = String(d.email || '').trim();
-        if (!String(d.name || '').trim()) return set({ cErr: 'Escreva seu nome.' });
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return set({ cErr: 'Confira o e-mail.' });
-        set({ busy: true, cErr: '' });
-        C.sendCode(em, String(d.name).trim()).then(function (r) { if (!r.ok) return set({ busy: false, cErr: r.offline ? 'Sem conexão. Tente de novo.' : (r.status === 429 ? 'Aguarde um minuto para pedir outro código.' : 'Não foi possível enviar o código. Confira o e-mail.') }); set({ busy: false, conta: 'codigo', code: '' }); setTimeout(function () { var el = document.getElementById('ct-cod'); if (el) el.focus(); }, 60); });
-      };
-      var confere = function () {
-        if (S.busy) return; if (String(S.code || '').length !== 6) return set({ cErr: 'O código tem 6 números.' });
-        set({ busy: true, cErr: '' });
-        C.verify(d.email, S.code).then(function (r) {
-          if (!r.ok) return set({ busy: false, cErr: r.offline ? 'Sem conexão. Tente de novo.' : 'Código incorreto ou vencido.' });
-          // conta que já existia mantém o nome que tem
-          C.db('GET', 'profiles?select=display_name&id=eq.' + encodeURIComponent((C.user() || {}).id || '')).then(function (q) { var n = q.ok && q.data && q.data[0] && q.data[0].display_name; if (q.ok && !n) return C.setName(String(d.name).trim()); }).then(function () { S.busy = false; mandar(); }, function () { S.busy = false; mandar(); });
-        });
-      };
-      var done = S.done || null;
-      var outros = done && window.REAL && window.REAL.similar ? window.REAL.similar(slug, 3).map(function (o) { return { name: o.name, sub: [o.spec, o.city].filter(Boolean).join(' · '), ini: o.ini, photo: o.mini || o.photo || '', hasPhoto: !!(o.mini || o.photo), noPhoto: !(o.mini || o.photo), go: function () { window.scrollTo(0, 0); GO('@perfil', { id: o.id }); } }; }) : [];
-      return {
-        name: nome, first: p1, ini: t ? t.ini : '', photo: t && t.photo || '', hasPhoto: !!(t && t.photo), noPhoto: !(t && t.photo), meta: t ? [t.spec, t.city || 'Atende online'].filter(Boolean).join(' · ') : '',
-        form: !done, done: !!done, title: 'Fale com ' + p1,
-        hasOf: !!of, noOf: !of, ofT: of ? of.title : '', ofP: valor(ofV), ofX: function () { muda({ offer: '' }); },
-        ja: !!S.ja, jaGo: function () { GO('CONT03', { id: S.ja.id }); },
-        grupos: grupos, msg: d.msg || '', setMsg: function (e) { muda({ msg: U.val(e) }); }, ph: of ? 'Ex.: treino à noite, tenho halteres em casa.' : 'Ex.: quero voltar a treinar, tenho 1 hora por dia.',
-        adultOn: String(!!d.adult), adultCls: 'check' + (d.adult ? ' is-on' : ''), toggleAdult: function () { guarda({ adult: !d.adult }); set({ adultErr: false }); }, adultErr: !!S.adultErr,
-        termos: !logged, hasErr: !!S.err, err: S.err || '', send: enviar, sendLabel: S.busy && !S.conta ? 'Enviando…' : 'Enviar mensagem', podeEnviar: logged || !S.conta,
-        conta: !logged && S.conta === 'dados', cod: !logged && S.conta === 'codigo',
-        google: function () { guarda({ send: true, cid: d.cid || nid() }); entrar('#publico-contato-' + slug); C.oauth('google', { flow: 'aluno', role: 'aluno' }); },
-        nm: d.name || '', setNm: function (e) { guarda({ name: U.val(e) }); set({ cErr: '' }); }, em: d.email || '', setEm: function (e) { guarda({ email: U.val(e) }); set({ cErr: '' }); },
-        cErr: S.cErr || '', hasCErr: !!S.cErr, pedir: codigo, pedirL: S.busy ? 'Enviando…' : 'Receber código',
-        code: S.code || '', setCode: function (e) { set({ code: String(U.val(e)).replace(/\D/g, '').slice(0, 6), cErr: '' }); }, conf: confere, confL: S.busy ? 'Enviando…' : 'Confirmar e enviar mensagem', trocar: function () { set({ conta: 'dados', cErr: '' }); },
-        back: function () { window.scrollTo(0, 0); GO('@perfil', { id: slug }); },
-        doneT: 'Mensagem enviada', doneX: done && done.emailOn ? 'Quando ' + p1 + ' responder, avisamos no seu e-mail.' : 'A resposta aparece em Minhas conversas.',
-        steps: [{ n: '1', t: p1 + ' responde', x: 'Se passarem 48 horas sem resposta, lembramos ' + p1 + ' e avisamos você.' }, { n: '2', t: 'Vocês combinam', x: 'Serviço, horários e pagamento, direto entre vocês.' }, { n: '3', t: 'O acompanhamento começa', x: 'Só quando os dois confirmarem. Nada é cobrado pela 99Coach.' }],
-        ver: function () { GO('CONT03', { id: done.contactId }); }, outros: outros, hasOutros: outros.length > 0
-      };
+      return Object.assign(base, adulto, { h1: 'Fale com ' + p1, mini: mini, tiraOf: !!of, ofX: function () { muda({ offer: '' }); },
+        ja: !!S.ja, jaGo: function () { GO('CONT03', { id: S.ja.id }); }, noCard: true, grupos: grupos, hasGrupos: true,
+        msg: true, msgV: d.msg || '', setMsg: function (e) { muda({ msg: U.val(e) }); }, msgL: of ? 'Sua dúvida' : 'Sua mensagem', ph: of ? 'Ex.: treino à noite, tenho halteres em casa.' : 'Ex.: quero voltar a treinar, tenho 1 hora por dia.',
+        adulto: perguntaIdade, pe: pe(S.busy ? 'Enviando…' : logged ? 'Enviar mensagem' : 'Continuar', continuar) });
     }
   });
 

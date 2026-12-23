@@ -1530,6 +1530,8 @@ html,body{margin:0;background:#EFEDEA}
 .cx-s__p small{font-size:14px;color:var(--text-2);white-space:nowrap}
 .cx-s__sub{display:block;margin-top:4px;font-size:13.5px;color:var(--text-2)}
 .cx-s__sub b{color:var(--success-ink,#0B6B47)}
+.cx-s__a{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center}
+.cx-s__q{min-height:40px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--fg)}
 .cx-s__p .btn{flex:none}
 .cx-s__p .btn--outline{border-color:var(--ink)}
 .cx-serv .cx-paga{display:flex;gap:12px;margin:24px 0 0;font-size:14px;line-height:1.5;color:var(--text-2)}

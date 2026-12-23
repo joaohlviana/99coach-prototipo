@@ -352,7 +352,7 @@ class Component extends DCLogic {
         if (until && until < Date.now()) back = '';
         // quem clicou em Entrar no painel da administração volta para ele
         if (back === '#publico-admin' && window.NAV) return window.NAV.go('publico', { s: 'admin' }, this);
-        const m = /^#publico-(perfilpedido|pedir|contato|conversa)-(.+)$/.exec(back);
+        const m = /^#publico-(perfilpedido|pedir|contato|comprar|conversa)-(.+)$/.exec(back);
         if (back === '#publico-contatos' && window.NAV) return window.NAV.go('publico', { s: 'contatos' }, this);
         if (m && window.NAV) return window.NAV.go('publico', { s: m[1], id: m[2] }, this);
         afterAuth();

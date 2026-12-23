@@ -11,7 +11,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const SITE = Deno.env.get("SITE_URL") ?? "https://99coach-prototipo-39pr.vercel.app";
+const SITE = Deno.env.get("SITE_URL") ?? "https://www.99coach.com.br";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 
@@ -83,6 +83,9 @@ Deno.serve(async (req: Request) => {
     return json({ ...estado, url: l.data.url });
   }
 
+  // a pessoa volta para o mesmo endereço em que estava (a sessão dela é daquele endereço); só endereços nossos
+  const origem = req.headers.get("origin") ?? "";
+  const base = /^https:\/\/(www\.)?99coach\.com(\.br)?$/.test(origem) || /^https:\/\/99coach-prototipo-39pr(-[a-z0-9-]+)?-joaohlvianas-projects\.vercel\.app$/.test(origem) ? origem : SITE;
   if (acao === "checkout") {
     const intent = String(body.intent ?? "");
     if (!/^[0-9a-f-]{36}$/i.test(intent)) return json({ ok: false, motivo: "intencao_invalida" }, 400);
@@ -115,7 +118,7 @@ Deno.serve(async (req: Request) => {
         payment_method_types: ["card"],
         subscription_data: { application_fee_percent: Number(c.feeBps) / 100, metadata: { intent, order: c.order } },
         metadata: { intent, order: c.order },
-        success_url: `${SITE}/app#aluno-hoje`, cancel_url: `${SITE}/app#aluno-hoje`,
+        success_url: c.direct ? `${base}/app#publico-comprado-${c.order}` : `${base}/app#aluno-hoje`, cancel_url: c.direct ? `${base}/app#publico-comprar-${c.slug}` : `${base}/app#aluno-hoje`,
       }, { account: c.sellerAccount, idem: `checkout-sub:${intent}` });
       if (!sr.ok || !sr.data.url) return json({ ok: false, motivo: "stripe_recusou_cobranca", detalhe: sr.data?.error?.code ?? sr.status });
       const att2 = await db.rpc("srv_attach_session", { p_intent: intent, p_session: sr.data.id });
@@ -128,7 +131,7 @@ Deno.serve(async (req: Request) => {
       payment_method_types: tipos,
       payment_intent_data: { application_fee_amount: c.applicationFeeCents, metadata: { intent, order: c.order } },
       metadata: { intent, order: c.order },
-      success_url: `${SITE}/app#aluno-hoje`, cancel_url: `${SITE}/app#aluno-hoje`,
+      success_url: c.direct ? `${base}/app#publico-comprado-${c.order}` : `${base}/app#aluno-hoje`, cancel_url: c.direct ? `${base}/app#publico-comprar-${c.slug}` : `${base}/app#aluno-hoje`,
     }, { account: c.sellerAccount, idem: `checkout:${intent}` });
     if (!s.ok || !s.data.url) return json({ ok: false, motivo: "stripe_recusou_cobranca", detalhe: s.data?.error?.code ?? s.status });
     // sem registrar a sessão no pedido, o aviso de pagamento não seria reconhecido: melhor não cobrar
@@ -156,7 +159,7 @@ Deno.serve(async (req: Request) => {
   if (acao === "reembolsar" || acao === "garantia") {
     const pedido = String(body.pedido ?? "");
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(pedido)) return json({ ok: false, motivo: "pedido_invalido" }, 400);
-    const { data: o } = await db.from("orders").select("id, buyer_id, trainer_id, status, paid_at, charge_id, seller_account, environment").eq("id", pedido).maybeSingle();
+    const { data: o } = await db.from("orders").select("id, buyer_id, trainer_id, status, paid_at, charge_id, seller_account, environment, subscription_id").eq("id", pedido).maybeSingle();
     if (!o) return json({ ok: false, motivo: "pedido_nao_encontrado" }, 404);
     if (acao === "garantia") {
       if (o.buyer_id !== user.id) return json({ ok: false, motivo: "pedido_nao_encontrado" }, 404);
@@ -172,7 +175,18 @@ Deno.serve(async (req: Request) => {
     const r = await stripe(key, "POST", "/v1/refunds", { charge: o.charge_id, refund_application_fee: true, reason: "requested_by_customer", metadata: { order: o.id, por: acao } },
       { account: o.seller_account, idem: `reembolso:${o.id}` });
     if (!r.ok) return json({ ok: false, motivo: r.data?.error?.code === "charge_already_refunded" ? "ja_reembolsado" : "stripe_recusou", detalhe: r.data?.error?.code ?? r.status });
-    return json({ ok: true, situacao: r.data.status });
+    // plano mensal: devolver o dinheiro também desliga a assinatura, para não cobrar de novo no mês seguinte
+    let assinatura = "";
+    if (o.subscription_id) {
+      const { data: cs } = await db.from("coaching_subscriptions").select("provider_sub, status").eq("id", o.subscription_id).maybeSingle();
+      if (cs?.provider_sub && cs.status !== "encerrada") {
+        let d = await stripe(key, "DELETE", `/v1/subscriptions/${cs.provider_sub}`, undefined, { account: o.seller_account });
+        if (!d.ok && d.data?.error?.code !== "resource_missing") d = await stripe(key, "DELETE", `/v1/subscriptions/${cs.provider_sub}`, undefined, { account: o.seller_account });
+        assinatura = d.ok || d.data?.error?.code === "resource_missing" ? "encerrada" : "pendente";
+        if (assinatura === "pendente") console.error("assinatura não encerrada após reembolso", o.id);
+      }
+    }
+    return json({ ok: true, situacao: r.data.status, assinatura });
   }
 
   // ---------- Assinatura Pro (cobrança da 99coach ao treinador; separada do que ele recebe dos alunos) ----------

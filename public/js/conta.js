@@ -361,14 +361,15 @@
     },
     requests: function () {
       if (!sess) return Promise.resolve([]);
-      return db('GET', 'requests?select=id,status,message,decline_reason,created_at,expires_at,student_id,trainers(slug,name,user_id),offers(key,title,price_cents,unit)&order=created_at.desc&limit=100').then(function (r) {
+      return db('GET', 'requests?select=id,status,direct,paid_simulated_at,message,decline_reason,created_at,expires_at,student_id,trainers(slug,name,user_id),offers(key,title,price_cents,unit)&order=created_at.desc&limit=100').then(function (r) {
         if (!r.ok || !Array.isArray(r.data)) { reqsFailed = true; return lastReqs; }
         reqsFailed = false;
-        var L = r.data;
+        // compra direta: já paga virou acompanhamento; sem pagar, só quem começou a compra vê (para terminar)
+        var L = r.data.filter(function (x) { return !x.direct || (!x.paid_simulated_at && x.student_id === sess.user.id && Date.now() - new Date(x.created_at).getTime() < 7 * 864e5); });
         var ids = L.map(function (x) { return x.student_id; }).filter(function (v, i, a) { return v && a.indexOf(v) === i && v !== sess.user.id; });
         return (ids.length ? db('GET', 'profiles?select=id,display_name&id=in.(' + ids.join(',') + ')') : Promise.resolve({ ok: true, data: [] })).then(function (p) {
           var N = {}; ((p.ok && p.data) || []).forEach(function (x) { N[x.id] = x.display_name; });
-          return (lastReqs = L.map(function (x) { return { id: x.id, status: x.status, message: x.message || '', reason: x.decline_reason || '', at: x.created_at, due: x.expires_at, mine: x.student_id === sess.user.id ? 'aluno' : 'treinador',
+          return (lastReqs = L.map(function (x) { return { id: x.id, status: x.status, direct: !!x.direct, message: x.message || '', reason: x.decline_reason || '', at: x.created_at, due: x.expires_at, mine: x.student_id === sess.user.id ? 'aluno' : 'treinador',
             studentName: N[x.student_id] || 'Aluno', trainerName: x.trainers && x.trainers.name, trainerSlug: x.trainers && x.trainers.slug,
             offer: x.offers ? x.offers.title + ' · ' + (x.offers.price_cents != null && x.offers.unit ? 'R$ ' + (x.offers.price_cents / 100).toLocaleString('pt-BR') + ' / ' + ({ mes: 'mês', sessao: 'sessão', aula: 'aula', pagamento_unico: 'pacote' }[x.offers.unit] || x.offers.unit) : 'Sob consulta') : '' }; }));
         });

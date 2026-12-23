@@ -303,9 +303,9 @@
     if (name === 'operacao' || name === 'telas' || name === 'servico') return ['home', {}];
     if (name === 'treinador' && area !== 'treinador') return area === 'aluno' ? ['aluno', {}] : ['onboarding', { flow: 'entrar' }];
     if (name === 'aluno' && !area) return ['onboarding', { flow: 'entrar' }];
-    if (name === 'publico' && !area && ['ajuda', 'convite', 'pedir', 'contato', 'contatos', 'conversa', 'perfilpedido', 'admin'].indexOf(params.s || '') < 0) return ['home', {}];
+    if (name === 'publico' && !area && ['ajuda', 'convite', 'pedir', 'contato', 'comprar', 'comprado', 'contatos', 'conversa', 'perfilpedido', 'admin'].indexOf(params.s || '') < 0) return ['home', {}];
     // telas públicas que ainda só têm conteúdo de exemplo não abrem no produto, nem para quem está logado
-    if (name === 'publico' && ['ajuda', 'convite', 'pedir', 'contato', 'contatos', 'conversa', 'perfilpedido', 'admin', 'meusdados', 'avisos', 'duasetapas', 'salvos', 'retirada'].indexOf(params.s || 'ajuda') < 0) return ['home', {}];
+    if (name === 'publico' && ['ajuda', 'convite', 'pedir', 'contato', 'comprar', 'comprado', 'contatos', 'conversa', 'perfilpedido', 'admin', 'meusdados', 'avisos', 'duasetapas', 'salvos', 'retirada'].indexOf(params.s || 'ajuda') < 0) return ['home', {}];
     if (name === 'publico' && params.s === 'retirada') return ['publico', { s: 'ajuda', id: 'corrigir' }];
     if (name === 'perfil' && area !== 'treinador' && !(window.REAL && window.REAL.has(params.id)) && !(window.__ROUTE && window.__ROUTE.name === 'perfil' && window.__ROUTE.params && window.__ROUTE.params.id === params.id)) return ['home', {}];
     return [name, params];
@@ -461,7 +461,7 @@
     if (hsh === 'esporte') name = 'esporte';
     else if (hsh.indexOf('servico') === 0) { name = 'servico'; params = { offer: hsh.split('-')[1] || 'online' }; }
     else if (hsh.indexOf('onboarding') === 0) { name = 'onboarding'; params = { flow: hsh.split('-')[1] || 'treinador', scn: hsh.split('-')[2] || '' }; }
-    else if (MODP[hsh.split('-')[0]]) { var hp = hsh.split('-'); name = hp[0]; params = /^(pedir|contato|conversa|perfilpedido)$/.test(hp[1] || '') ? { s: hp[1], id: hp.slice(2).join('-'), scn: '' } : { s: hp[1] || '', id: hp[2] || '', scn: hp[3] || '' };
+    else if (MODP[hsh.split('-')[0]]) { var hp = hsh.split('-'); name = hp[0]; params = /^(pedir|contato|comprar|comprado|conversa|perfilpedido)$/.test(hp[1] || '') ? { s: hp[1], id: hp.slice(2).join('-'), scn: '' } : { s: hp[1] || '', id: hp[2] || '', scn: hp[3] || '' };
       // identificador com hífens (vínculo, pedido: UUID completo) não pode ser cortado no primeiro hífen ao recarregar
       var mu = /^((?:[a-z]{1,4}_)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-(.*))?$/i.exec(hp.slice(2).join('-'));
       if (mu && params.s) { params.id = mu[1]; params.scn = mu[2] || ''; } }

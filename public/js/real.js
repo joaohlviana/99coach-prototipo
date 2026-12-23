@@ -189,7 +189,7 @@
         var price = of && of.price != null ? of.price : (of && of.priceCents != null ? 'R$ ' + (of.priceCents / 100).toLocaleString('pt-BR') : null);
         return { id: id, name: t.name, first: first, photo: t.photo, ini: t.ini, role: (d.role || 'Treinador'), city: t.city || (t.onl ? 'Atende online' : 'Local não informado'), formats: fm, lang: '',
           crumb: { sport: LABEL[t.sports[0]] || '', slug: (t.raw || [])[0] || '', city: t.pres ? t.city : '' },
-          avail: d.availability === 'aceita' ? 'aceita' : (d.availability === 'sem_vaga' ? 'nao' : 'desconhecida'), availDate: d.availOn ? d.availOn.split('-').reverse().slice(0, 2).join('/') : '', imported: false, demo: !!d.demo, realLive: true, receives: !!(d.receivesRequests || (live[id] && live[id].receivesRequests)), cref: d.crefStatus === 'verificado' ? 'ver' : (d.credentials && d.credentials.length ? 'inf' : 'nao'), avg: (d.revStats && d.revStats.n) ? (d.revStats.sum / d.revStats.n).toFixed(1).replace('.', ',') : '', n: d.revStats ? d.revStats.n : 0, revDist: d.revStats ? d.revStats.dist : null, ext: d.externalHandle || '',
+          avail: d.availability === 'aceita' ? 'aceita' : (d.availability === 'sem_vaga' ? 'nao' : 'desconhecida'), availDate: d.availOn ? d.availOn.split('-').reverse().slice(0, 2).join('/') : '', imported: false, demo: !!d.demo, realLive: true, recebe: !!d.recebe, receives: !!(d.receivesRequests || (live[id] && live[id].receivesRequests)), cref: d.crefStatus === 'verificado' ? 'ver' : (d.credentials && d.credentials.length ? 'inf' : 'nao'), avg: (d.revStats && d.revStats.n) ? (d.revStats.sum / d.revStats.n).toFixed(1).replace('.', ',') : '', n: d.revStats ? d.revStats.n : 0, revDist: d.revStats ? d.revStats.dist : null, ext: d.externalHandle || '',
           offerTxt: of ? (of.title || 'Acompanhamento') + ' · ' + (price ? price + (of.unit ? ' / ' + ({ mes: 'mês', sessao: 'sessão', aula: 'aula', pagamento_unico: 'pacote' }[of.unit] || of.unit) : '') : 'Sob consulta') : 'Condições combinadas no pedido',
           pitch: d.pitch || (t.spec ? first + ' atende ' + t.spec + (t.city ? ' em ' + t.city : ' online') + '.' : ''), bio: d.bio || '', offers: [], realOffers: (d.offers && d.offers.length ? d.offers : (live[id] && live[id].headlineOffers) || []).slice(0, 12), progs: [], creds: d.education ? [['Formação', d.education, 'Declarada pelo treinador', 0]] : [], education: d.education || '', experience: d.experience || '', regions: d.regions || [], where: where, map: '', reviews: d.reviews || [] };
       }
@@ -204,7 +204,7 @@
   // campos públicos pedidos ao banco: linha da lista e detalhes do perfil
   REAL.CAMPOS = {
     lista: 'slug,name,initials,photo_url,specialty,formats,published_at,cities(name,uf),trainer_sports(sport_slug),offers(title,price_cents,unit,status,headline)',
-    detalhe: 'slug,role_line,pitch,bio,education,experience,languages,external_handle,origin,cref,cref_status,availability,availability_informed_on,area,regions,offers(id,title,price_cents,unit,status,headline,sort,format,includes,highlights),reviews(author_name,rating,body,period,created_at,reply)'
+    detalhe: 'slug,role_line,pitch,bio,education,experience,languages,external_handle,origin,cref,cref_status,availability,availability_informed_on,area,regions,recebe,offers(id,title,price_cents,unit,status,headline,sort,format,includes,highlights),reviews(author_name,rating,body,period,created_at,reply)'
   };
   // pedido de remoção feito nesta aba: o perfil some daqui na hora
   REAL.hide = function (id) { HID[id] = 1; setItems(lastRows); rerender(); };
@@ -463,7 +463,7 @@
   function doBanco(d) {
     var offers = (d.offers || []).filter(function (o) { return o.status === 'publicada'; }).sort(function (a, b) { return (b.headline ? 1 : 0) - (a.headline ? 1 : 0) || (a.sort || 0) - (b.sort || 0); })
       .map(function (o) { return { id: o.id || '', title: o.title, priceCents: o.price_cents, unit: o.unit, format: o.format || '', includes: o.includes || '', highlights: o.highlights || null }; });
-    return { demo: d.origin === 'demonstracao', role: d.role_line || '', pitch: d.pitch || '', bio: d.bio || '', externalHandle: d.external_handle || '', imported: d.origin === 'importado',
+    return { demo: d.origin === 'demonstracao', recebe: d.recebe === true, role: d.role_line || '', pitch: d.pitch || '', bio: d.bio || '', externalHandle: d.external_handle || '', imported: d.origin === 'importado',
       receivesRequests: d.origin !== 'importado' && d.availability !== 'sem_vaga', availability: d.availability || 'desconhecida', availOn: d.availability_informed_on || '', crefStatus: d.cref_status || '', education: d.education || '', experience: d.experience || '', regions: d.regions || [], languages: d.languages || [], offers: offers, credentials: d.cref && d.cref_status !== 'nao_informado' ? [{ kind: 'CREF', status: d.cref_status }] : [],
       // avaliações reais: só de quem teve acompanhamento; sem avaliação não há nota
       reviews: (d.reviews || []).filter(function (v) { return v && v.rating >= 1 && v.rating <= 5; }).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); }).slice(0, 30).map(function (v) { return [v.author_name || 'Aluno', 'Acompanhamento' + (v.period ? ' · desde ' + v.period : ''), v.rating, v.body || '', v.reply || '']; }),
@@ -617,7 +617,7 @@
   var rp = (window.__ROUTE && window.__ROUTE.params) || {};
   if (first === 'esporte' && rp.slug) fetchSlice('/dados/esporte/' + encodeURIComponent(rp.slug), 'e:' + rp.slug);
   else if (first === 'perfil' && rp.id && /^\/(treinador|en\/coach|es\/entrenador)\//.test(location.pathname)) fetchSlice('/dados/treinador/' + encodeURIComponent(rp.id), 'p:' + rp.id);
-  else if (first === 'publico' && /^#publico-(pedir|contato|perfilpedido)-([a-z0-9-]+)$/.test(location.hash || '')) { var mh = /^#publico-(pedir|contato|perfilpedido)-([a-z0-9-]+)$/.exec(location.hash); fetchSlice('/dados/treinador/' + encodeURIComponent(mh[2]), 'p:' + mh[2]); }
+  else if (first === 'publico' && /^#publico-(pedir|contato|comprar|perfilpedido)-([a-z0-9-]+)$/.test(location.hash || '')) { var mh = /^#publico-(pedir|contato|comprar|perfilpedido)-([a-z0-9-]+)$/.exec(location.hash); fetchSlice('/dados/treinador/' + encodeURIComponent(mh[2]), 'p:' + mh[2]); }
   // página inicial: o começo da lista (por relevância) chega já; o catálogo inteiro vem em seguida, na mesma ordem
   else if (first === 'home' && /^\/(en|es)?$/.test(location.pathname)) { if (!document.documentElement.classList.contains('demo')) fetchSlice('/dados/inicio', 'inicio'); ensureSoon(); }
   else if (PUBLIC[first] || location.pathname === '/' || /^\/((en|es)\/)?(treinadores|treinador|cidade|coaches|coach|city|entrenadores|entrenador|ciudad)\//.test(location.pathname)) ensureBase();

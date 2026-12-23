@@ -22,7 +22,7 @@ const T = {
     contato: { novo: (w: string) => `${w} entrou em contato com você`, resposta: (w: string) => `${w} respondeu sua mensagem`, proposta: (w: string) => `${w} enviou uma proposta`, lembrete: (w: string) => `${w} espera sua resposta há mais de 48 horas`, sem_resposta: (w: string) => `${w} ainda não respondeu. Que tal falar com outro treinador?`, inicio: (w: string) => `Seu acompanhamento com ${w} começou` },
     rodape: "Você recebe este e-mail porque os avisos por e-mail da sua conta estão ligados. Para desligar ou definir horário de silêncio:", ajustar: "abra os avisos da sua conta",
     msg: (n: number, w: string) => `${n === 1 ? "1 mensagem não lida" : n + " mensagens não lidas"} de ${w}`,
-    pediu: (w: string) => `${w} pediu acompanhamento`, respondeu: (w: string) => `${w} respondeu ao seu pedido de acompanhamento`,
+    comprou: (w: string, x: string) => `${w} comprou${x ? ": " + x : " um serviço"}`, pediu: (w: string) => `${w} pediu acompanhamento`, respondeu: (w: string) => `${w} respondeu ao seu pedido de acompanhamento`,
     alterou: (w: string) => `${w} alterou o seu treino`, atribuiu: (w: string) => `${w} atribuiu um treino a você`,
     registrou: (w: string) => `${w} registrou um treino`, comentou: (w: string) => `${w} comentou um registro de treino`,
     formPara: (w: string) => `${w} enviou um formulário para você responder`, formResp: (w: string) => `${w} respondeu um formulário`,
@@ -33,7 +33,7 @@ const T = {
     contato: { novo: (w: string) => `${w} got in touch with you`, resposta: (w: string) => `${w} replied to your message`, proposta: (w: string) => `${w} sent you an offer`, lembrete: (w: string) => `${w} has been waiting for your reply for over 48 hours`, sem_resposta: (w: string) => `${w} hasn't replied yet. How about talking to another coach?`, inicio: (w: string) => `Your coaching with ${w} has started` },
     rodape: "You get this email because email notices are on for your account. To turn them off or set quiet hours:", ajustar: "open your account notices",
     msg: (n: number, w: string) => `${n === 1 ? "1 unread message" : n + " unread messages"} from ${w}`,
-    pediu: (w: string) => `${w} asked for coaching`, respondeu: (w: string) => `${w} replied to your coaching request`,
+    comprou: (w: string, x: string) => `${w} bought${x ? ": " + x : " a service"}`, pediu: (w: string) => `${w} asked for coaching`, respondeu: (w: string) => `${w} replied to your coaching request`,
     alterou: (w: string) => `${w} changed your workout`, atribuiu: (w: string) => `${w} assigned you a workout`,
     registrou: (w: string) => `${w} logged a workout`, comentou: (w: string) => `${w} commented on a workout log`,
     formPara: (w: string) => `${w} sent you a form to answer`, formResp: (w: string) => `${w} answered a form`,
@@ -44,7 +44,7 @@ const T = {
     contato: { novo: (w: string) => `${w} te contactó`, resposta: (w: string) => `${w} respondió tu mensaje`, proposta: (w: string) => `${w} te envió una propuesta`, lembrete: (w: string) => `${w} espera tu respuesta hace más de 48 horas`, sem_resposta: (w: string) => `${w} aún no respondió. ¿Qué tal hablar con otro entrenador?`, inicio: (w: string) => `Tu acompañamiento con ${w} comenzó` },
     rodape: "Recibes este correo porque los avisos por correo de tu cuenta están activados. Para desactivarlos o definir un horario de silencio:", ajustar: "abre los avisos de tu cuenta",
     msg: (n: number, w: string) => `${n === 1 ? "1 mensaje sin leer" : n + " mensajes sin leer"} de ${w}`,
-    pediu: (w: string) => `${w} pidió acompañamiento`, respondeu: (w: string) => `${w} respondió a tu solicitud de acompañamiento`,
+    comprou: (w: string, x: string) => `${w} compró${x ? ": " + x : " un servicio"}`, pediu: (w: string) => `${w} pidió acompañamiento`, respondeu: (w: string) => `${w} respondió a tu solicitud de acompañamiento`,
     alterou: (w: string) => `${w} cambió tu entrenamiento`, atribuiu: (w: string) => `${w} te asignó un entrenamiento`,
     registrou: (w: string) => `${w} registró un entrenamiento`, comentou: (w: string) => `${w} comentó un registro de entrenamiento`,
     formPara: (w: string) => `${w} te envió un formulario para responder`, formResp: (w: string) => `${w} respondió un formulario`,
@@ -55,6 +55,7 @@ const idioma = (l: unknown): Lang => (l === "en" || l === "es" ? l : "pt");
 function line(i: Item, l: Lang): string {
   const x = T[l], w = String(i.who ?? "").trim().split(/\s+/)[0] || x.alguem;
   if (i.kind === "contato") return (x.contato[(i.extra ?? "resposta") as keyof typeof x.contato] ?? x.contato.resposta)(w);
+  if (i.kind === "compra") return x.comprou(w, String(i.extra ?? "").slice(0, 120));
   if (i.kind === "mensagem") return x.msg(i.n, w);
   if (i.kind === "pedido") return i.mine === "treinador" ? x.pediu(w) : x.respondeu(w);
   if (i.kind === "treino") return i.extra === "versao" ? x.alterou(w) : x.atribuiu(w);
