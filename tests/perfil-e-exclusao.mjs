@@ -44,9 +44,8 @@ console.log('  ao voltar mostra a situação:', /Em análise/.test(t), /conferin
 // 2. entra e reivindica
 await p.evaluate(() => localStorage.setItem('c99.sessao', JSON.stringify({ access_token: 't', refresh_token: 'r', user: { id: 'al', email: 'caio@x.com' } })));
 t = await open('#publico-perfilpedido-' + SLUG);
-await press(/Pedir para assumir/); t = await txt();
-console.log('2 exige 18+:', /18 anos/.test(t));
-await press(/Tenho 18 anos/); await p.fill('#pp-proof', 'O Instagram do perfil é meu, posso mandar mensagem.');
+console.log('2 idade no texto, sem caixinha:', /Ao enviar, você confirma que tem 18 anos ou mais/.test(t), !(await p.$('#app [role=checkbox]')));
+await p.fill('#pp-proof', 'O Instagram do perfil é meu, posso mandar mensagem.');
 await press(/Pedir para assumir/); t = await txt();
 console.log('  pedido enviado:', /protocolo CL-1/.test(t), /revisa as provas/.test(t));
 // 3. excluir conta: pedir, desistir, pedir, confirmar, concluir

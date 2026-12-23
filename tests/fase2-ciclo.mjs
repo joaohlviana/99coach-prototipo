@@ -53,7 +53,7 @@ const al = await mk('al', 'aluno');
 await al.goto('http://localhost:5173/app#publico-convite-ABCDEFGH', { waitUntil: 'load' }); await al.waitForTimeout(1500);
 t = await txt(al);
 console.log('2 logado vê a conta e pode trocar:', /Você está como al@x.com/.test(t), /Usar outra conta/.test(t));
-await press(al, /18 anos/); srv.links = [lk()];
+console.log('  idade no texto, sem caixinha:', /Ao aceitar, você confirma que tem 18 anos ou mais/.test(t), !(await al.$('#app [role=checkbox]'))); srv.links = [lk()];
 await press(al, /^Aceitar convite$/); await al.waitForTimeout(800); t = await txt(al);
 console.log('  confirmação (REL04):', /Seu acompanhamento com Marina está confirmado/i.test(t), /Próximo passo: responder 3 perguntas/.test(t), /Responder a preparação/.test(t));
 srv.inv = Object.assign({}, srv.inv, { state: 'usado' });

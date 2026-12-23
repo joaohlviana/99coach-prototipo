@@ -42,7 +42,6 @@ REG.screen({
     if (prev && ui.status == null && !ui.checking && !ui.sent) setTimeout(check, 0);
     var claim = function () {
       if (ui.cbusy) return;
-      if (!ui.adult) return ctx.setUi({ cerr: ERR.idade_nao_confirmada });
       var note = String(ui.proof || '').trim();
       if (note.length < 10) return ctx.setUi({ cerr: ERR.prova_curta });
       ctx.setUi({ cbusy: true, cerr: '' });
@@ -62,7 +61,6 @@ REG.screen({
       statusTxt: ui.checking ? 'Consultando…' : (ui.statusErr ? 'Não foi possível consultar agora.' : (ST[ui.status] || ui.status || '')), statusNote: ui.statusNote || '', check: check,
       logged: logged, anon: !logged, login: function () { try { window.localStorage.setItem('c99.depoisEntrar', '#publico-perfilpedido-' + slug); } catch (_) {} GO('@onboarding', { flow: 'entrar' }); },
       proof: ui.proof || '', setProof: function (e) { ctx.setUi({ proof: U.val(e), cerr: '' }); },
-      adultOn: String(!!ui.adult), adultCls: 'check' + (ui.adult ? ' is-on' : ''), toggleAdult: function () { ctx.setUi({ adult: !ui.adult, cerr: '' }); },
       claim: claim, claimLabel: ui.cbusy ? 'Enviando…' : 'Pedir para assumir este perfil', cerr: ui.cerr || '', hasCerr: !!ui.cerr, claimed: ui.claimed || '', hasClaimed: !!ui.claimed,
       back: function () { if (window.NAV) window.NAV.go('perfil', { id: slug }, null); }
     };

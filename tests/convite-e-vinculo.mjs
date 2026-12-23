@@ -47,6 +47,7 @@ await tr.goto('http://localhost:5173/', { waitUntil: 'load' }); await tr.waitFor
 await tr.evaluate(() => { localStorage.setItem('c99.sessao', JSON.stringify({ access_token: 'tok-tr', refresh_token: 'r', user: { id: 'tr', email: 't@x.com' } })); });
 await tr.reload({ waitUntil: 'load' }); await tr.waitForTimeout(600);
 await tr.evaluate(() => { const C = PAGES.onboarding.Comp; STORE.saveOnb(Object.assign(C.prototype.base.call(C.prototype, 'treinador', ''), { name: 'Marina Duarte', dadosSaved: true, conta: true, step: 'hoje', scn: '' })); NAV.go('treinador', { s: 'convidar' }, null); });
+await tr.waitForFunction(() => document.querySelectorAll('#app input').length >= 2, null, { timeout: 15000 });
 await tr.waitForTimeout(500);
 const inputs = await tr.$$('#app input');
 await inputs[0].fill('Caio Prado'); await inputs[1].fill('caio@exemplo.com');
@@ -65,9 +66,8 @@ await al.fill('#onb-email', 'caio@exemplo.com'); await al.fill('#onb-senha', 'se
 await click(al, /^Entrar$/); await al.waitForTimeout(1200);
 t = await txt(al);
 console.log('depois de entrar, volta ao convite:', await al.evaluate(() => location.hash), /Aceitar convite/.test(t));
-await click(al, /Aceitar convite/); await al.waitForTimeout(300);
-console.log('sem 18+ marcado:', /maiores de 18/.test(await txt(al)));
-await al.click('#app .onb-checkrow'); await click(al, /Aceitar convite/); await al.waitForTimeout(1200);
+console.log('idade no texto, sem caixinha:', /Ao aceitar, você confirma que tem 18 anos ou mais/.test(await txt(al)), !(await al.$('#app .onb-checkrow')));
+await click(al, /Aceitar convite/); await al.waitForTimeout(1200);
 t = await txt(al);
 console.log('aceito:', /está confirmado/i.test(t), '| links salvos:', await al.evaluate(() => CONTA.cachedLinks().map((l) => l.mine + ':' + l.trainerName)));
 await click(al, /Abrir meu acompanhamento/); await al.waitForTimeout(600);

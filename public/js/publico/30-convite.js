@@ -31,7 +31,7 @@ REG.screen({
       idade_nao_confirmada: 'Confirme que você tem 18 anos ou mais para aceitar.', email_nao_confirmado: 'Antes de aceitar, confirme seu e-mail com o código que enviamos.', capacidade_esgotada: 'O treinador está sem vagas agora. Fale com ele antes de tentar de novo.'
     };
     var remember = function () { try { localStorage.setItem('c99.conviteCode', raw); } catch (_) {} };
-    // idade: só pergunta se a conta ainda não declarou (conta certa = uma ação, zero campos)
+    // idade: a frase só aparece se a conta ainda não declarou (conta certa = uma ação, zero campos)
     if (logged && ui.adultKnown == null && !ui.meAsked) { ctx.setUi({ meAsked: true }); C.me().then(function (r) { var m = r.ok && r.data && r.data[0]; ctx.setUi({ adultKnown: !!(m && m.adult_confirmed_at) }); }); }
     var needAdult = logged && ui.adultKnown === false;
     var sendCode = function () { if (ui.cBusy) return; ctx.setUi({ cBusy: true, cErr: '' }); C.sendCode(C.user().email, '').then(function (r) { ctx.setUi({ cBusy: false, cSent: !!(r && r.ok !== false), cErr: r && r.ok === false ? 'Não foi possível enviar o código agora.' : '' }); }); };
@@ -41,7 +41,6 @@ REG.screen({
       C.verify(C.user().email, cd).then(function (r) { if (!r.ok) return ctx.setUi({ cBusy: false, cErr: 'Código errado ou vencido. Peça um novo.' }); ctx.setUi({ cBusy: false, needEmail: false, outMsg: '' }); accept(); });
     };
     var accept = function () {
-      if (needAdult && !ui.adult) return ctx.setUi({ adultErr: true });
       if (ui.busy) return;
       ctx.setUi({ busy: true, outMsg: '' });
       (needAdult ? C.confirmAdult() : Promise.resolve({ ok: true })).then(function (a) {
@@ -70,7 +69,6 @@ REG.screen({
       tName: trainer ? trainer.name : '', tMeta: [trainer && trainer.city, trainer && trainer.credential].filter(Boolean).join(' · '), svc: p && p.service ? p.service : 'Acompanhamento',
       tIni: trainer ? U.ini(trainer.name) : '', tPhoto: trainer && trainer.photo ? trainer.photo : '', hasPhoto: !!(trainer && trainer.photo), noPhoto: !(trainer && trainer.photo),
       expires: expires ? 'Vale até ' + expires : '', logged: logged, anon: !logged,
-      adultOn: String(!!ui.adult), adultCls: 'check' + (ui.adult ? ' is-on' : ''), adultErr: !!ui.adultErr, toggleAdult: function () { ctx.setUi({ adult: !ui.adult, adultErr: false }); },
       busy: !!ui.busy, acceptLabel: ui.busy ? 'Aceitando…' : 'Aceitar convite', accept: accept,
       outMsg: ui.outMsg || '', hasOut: !!ui.outMsg && !ui.done, done: !!ui.done, doneMsg: ui.outMsg || '',
       signup: function () { remember(); GO('@onboarding', { flow: 'aluno' }); },
