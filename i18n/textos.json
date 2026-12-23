@@ -7382,5 +7382,457 @@
  "Não aceita novos alunos": {
   "en": "Not accepting new clients",
   "es": "No acepta nuevos alumnos"
+ },
+ "Plano": {
+  "en": "Plan",
+  "es": "Plan"
+ },
+ "Pagamento": {
+  "en": "Payment",
+  "es": "Pago"
+ },
+ "Mensagem": {
+  "en": "Message",
+  "es": "Mensaje"
+ },
+ "Enviar": {
+  "en": "Send",
+  "es": "Enviar"
+ },
+ "Continuar": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Confirmar": {
+  "en": "Confirm",
+  "es": "Confirmar"
+ },
+ "Aguarde…": {
+  "en": "Please wait…",
+  "es": "Espera…"
+ },
+ "Confira seu plano": {
+  "en": "Check your plan",
+  "es": "Revisa tu plan"
+ },
+ "Renova todo mês": {
+  "en": "Renews every month",
+  "es": "Se renueva cada mes"
+ },
+ "Cancele a renovação quando quiser": {
+  "en": "Cancel the renewal anytime",
+  "es": "Cancela la renovación cuando quieras"
+ },
+ "Não renova sozinho": {
+  "en": "Does not renew by itself",
+  "es": "No se renueva solo"
+ },
+ "7 dias para desistir": {
+  "en": "7 days to change your mind",
+  "es": "7 días para arrepentirte"
+ },
+ "Você recebe o valor de volta": {
+  "en": "You get your money back",
+  "es": "Recibes tu dinero de vuelta"
+ },
+ "Por mês": {
+  "en": "Per month",
+  "es": "Por mes"
+ },
+ "Por sessão": {
+  "en": "Per session",
+  "es": "Por sesión"
+ },
+ "Por aula": {
+  "en": "Per class",
+  "es": "Por clase"
+ },
+ "Total": {
+  "en": "Total",
+  "es": "Total"
+ },
+ "Crie sua conta": {
+  "en": "Create your account",
+  "es": "Crea tu cuenta"
+ },
+ "Continuar com o Google": {
+  "en": "Continue with Google",
+  "es": "Continuar con Google"
+ },
+ "Seu nome": {
+  "en": "Your name",
+  "es": "Tu nombre"
+ },
+ "Seu e-mail": {
+  "en": "Your email",
+  "es": "Tu correo"
+ },
+ "Ao continuar, você aceita os": {
+  "en": "By continuing, you accept the",
+  "es": "Al continuar, aceptas los"
+ },
+ "Ao pagar, você aceita os": {
+  "en": "By paying, you accept the",
+  "es": "Al pagar, aceptas los"
+ },
+ "política de reembolso": {
+  "en": "refund policy",
+  "es": "política de reembolso"
+ },
+ "Revise e pague": {
+  "en": "Review and pay",
+  "es": "Revisa y paga"
+ },
+ "Resumo da compra": {
+  "en": "Purchase summary",
+  "es": "Resumen de la compra"
+ },
+ "Plano escolhido": {
+  "en": "Chosen plan",
+  "es": "Plan elegido"
+ },
+ "Condições": {
+  "en": "Terms of the plan",
+  "es": "Condiciones"
+ },
+ "Plano mensal": {
+  "en": "Monthly plan",
+  "es": "Plan mensual"
+ },
+ "Adicionar cupom": {
+  "en": "Add coupon",
+  "es": "Agregar cupón"
+ },
+ "Código do cupom": {
+  "en": "Coupon code",
+  "es": "Código del cupón"
+ },
+ "Usar": {
+  "en": "Apply",
+  "es": "Usar"
+ },
+ "Hoje": {
+  "en": "Today",
+  "es": "Hoy"
+ },
+ "Cartão de crédito": {
+  "en": "Credit card",
+  "es": "Tarjeta de crédito"
+ },
+ "Cartão ou outro meio disponível": {
+  "en": "Card or another available method",
+  "es": "Tarjeta u otro medio disponible"
+ },
+ "Você paga na página segura do Stripe": {
+  "en": "You pay on the secure Stripe page",
+  "es": "Pagas en la página segura de Stripe"
+ },
+ "Abrindo seu plano": {
+  "en": "Opening your plan",
+  "es": "Abriendo tu plan"
+ },
+ "Serviço indisponível": {
+  "en": "Service unavailable",
+  "es": "Servicio no disponible"
+ },
+ "Este serviço não está à venda pelo site agora. Nada foi cobrado.": {
+  "en": "This service is not for sale on the site right now. You were not charged.",
+  "es": "Este servicio no está a la venta en el sitio ahora. No se cobró nada."
+ },
+ "Comprar": {
+  "en": "Buy",
+  "es": "Comprar"
+ },
+ "Comprar plano": {
+  "en": "Buy plan",
+  "es": "Comprar plan"
+ },
+ "Tirar uma dúvida": {
+  "en": "Ask a question",
+  "es": "Hacer una pregunta"
+ },
+ "Você paga pelo site, com segurança, e tem 7 dias para desistir.": {
+  "en": "You pay securely on the site and have 7 days to change your mind.",
+  "es": "Pagas en el sitio, con seguridad, y tienes 7 días para arrepentirte."
+ },
+ "Pelo site, na página segura do Stripe. Plano mensal é no cartão e renova todo mês até você cancelar; aula avulsa e pacote são pagamento único. Se desistir em até 7 dias, você recebe o valor de volta.": {
+  "en": "On the site, on the secure Stripe page. Monthly plans are paid by card and renew every month until you cancel; single sessions and packages are one-time payments. If you change your mind within 7 days, you get your money back.",
+  "es": "En el sitio, en la página segura de Stripe. El plan mensual se paga con tarjeta y se renueva cada mes hasta que canceles; las clases sueltas y los paquetes son un pago único. Si te arrepientes en 7 días, recibes tu dinero de vuelta."
+ },
+ "Não. Mensagem serve para tirar dúvidas. O acompanhamento começa quando você compra um plano ou quando você e o treinador confirmam na conversa.": {
+  "en": "No. Messages are for questions. Coaching starts when you buy a plan or when you and the coach confirm in the conversation.",
+  "es": "No. Los mensajes son para resolver dudas. El acompañamiento empieza cuando compras un plan o cuando tú y el entrenador confirman en la conversación."
+ },
+ "Entre na sua conta": {
+  "en": "Log in to your account",
+  "es": "Entra en tu cuenta"
+ },
+ "A compra fica na conta em que você pagou.": {
+  "en": "The purchase stays in the account you paid with.",
+  "es": "La compra queda en la cuenta con la que pagaste."
+ },
+ "Compra não encontrada": {
+  "en": "Purchase not found",
+  "es": "Compra no encontrada"
+ },
+ "Entre com a mesma conta que você usou para pagar.": {
+  "en": "Log in with the same account you used to pay.",
+  "es": "Entra con la misma cuenta que usaste para pagar."
+ },
+ "Ir para minha área": {
+  "en": "Go to my area",
+  "es": "Ir a mi área"
+ },
+ "Confirmando seu pagamento": {
+  "en": "Confirming your payment",
+  "es": "Confirmando tu pago"
+ },
+ "Leva alguns segundos. Não feche esta tela.": {
+  "en": "It takes a few seconds. Don't close this screen.",
+  "es": "Tarda unos segundos. No cierres esta pantalla."
+ },
+ "Está demorando mais que o normal. Se você já pagou, não pague de novo: a confirmação aparece aqui e na sua área.": {
+  "en": "It is taking longer than usual. If you already paid, do not pay again: the confirmation will show here and in your area.",
+  "es": "Está tardando más de lo normal. Si ya pagaste, no pagues otra vez: la confirmación aparece aquí y en tu área."
+ },
+ "Falta confirmar o pagamento": {
+  "en": "Payment not confirmed yet",
+  "es": "Falta confirmar el pago"
+ },
+ "Depois que você paga o boleto, a confirmação pode levar até 2 dias úteis. O acompanhamento começa assim que ele cair.": {
+  "en": "After you pay the boleto, confirmation can take up to 2 business days. Coaching starts as soon as it clears.",
+  "es": "Después de pagar el boleto, la confirmación puede tardar hasta 2 días hábiles. El acompañamiento empieza en cuanto se acredite."
+ },
+ "O pagamento ainda não foi confirmado. O acompanhamento começa assim que ele cair.": {
+  "en": "The payment has not been confirmed yet. Coaching starts as soon as it clears.",
+  "es": "El pago aún no fue confirmado. El acompañamiento empieza en cuanto se acredite."
+ },
+ "Compra reembolsada": {
+  "en": "Purchase refunded",
+  "es": "Compra reembolsada"
+ },
+ "O valor volta pelo mesmo meio de pagamento.": {
+  "en": "The money goes back to the same payment method.",
+  "es": "El dinero vuelve por el mismo medio de pago."
+ },
+ "O pagamento não foi concluído": {
+  "en": "The payment was not completed",
+  "es": "El pago no se completó"
+ },
+ "Nada foi cobrado. Você pode tentar de novo.": {
+  "en": "You were not charged. You can try again.",
+  "es": "No se cobró nada. Puedes intentarlo de nuevo."
+ },
+ "Pagamento recebido": {
+  "en": "Payment received",
+  "es": "Pago recibido"
+ },
+ "Plano comprado": {
+  "en": "Plan purchased",
+  "es": "Plan comprado"
+ },
+ "Compra confirmada": {
+  "en": "Purchase confirmed",
+  "es": "Compra confirmada"
+ },
+ "Seu objetivo": {
+  "en": "Your goal",
+  "es": "Tu objetivo"
+ },
+ "Quantos dias por semana": {
+  "en": "How many days a week",
+  "es": "Cuántos días por semana"
+ },
+ "Onde vai treinar": {
+  "en": "Where you will train",
+  "es": "Dónde vas a entrenar"
+ },
+ "Emagrecer": {
+  "en": "Lose weight",
+  "es": "Bajar de peso"
+ },
+ "Ganhar massa": {
+  "en": "Build muscle",
+  "es": "Ganar músculo"
+ },
+ "Saúde": {
+  "en": "Health",
+  "es": "Salud"
+ },
+ "1 a 2 dias": {
+  "en": "1 to 2 days",
+  "es": "1 a 2 días"
+ },
+ "3 dias": {
+  "en": "3 days",
+  "es": "3 días"
+ },
+ "4 dias ou mais": {
+  "en": "4 days or more",
+  "es": "4 días o más"
+ },
+ "Academia": {
+  "en": "Gym",
+  "es": "Gimnasio"
+ },
+ "Em casa": {
+  "en": "At home",
+  "es": "En casa"
+ },
+ "Ao ar livre": {
+  "en": "Outdoors",
+  "es": "Al aire libre"
+ },
+ "Já decidiu?": {
+  "en": "Made up your mind?",
+  "es": "¿Ya te decidiste?"
+ },
+ "Mensagem enviada": {
+  "en": "Message sent",
+  "es": "Mensaje enviado"
+ },
+ "Ver conversa": {
+  "en": "View conversation",
+  "es": "Ver conversación"
+ },
+ "Sua dúvida": {
+  "en": "Your question",
+  "es": "Tu pregunta"
+ },
+ "Sua mensagem": {
+  "en": "Your message",
+  "es": "Tu mensaje"
+ },
+ "Compras": {
+  "en": "Purchases",
+  "es": "Compras"
+ },
+ "Ver aluno": {
+  "en": "View client",
+  "es": "Ver alumno"
+ },
+ "Compra não finalizada": {
+  "en": "Purchase not finished",
+  "es": "Compra sin terminar"
+ },
+ "Terminar a compra": {
+  "en": "Finish purchase",
+  "es": "Terminar la compra"
+ },
+ "Tirar o serviço escolhido": {
+  "en": "Remove the chosen service",
+  "es": "Quitar el servicio elegido"
+ },
+ "Para quem você escreve": {
+  "en": "Who you are writing to",
+  "es": "A quién escribes"
+ },
+ "Escreva seu nome.": {
+  "en": "Enter your name.",
+  "es": "Escribe tu nombre."
+ },
+ "Confira o e-mail.": {
+  "en": "Check the email.",
+  "es": "Revisa el correo."
+ },
+ "Confirme que você tem 18 anos ou mais.": {
+  "en": "Confirm that you are 18 or older.",
+  "es": "Confirma que tienes 18 años o más."
+ },
+ "O código tem 6 números.": {
+  "en": "The code has 6 digits.",
+  "es": "El código tiene 6 números."
+ },
+ "Código incorreto ou vencido.": {
+  "en": "Wrong or expired code.",
+  "es": "Código incorrecto o vencido."
+ },
+ "Sem conexão. Tente de novo.": {
+  "en": "No connection. Try again.",
+  "es": "Sin conexión. Inténtalo de nuevo."
+ },
+ "Sem conexão. Nada foi cobrado.": {
+  "en": "No connection. You were not charged.",
+  "es": "Sin conexión. No se cobró nada."
+ },
+ "Aguarde um minuto para pedir outro código.": {
+  "en": "Wait a minute before asking for another code.",
+  "es": "Espera un minuto para pedir otro código."
+ },
+ "Não foi possível enviar o código. Confira o e-mail.": {
+  "en": "We couldn't send the code. Check the email.",
+  "es": "No pudimos enviar el código. Revisa el correo."
+ },
+ "Confirme seu e-mail antes de pagar: abra Conta e confirme pelo código.": {
+  "en": "Confirm your email before paying: open Account and confirm with the code.",
+  "es": "Confirma tu correo antes de pagar: abre Cuenta y confirma con el código."
+ },
+ "Este serviço não está mais disponível. Nada foi cobrado.": {
+  "en": "This service is no longer available. You were not charged.",
+  "es": "Este servicio ya no está disponible. No se cobró nada."
+ },
+ "Este serviço é seu.": {
+  "en": "This service is yours.",
+  "es": "Este servicio es tuyo."
+ },
+ "Este treinador não recebe pelo site agora. Nada foi cobrado.": {
+  "en": "This coach can't be paid on the site right now. You were not charged.",
+  "es": "Este entrenador no cobra en el sitio ahora. No se cobró nada."
+ },
+ "Você já tem um plano mensal ativo com este treinador.": {
+  "en": "You already have an active monthly plan with this coach.",
+  "es": "Ya tienes un plan mensual activo con este entrenador."
+ },
+ "Este treinador está sem vaga agora. Nada foi cobrado.": {
+  "en": "This coach has no openings right now. You were not charged.",
+  "es": "Este entrenador no tiene cupo ahora. No se cobró nada."
+ },
+ "Sua conta não pode comprar agora.": {
+  "en": "Your account can't buy right now.",
+  "es": "Tu cuenta no puede comprar ahora."
+ },
+ "A página de pagamento venceu. Tente de novo em alguns instantes. Nada foi cobrado.": {
+  "en": "The payment page expired. Try again in a moment. You were not charged.",
+  "es": "La página de pago venció. Inténtalo de nuevo en un momento. No se cobró nada."
+ },
+ "Seu pagamento está sendo confirmado. Não pague de novo.": {
+  "en": "Your payment is being confirmed. Do not pay again.",
+  "es": "Tu pago se está confirmando. No pagues otra vez."
+ },
+ "Já existe um pagamento desta compra aguardando confirmação. Não pague de novo.": {
+  "en": "A payment for this purchase is already awaiting confirmation. Do not pay again.",
+  "es": "Ya hay un pago de esta compra esperando confirmación. No pagues otra vez."
+ },
+ "Cupom não encontrado, vencido ou esgotado.": {
+  "en": "Coupon not found, expired or used up.",
+  "es": "Cupón no encontrado, vencido o agotado."
+ },
+ "O pagamento desta compra já foi aberto; o cupom não pode mais ser trocado.": {
+  "en": "The payment for this purchase is already open; the coupon can't be changed.",
+  "es": "El pago de esta compra ya fue abierto; el cupón ya no se puede cambiar."
+ },
+ "Não foi possível abrir o pagamento agora. Nada foi cobrado.": {
+  "en": "We couldn't open the payment right now. You were not charged.",
+  "es": "No pudimos abrir el pago ahora. No se cobró nada."
+ },
+ "Não foi possível conferir o cupom agora.": {
+  "en": "We couldn't check the coupon right now.",
+  "es": "No pudimos verificar el cupón ahora."
+ },
+ "O valor desta compra mudou. Confira e toque em pagar de novo.": {
+  "en": "The price of this purchase changed. Check it and tap pay again.",
+  "es": "El valor de esta compra cambió. Revísalo y toca pagar de nuevo."
+ },
+ "Sem conexão. Suas respostas continuam aqui.": {
+  "en": "No connection. Your answers are still here.",
+  "es": "Sin conexión. Tus respuestas siguen aquí."
+ },
+ "Não foi possível enviar agora. Tente de novo.": {
+  "en": "We couldn't send it right now. Try again.",
+  "es": "No pudimos enviarlo ahora. Inténtalo de nuevo."
+ },
+ "Escreva sua mensagem ou marque uma opção acima.": {
+  "en": "Write your message or pick an option above.",
+  "es": "Escribe tu mensaje o marca una opción arriba."
  }
 }

@@ -27,7 +27,7 @@
       var d = S.d, guarda = function (o) { Object.assign(d, o || {}); try { localStorage.setItem(LSK, JSON.stringify(d)); } catch (_) {} };
       var t = window.REAL ? window.REAL.get(slug) : null, x = window.REAL && window.REAL.perfil ? window.REAL.perfil(slug) : null;
       var of = x ? (x.realOffers || []).filter(function (o) { return o.id === d.offer; })[0] : null, nome = t ? t.name : 'o treinador', p1 = t ? prim(t.name) : 'o treinador';
-      var base = { passo: true, first: p1, backL: 'Voltar', back: function () { window.scrollTo(0, 0); GO('@perfil', { id: slug }); }, err: S.err || '', hasErr: !!S.err };
+      var base = { passo: true, temVolta: true, first: p1, backL: 'Voltar', back: function () { window.scrollTo(0, 0); GO('@perfil', { id: slug }); }, err: S.err || '', hasErr: !!S.err };
       // o perfil ainda não chegou, ou o serviço saiu do ar
       if (!of || !x || !x.recebe || of.priceCents == null) {
         var esperando = !x || (x.realOffers || []).some(function (o) { return !o.id; }) || (!of && !(x.realOffers || []).length);
@@ -98,7 +98,7 @@
     vals: function (ctx) {
       var C = window.CONTA, id = String(ctx.id || ''), k = tela(ctx, 'comprado:' + id), S = k.S, set = k.set, logged = !!(C && C.session());
       var area = function () { window.scrollTo(0, 0); if (window.__refreshLinks) window.__refreshLinks(); GO('H10'); };
-      var base = { passo: true, semVolta: true, back: area, backL: 'Ir para minha área', err: S.err || '', hasErr: !!S.err };
+      var base = { passo: true, temVolta: false, back: area, backL: '', err: S.err || '', hasErr: !!S.err };
       var bt = function (b, go, extra) { return Object.assign({ on: true, b: b, go: go, cls: 'btn btn--brand btn--lg btn--block' }, extra || {}); };
       if (!logged) return Object.assign(base, { h1: 'Entre na sua conta', hasP: true, p: 'A compra fica na conta em que você pagou.', pe: bt('Entrar', function () { try { localStorage.setItem('c99.depoisEntrar', '#publico-comprado-' + id); localStorage.setItem('c99.depoisEntrarAte', String(Date.now() + 864e5)); } catch (_) {} GO('@onboarding', { flow: 'entrar' }); }) });
       var ler = function () {

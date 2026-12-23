@@ -67,7 +67,7 @@
       if (logged && !S.jaPediu) { S.jaPediu = true; C.rpc('contacts_list').then(function (r) { if (r.ok && Array.isArray(r.data)) set({ ja: r.data.filter(function (c) { return c.slug === slug && c.mine === 'aluno' && c.status === 'aberto'; })[0] || null }); }); }
       if (logged) PASSOS.adulto(S, set);
       var done = S.done || null, vai = function () { window.scrollTo(0, 0); GO('@perfil', { id: slug }); }, mini = of ? PASSOS.mini(t, of.title, valor(ofV) + ' · com ' + nome) : PASSOS.mini(t, nome, t ? [t.spec, t.city || 'Atende online'].filter(Boolean).join(' · ') : '');
-      var base = { passo: true, first: p1, backL: 'Voltar', back: vai, err: S.err || '', hasErr: !!S.err };
+      var base = { passo: true, temVolta: true, first: p1, backL: 'Voltar', back: vai, err: S.err || '', hasErr: !!S.err };
       var pe = function (b, go, extra) { return Object.assign({ on: true, b: b, go: go, seta: !S.busy, cls: 'btn btn--brand btn--lg btn--block' }, extra || {}); };
       var adulto = { adultOn: String(!!d.adult), adultCls: 'check' + (d.adult ? ' is-on' : ''), toggleAdult: function () { S.mostrouAdulto = true; guarda({ adult: !d.adult }); set({ err: '' }); } };
       var comprar = of && x && x.recebe && of.priceCents != null ? function () { try { localStorage.setItem('c99.compra.' + slug, JSON.stringify({ offer: of.id })); } catch (_) {} window.scrollTo(0, 0); GO('@publico', { s: 'comprar', id: slug }); } : null;

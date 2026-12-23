@@ -659,7 +659,7 @@
 
       <!-- CONT01 · Escrever para o treinador -->
       <sc-if value="{{v.passo}}" hint-placeholder-val="{{ false }}"><div class="ct ct--novo ps">
-        <div class="ps-top"><sc-if value="{{v.semVolta}}" hint-placeholder-val="{{ false }}"><span></span></sc-if><sc-if value="{{v.back}}" hint-placeholder-val="{{ true }}"><button type="button" class="vfp-ib" aria-label="{{v.backL}}" onClick="{{v.back}}"><i class="k k-voltar" aria-hidden="true"></i></button></sc-if><button type="button" class="v4-reset ps-logo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></div>
+        <div class="ps-top"><sc-if value="{{v.temVolta}}" hint-placeholder-val="{{ true }}"><button type="button" class="vfp-ib" aria-label="{{v.backL}}" onClick="{{v.back}}"><i class="k k-voltar" aria-hidden="true"></i></button></sc-if><button type="button" class="v4-reset ps-logo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></div>
         <sc-if value="{{v.hasSteps}}" hint-placeholder-val="{{ false }}"><ol class="ps-et" aria-label="Etapas"><sc-for list="{{v.steps}}" as="s" hint-placeholder-count="3"><li class="{{s.cls}}" aria-current="{{s.cur}}"><sc-if value="{{s.ok}}" hint-placeholder-val="{{ false }}"><i class="ic ic--xs i-check" aria-hidden="true"></i></sc-if><span>{{s.t}}</span></li></sc-for></ol></sc-if>
         <div class="ps-corpo">
           <sc-if value="{{v.ok}}" hint-placeholder-val="{{ false }}"><span class="ps-ok" aria-hidden="true"><i class="ic i-check"></i></span></sc-if>
