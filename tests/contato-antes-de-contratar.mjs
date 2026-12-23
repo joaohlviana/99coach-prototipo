@@ -86,7 +86,9 @@ await bt(al, 'Abrir meu acompanhamento'); await al.waitForTimeout(900); ok('A18 
 
 // ---------- B ----------
 srv.links.length = 0; srv.cs.length = 0;
-const a2 = await pessoa('al', 'aluno'); await perfil(a2, 'jb-teste'); t = await txt(a2);
+const a2 = await pessoa('al', 'aluno'); await perfil(a2, 'jb-teste');
+// a descrição dos serviços chega logo depois do resto da página
+await a2.waitForFunction(() => /60 minutos/.test(document.getElementById('app').innerText), null, { timeout: 8000 }).catch(() => {}); t = await txt(a2);
 ok('B1 serviços com descrição, preço e botão', /Consultoria online/.test(t) && /R\$ 150/.test(t) && /R\$ 90,50/.test(t) && /60 minutos/.test(t) && /Quero este/.test(t), t.slice(0, 900));
 await a2.locator('article', { hasText: 'Consultoria online' }).locator('button', { hasText: 'Quero este' }).click(); ok('B2 abre com o serviço escolhido', await ve(a2, /Serviço escolhido Consultoria online R\$ 150 \/ mês/)); await foto(a2, 'b2-escrever');
 await bt(a2, 'Este mês'); await bt(a2, 'Tenho 18 anos'); await bt(a2, 'Enviar mensagem'); ok('B3 envia sem pedir conta de novo', await ve(a2, /mensagem enviada/i) && srv.cs[0].offer === 'OF1' && srv.cs[0].ms[0].body === 'Início: Este mês', srv.cs[0]);
