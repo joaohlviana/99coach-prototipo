@@ -50,6 +50,7 @@ try {
     const depois = await a.evaluate(DOM); let i = 0; while (i < antes.length && antes[i] === depois[i]) i++;
     ok(n + ': servidor e app desenham o mesmo', antes === depois, [antes.slice(i - 60, i + 120), depois.slice(i - 60, i + 120)]);
     ok(n + ': o app assumiu e o texto do treinador não vira código', !r.espera && !r.xss, r);
+    if (vp.width < 500) { const f = await a.evaluate(() => { const r = document.querySelector('.vfp-nvh .vfp-av').getBoundingClientRect(), n = document.querySelector('.vfp-dh1').getBoundingClientRect(); return { w: r.width, h: r.height, livre: n.top >= r.bottom, icones: [...document.querySelectorAll('.vfp-ios .vfp-ib')].map((e) => e.offsetWidth) }; }); ok(n + ': foto 1:1 sem nada por cima e ícones do topo iguais', Math.abs(f.w - f.h) < 1 && f.w > 250 && f.livre && f.icones.length === 3 && new Set(f.icones).size === 1, f); }
     await a.locator('.cx-ler:visible').first().click(); ok(n + ': botões respondem', /Ler menos/.test(await a.locator('.cx-ler:visible').first().innerText()));
     await a.context().close();
   }

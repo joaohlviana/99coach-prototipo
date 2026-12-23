@@ -1193,9 +1193,9 @@ html,body{margin:0;background:#EFEDEA}
   .vfp-main{display:flex;flex-direction:column;padding-top:0}
   .vfp-top,.vfp-col{display:contents}
   .vfp-aside{display:none}
-  .vfp-ios{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;position:sticky;top:0;z-index:20;height:56px;margin:0 -16px;padding:0 8px;background:rgba(239,237,234,.92);backdrop-filter:saturate(160%) blur(16px);order:0}
+  .vfp-ios{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;gap:8px;position:sticky;top:0;z-index:20;height:56px;margin:0 -16px;padding:0 16px;background:rgba(239,237,234,.92);backdrop-filter:saturate(160%) blur(16px);order:0}
   .vfp-ios b{text-align:center;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .vfp-ios__b{width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;color:var(--fg);box-shadow:var(--sh-card)}
+  .vfp-ios__r{display:flex;gap:8px;justify-content:flex-end}
   .vfp-note{order:1;margin:8px 0}
   /* capa em sangria: foto, nome grande em branco, cargo, CREF, cidade e modalidades */
   .vfp-mhero{display:block;order:2;position:relative;height:460px;margin:0 -16px;background:var(--ink);overflow:hidden;color:var(--paper)}
@@ -1211,9 +1211,6 @@ html,body{margin:0;background:#EFEDEA}
   .vfp-mhero__chips{display:flex;gap:8px;overflow-x:auto;max-width:100%;scrollbar-width:none}
   .vfp-mhero__chips::-webkit-scrollbar{display:none}
   .vfp-mhero__chips .tag{flex:none;height:32px;font-size:13px}
-  .vfp-glass{position:absolute;right:16px;top:16px;z-index:1;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);background:rgba(18,18,20,.42);backdrop-filter:blur(8px);color:var(--paper)}
-  .vfp-glass .ic{width:18px;height:18px}
-  .vfp-glass[aria-pressed="true"] .ic{color:var(--brand)}
   /* folha branca subindo sobre a foto, com o card de números */
   .vfp-id{order:3;position:relative;z-index:1;margin:-28px -16px 0;padding:20px 16px 16px;border:0;border-radius:28px 28px 0 0;box-shadow:none;gap:12px}
   .vfp-id__top,.vfp-tabs{display:none}
@@ -1422,9 +1419,9 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-nvh__act{display:flex;gap:8px;flex:none}
 .vfp-ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:inline-grid;place-items:center;cursor:pointer;color:var(--fg)}
 .vfp-ib:hover{border-color:var(--ink)}
-.vfp-nvh__sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-family:var(--display);font-size:34px;line-height:1.05;text-transform:uppercase;margin:0}
+.vfp-nvh__sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-family:var(--display);font-size:26px;line-height:1.05;text-transform:uppercase;margin:0}
 .vfp-nvh__sp{color:var(--brand-text,var(--brand))}
-.vfp-nvh__city .k{width:26px;height:26px}
+.vfp-nvh__city .k{width:22px;height:22px}
 .vfp-nvh__city{display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
 .vfp-nvh__meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0 0;font-size:14px;color:var(--text-2)}
 .vfp-nvh__rate{display:inline-flex;align-items:center;gap:4px;color:var(--fg);cursor:pointer}
@@ -1440,8 +1437,6 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-nvrev__q cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--text-3)}
 .vfp-nvrev__nota{display:flex;gap:6px;align-items:center;margin-top:16px}
 .vfp-nvside__h{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.vfp-nvside__ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--success-ink,#16794a)}
-.vfp-nvside__ok::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .vfp-nvside__t{font-size:22px;font-weight:700;margin:0}
 .vfp-nvside__p{margin:0;font-size:14px;line-height:1.5;color:var(--text-2)}
 .vfp-nvside__ar{width:16px;height:16px}
@@ -1472,6 +1467,8 @@ html,body{margin:0;background:#EFEDEA}
 .k-favorito{--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.6 7.2a3 3 0 0 0-4.2 0l-.4.4-.4-.4a3 3 0 0 0-4.2 4.2L12 16l4.6-4.6a3 3 0 0 0 0-4.2z' fill='%23DF0A3D' stroke='none'/%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E")}
 .k-favorito-on{--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23DF0A3D' stroke='%23DF0A3D' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.6 7.2a3 3 0 0 0-4.2 0l-.4.4-.4-.4a3 3 0 0 0-4.2 4.2L12 16l4.6-4.6a3 3 0 0 0 0-4.2z' fill='%23DF0A3D' stroke='none'/%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E")}
 .k-fora{--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpath d='M15 3h6v6M10 14 21 3' stroke='%23FF5C7F' stroke-width='2'/%3E%3C/svg%3E")}
+.k-voltar{--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H5'/%3E%3Cpath d='m11 6-6 6 6 6' stroke='%23DF0A3D' stroke-width='2'/%3E%3C/svg%3E")}
+.k-check{--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23DF0A3D' stroke='none'/%3E%3Cpath d='m8 12.3 2.7 2.7L16 9.7' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E")}
 /* perfil do próprio treinador: destaques, textos e serviços */
 .cx-fatos{display:flex;margin:0;border-top:1px solid var(--line-2)}
 .cx-fatos div{flex:1 1 0;min-width:0;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-content:center;padding:20px 24px}
@@ -1496,8 +1493,6 @@ html,body{margin:0;background:#EFEDEA}
 .cx-ler{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:16px;padding:0 14px 0 16px;border-radius:99px;background:var(--concrete);font-size:14px;font-weight:600;cursor:pointer;color:var(--fg)}
 .cx-s__m{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;color:var(--fg)}
 .vfp-side.vfp-nvside{padding:24px;gap:16px}
-.vfp-nvside .vfp-nvside__ok{min-height:26px;padding:0 10px;border-radius:99px;background:#DDF7EA;color:#0B6B47;font-size:12.5px}
-.vfp-nvside .vfp-nvside__ok::before{width:6px;height:6px}
 .cx-de>span{font-size:14px;color:var(--text-2)}
 .cx-de p{margin:2px 0 0;line-height:1.1}
 .cx-de b{font-size:36px;font-weight:700;letter-spacing:-.03em}
@@ -1542,3 +1537,22 @@ html,body{margin:0;background:#EFEDEA}
 @media (max-width:1099px){.cx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.cx-cards,.cx-cards.is-dois{grid-template-columns:minmax(0,1fr)}.cx-cards{gap:12px}.cx-s{padding:20px;gap:16px;border-radius:20px}.cx-s h4{font-size:19px}.cx-s__p p b{font-size:24px}.cx-filtro{width:100%;display:flex}.cx-filtro .seg__it{flex:1;padding:0 8px}.cx-fatos{flex-direction:column}.cx-fatos div,.cx-fatos div:first-child,.cx-fatos div:last-child{flex:none;padding:12px 0}.cx-fatos div+div{border-left:0;border-top:1px solid var(--line-2)}}
 @media (max-width:599px){.vfp-card.cx-sobre{padding:20px}.cx-txt.is-curto{-webkit-line-clamp:4}.cx-fatos{margin-top:4px}.v4-bar .sticky-bar{padding-left:16px}}
+.vfp-aceita{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px 0 10px;border-radius:99px;background:var(--concrete);color:var(--fg);font-size:13px;font-weight:600;white-space:nowrap}
+.vfp-aceita .k{width:18px;height:18px}
+.vfp-aceita:not(:has(.k)){padding-left:14px}
+.vfp-nvh__selos{display:none}
+/* celular: a foto inteira (1:1) no cartão, sem nada por cima, e o nome logo abaixo */
+@media (max-width:599px){
+  .vfp-ios .vfp-ib{width:44px;height:44px}
+  .vfp-id:has(.vfp-nvh){margin:4px 0 0;padding:16px 16px 0;border-radius:24px;box-shadow:var(--sh-card);gap:16px}
+  .vfp-id .vfp-nvh{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .vfp-nvh .vfp-av,.vfp-nvh .pf-avatar{display:flex;width:100%;height:auto;aspect-ratio:1;border:0;border-radius:18px;box-shadow:none}
+  .vfp-nvh .pf-avatar{object-fit:cover;object-position:50% 25%}
+  .vfp-nvh .vfp-ini{font-size:96px}
+  .vfp-nvh .vfp-dh1{font-size:44px;line-height:1;overflow-wrap:anywhere}
+  .vfp-nvh__sub{font-size:24px}
+  .vfp-nvh__act,.vfp-name .vfp-selo{display:none}
+  .vfp-nvh__selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .vfp-nvh__selos .vfp-selo{min-height:32px;padding:0 13px 0 10px}
+  .vfp-mtabs{margin-top:16px}
+}
