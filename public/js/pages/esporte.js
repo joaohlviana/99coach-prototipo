@@ -121,7 +121,7 @@ class Component extends DCLogic {
     const scens = SL.map(([k, label]) => ({ label, on: String(st.scen === k), cls: 'e-sc' + (st.scen === k ? ' is-on' : ''), pick: goScen(k) }));
     const reset = () => set(this.base());
 
-    const change = (o) => { if (o && (o.city !== undefined || o.mod || o.fmt) && window.__pageIn) window.__pageIn(); return set(Object.assign({ dd: '', area: (o && (o.city !== undefined || o.fmt === 'Online' || o.mod)) ? '' : st.area, foco: (o && o.mod) ? '' : st.foco, page: 1, more: 0, back: '', sel: '', scen: '', load: st.load === 'parcial' || st.load === 'total' ? st.load : 'ok' }, o)); };
+    const change = (o) => { return set(Object.assign({ dd: '', area: (o && (o.city !== undefined || o.fmt === 'Online' || o.mod)) ? '' : st.area, foco: (o && o.mod) ? '' : st.foco, page: 1, more: 0, back: '', sel: '', scen: '', load: st.load === 'parcial' || st.load === 'total' ? st.load : 'ok' }, o)); };
     const later = () => { try { setTimeout(() => this.setState({ load: 'ok' }), 900); } catch (e) {} };
 
     // formato e ordenação

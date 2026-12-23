@@ -303,12 +303,12 @@
     if (!l.__p) l.__p = new Promise(function (ok) { var done = function () { l.__ok = true; ok(); }; l.addEventListener('load', done); l.addEventListener('error', done); setTimeout(done, 5000); if (!has) l.href = l.getAttribute('data-href'); });
     return l.__p;
   }
-  // direção da troca de tela para a animação: 'forward' ao avançar, 'backward' ao voltar
-  var navDir = 'forward';
   function mount(name, props, state, key, after) {
     var my = ++navSeq;
     if (window.__needArea && !window.__areaReady(name)) {
       var html = document.documentElement; html.classList.add('area-loading');
+      // barra no topo só enquanto a área está sendo baixada
+      if (!document.getElementById('pg-bar')) { var bar = document.createElement('div'); bar.id = 'pg-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar); }
       // se a pessoa foi para outra página enquanto a área carregava, a área não passa por cima
       return window.__needArea(name).then(function () { html.classList.remove('area-loading'); if (my === navSeq) mount(name, props, state, key, after); }, function () { html.classList.remove('area-loading'); if (window.NOTICE) window.NOTICE('Sem conexão para abrir esta área. Tente de novo.'); });
     }
@@ -327,38 +327,15 @@
       try { render(true); } finally { rendering = false; }
       if (after) after();
     };
-    var dir = navDir; navDir = 'forward';
-    // troca de tela com View Transitions (desliza no sentido da navegação; o topo fica parado). Sem suporte,
-    // com movimento reduzido ou na primeira tela, troca na hora e o conteúdo só aparece com a entrada leve.
-    var semMov = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!firstIn && !semMov && document.startViewTransition && !document.hidden) {
-      try { document.startViewTransition({ update: swap, types: [dir] }); }
-      catch (_) { try { document.startViewTransition(swap); } catch (__) { swap(); } }
-      return;
-    }
+    // a tela nova entra na hora, sem animação
     swap();
-    pageIn();
   }
-  // troca de página visível: barra no topo, conteúdo entra de baixo e os cartões passam por um instante de esqueleto
-  var pgT = null;
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-spa]') : null; if (!a) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) { e.stopPropagation(); return; }
     e.preventDefault();
   }, true);
   document.addEventListener('auxclick', function (e) { if (e.target && e.target.closest && e.target.closest('a[data-spa]')) e.stopPropagation(); }, true);
-  var firstIn = true;
-  function pageIn() {
-    if (firstIn) { firstIn = false; return; }
-    try {
-      var app = document.getElementById('app'); if (!app) return;
-      var bar = document.getElementById('pg-bar'); if (!bar) { bar = document.createElement('div'); bar.id = 'pg-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar); }
-      app.classList.remove('pg-in'); bar.classList.remove('is-run'); void app.offsetWidth;
-      app.classList.add('pg-in'); bar.classList.add('is-run');
-      clearTimeout(pgT); pgT = setTimeout(function () { app.classList.remove('pg-in'); bar.classList.remove('is-run'); }, 750);
-    } catch (_) {}
-  }
-  window.__pageIn = pageIn;
   function scrollLater(y) {
     window.scrollTo(0, y);
     requestAnimationFrame(function () { requestAnimationFrame(function () { window.scrollTo(0, y); }); });
@@ -394,7 +371,6 @@
       order = order.slice(0, pos + 1); order.push(key); pos = order.length - 1;
       entries[key] = { name: name, props: props, state: null, scroll: 0 };
       try { history.pushState({ k: key }, '', urlFor(name, props)); } catch (_) { pushOk = false; }
-      navDir = 'forward';
       mount(name, props, null, key, function () { scrollLater(0); });
     },
     // "Voltar para a busca": volta de fato quando a tela anterior é a busca; senão abre a busca com o contexto atual
@@ -411,7 +387,6 @@
       saveCurrent();
       pos -= 1;
       var k = order[pos], ent = entries[k];
-      navDir = 'backward';
       mount(ent.name, ent.props, ent.state, k, function () { scrollLater(ent.scroll || 0); });
     },
     ctxLabel: function () {
@@ -457,7 +432,7 @@
     if (!ent && k) { location.reload(); return; }
     if (!ent) { start(); return; }
     // voltar ou avançar pelo navegador: o sentido vem da posição na pilha
-    var np = order.indexOf(k); navDir = np < pos ? 'backward' : 'forward'; pos = np;
+    pos = order.indexOf(k);
     mount(ent.name, ent.props, ent.state, k, function () { scrollLater(ent.scroll || 0); });
   });
 
