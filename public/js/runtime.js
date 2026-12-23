@@ -103,6 +103,18 @@
     while (live.childNodes.length > fresh.length) live.removeChild(live.lastChild);
   }
 
+  // o HTML do servidor junta textos vizinhos num só; separa de novo para cada um casar com o do app
+  function alinhar(live, fresh) {
+    for (var i = 0; i < fresh.length; i++) {
+      var f = fresh[i], l = live.childNodes[i];
+      if (f.nodeType === 3) {
+        if (!l || l.nodeType !== 3 || !f.nodeValue) { live.insertBefore(document.createTextNode(''), l || null); continue; }
+        var prox = fresh[i + 1];
+        if (prox && prox.nodeType === 3 && l.nodeValue.length > f.nodeValue.length) l.splitText(f.nodeValue.length);
+      } else if (l && same(l, f)) alinhar(l, Array.prototype.slice.call(f.childNodes));
+    }
+  }
+
   // ---------- componente ----------
   var cur = null, rendering = false, again = false;
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
@@ -128,7 +140,10 @@
     vals.__nav = navVals(cur.name);
     var out = [];
     buildKids(P.frag, vals, out);
-    if (fresh) { app.textContent = ''; for (var i = 0; i < out.length; i++) app.appendChild(out[i]); }
+    // a página já veio desenhada pelo servidor (mesma tela): o app assume os mesmos elementos, sem apagar e redesenhar
+    var pronta = fresh && cur.name === 'perfil' ? app.querySelector(':scope > [data-espera]') : null;
+    if (pronta) { while (app.firstChild !== pronta) app.removeChild(app.firstChild); var lim = out.filter(function (n) { return n.nodeType === 1; }); alinhar(app, lim); morph(app, lim); }
+    else if (fresh) { app.textContent = ''; for (var i = 0; i < out.length; i++) app.appendChild(out[i]); }
     else morph(app, out);
     if (window.__afterRender) window.__afterRender(cur.name, app);
   }

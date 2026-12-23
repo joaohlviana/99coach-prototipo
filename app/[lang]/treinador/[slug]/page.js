@@ -2,6 +2,7 @@
 // perfil importado aparece como importado). Especialidade e nome ficam como o profissional escreveu.
 import { notFound } from 'next/navigation';
 import ShellIdioma, { CartaoIdioma } from '../../../../components/ShellIdioma.js';
+import { dadosDoPerfil, perfilPronto } from '../../../../lib/perfilPronto.js';
 import { miniDe, esportes, lugarMundo, chaveCidadeMundo, treinador, esportesDe, lista, slug as slugify, curta, SITE, publicadoAgora, treinadorAgora, nomeLimpo, resumo } from '../../../../lib/catalogo.js';
 import { ok, t as tr, esporteNome, servico, servicoUm, especialidade } from '../../../../lib/i18n.js';
 import { href as hr, abs, versoes } from '../../../../lib/rotas.js';
@@ -34,8 +35,11 @@ export default async function Page({ params }) {
   const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs(l, '/treinador/' + t.id, SITE), inLanguage: x.htmlLang,
     mainEntity: { '@type': 'Person', name: nomeLimpo(t.name), ...(t.photo ? { image: t.photo } : {}), ...(esp.length ? { knowsAbout: esp.map((s) => esporteNome(l, s.slug, s.label)) } : {}) } };
   const data = t.pub ? t.pub.split('-').reverse().join('/') : '';
+  // perfil de quem se cadastrou: a tela final já vai desenhada, com os dados junto
+  const dados = t.importado || t.teste ? null : await dadosDoPerfil(t.id), espera = perfilPronto(t.id, dados, l);
+  const pronto = espera ? { espera, dados, folha: 'perfil' } : {};
   return (
-    <ShellIdioma l={l} route={{ name: 'perfil', params: { id: t.id } }}>
+    <ShellIdioma l={l} route={{ name: 'perfil', params: { id: t.id } }} {...pronto}>
       <nav className="ssr-crumb" aria-label={x.youAreHere}><a href={hr(l, '/')}>{x.home}</a>{p ? <> › <a href={hr(l, pre + p.slug)}>{esporteNome(l, p.slug, p.label)}</a></> : null}{p && cid ? <> › <a href={hr(l, pre + p.slug + '/' + cid)}>{t.city}</a></> : null} › <span>{t.name}</span></nav>
       <section className="ssr-hero ssr-perfil">
         {t.photo ? <img className="ssr-foto" src={miniDe(t.photo)} data-orig={t.photo} alt={t.name} width="88" height="88" fetchPriority="high" /> : <span className="ssr-av ssr-av--lg" aria-hidden="true">{t.ini || t.name.slice(0, 1)}</span>}
@@ -47,7 +51,7 @@ export default async function Page({ params }) {
           {t.ig ? <p><a href={'https://www.instagram.com/' + t.ig + '/'} rel="noopener" target="_blank">{x.igTalk(primeiro, t.ig)}</a></p> : null}
           <p>{x.imported(primeiro, data)} <a href={'/app#publico-perfilpedido-' + t.id}>{x.correct}</a></p></section>
       ) : (
-        <section aria-labelledby="h-ped" className="ssr-aviso"><h2 id="h-ped">{x.coaching}</h2><p>{x.coachingP(primeiro)}</p><p><a href={'/app#publico-pedir-' + t.id}>{x.askCoaching}</a></p></section>
+        <section aria-labelledby="h-ped" className="ssr-aviso"><h2 id="h-ped">{x.contact}</h2><p>{l === 'es' ? 'Resuelve tus dudas por mensaje. Un mensaje no es una contratación.' : 'Ask your questions by message. A message is not a purchase.'}</p><p><a href={'/app#publico-contato-' + t.id}>{l === 'es' ? 'Contactar' : 'Get in touch'}</a></p></section>
       )}
       {esp.length ? <section aria-labelledby="h-esp"><h2 id="h-esp">{x.sportsOf}</h2>
         <ul className="ssr-chips">{esp.map((s) => <li key={s.slug}><a href={hr(l, pre + s.slug + (cid ? '/' + cid : ''))}>{esporteNome(l, s.slug, s.label)}</a></li>)}</ul></section> : null}

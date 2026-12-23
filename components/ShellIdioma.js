@@ -11,11 +11,11 @@ const F = {
   es: { tag: 'Compara profesionales, deportes y formatos para elegir con claridad.', train: 'Entrenar', coaches: 'Para entrenadores', helpH: 'Ayuda', tabE: 'Explorar', tabU: 'Cuenta' }
 };
 
-export default function ShellIdioma({ l, children, route }) {
+export default function ShellIdioma({ l, children, route, espera, folha, dados }) {
   const x = tr(l);
   return (
     <>
-    {route ? <EsperaApp /> : null}
+    {route ? <EsperaApp espera={espera} folha={folha} /> : null}
     <div id="ssr" className={route ? 'ssr' : 'ssr ssr--solo'} lang={x.htmlLang}>
       <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.lang=' + JSON.stringify(x.htmlLang) + ";document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;var o=t.getAttribute('data-orig');if(o&&t.getAttribute('src')!==o){t.removeAttribute('data-orig');t.src=o;return}if(t.closest&&t.closest('.ssr-ph,.ssr-av,.ssr-perfil'))t.style.visibility='hidden'},true);" }} />
       <a className="ssr-skip" href="#conteudo-ssr">{x.skip}</a>
@@ -53,7 +53,7 @@ export default function ShellIdioma({ l, children, route }) {
         <a href="/app#onboarding-entrar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg><span>{F[l].tabU}</span></a>
       </nav>
     </div>
-    {route ? <MontaApp route={route} lang={l} /> : null}
+    {route ? <MontaApp route={route} lang={l} espera={espera} dados={dados} /> : null}
     </>
   );
 }

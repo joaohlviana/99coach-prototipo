@@ -52,16 +52,17 @@ export function Rodape() {
 
 // enquanto o app não liga, a versão do servidor fica na tela (só a página inicial troca por uma cópia do topo); continua no HTML para
 // leitores e buscadores e volta a aparecer se o app falhar ou passar de 6 s
-export function EsperaApp({ espera, oculta }) {
-  return <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('app-wait');" + (espera ? "d.classList.add('tem-espera');" : "") + (oculta ? "d.classList.add('app-oculta');" : "") + "setTimeout(function(){if(!d.classList.contains('app-on'))d.classList.add('app-off')},6000)})();" }} />;
+export function EsperaApp({ espera, oculta, folha }) {
+  return <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('app-wait');" + (espera ? "d.classList.add('tem-espera');" : "") + (folha ? "var l=document.getElementById('css-" + folha + "'),k=function(){d.classList.add('espera-ok')};if(l){l.media='all';if(l.sheet)k();else l.onload=k}" : "") + (oculta ? "d.classList.add('app-oculta');" : "") + "setTimeout(function(){if(!d.classList.contains('app-on'))d.classList.add('app-off')},6000)})();" }} />;
 }
 // o app interativo monta no #app (o React não mexe no que estiver dentro). Em inglês e espanhol, o mesmo app,
 // com window.__LANG: o carregador baixa o dicionário do idioma e traduz as telas (public/next-loader.js).
 const PH_KEY = ((k) => (/^phc_[A-Za-z0-9_-]+$/.test(k) ? k : ''))(process.env.NEXT_PUBLIC_POSTHOG_KEY || (process.env.VERCEL_ENV === 'production' ? 'phc_WM7SiORNhlyqhMFlX1ad45QBIQfs2N1nfdea6AuDvAI' : ''));
-export function MontaApp({ route, espera, lang }) {
+export function MontaApp({ route, espera, lang, dados }) {
   // total de treinadores e países: o app mostra no topo da página inicial o mesmo número que o servidor escreveu
   const tot = totais();
   const boot = 'window.__ROUTE=' + JSON.stringify(route || null).replace(/</g, '\\u003c') + ';window.__TOTAIS=' + JSON.stringify(tot) + ';' + (lang ? 'window.__LANG=' + JSON.stringify(lang) + ';' : '')
+    + (dados ? 'window.__PERFIL=' + JSON.stringify(dados).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ') + ';' : '')
     // chave pública do projeto no PostHog: só o site oficial mede (prévia, teste e computador de quem desenvolve ficam de fora);
     // NEXT_PUBLIC_POSTHOG_KEY troca a chave ou liga a medição em outro ambiente
     + (PH_KEY ? 'window.__PH=' + JSON.stringify(PH_KEY) + ';' : '');
@@ -83,12 +84,12 @@ export function MontaApp({ route, espera, lang }) {
 }
 
 // soServidor: página que fica só com o HTML do servidor (leve, sem carregar o app); os links levam às páginas interativas
-export default function Shell({ route, children, soServidor, espera, onde, oculta }) {
+export default function Shell({ route, children, soServidor, espera, onde, oculta, folha, dados }) {
   return (
     <>
       {/* com o app a caminho, a versão do servidor fica na tela (na página inicial, uma cópia do topo); continua no HTML para
           leitores e buscadores e volta a aparecer se o app falhar ou passar de 6 s */}
-      {soServidor ? null : <EsperaApp espera={espera} oculta={oculta} />}
+      {soServidor ? null : <EsperaApp espera={espera} oculta={oculta} folha={folha} />}
       {/* conteúdo do servidor: fica visível até o app ligar e continua no HTML para leitores e buscadores */}
       <div id="ssr" className={soServidor ? "ssr ssr--solo" : "ssr"}>
         {/* foto que não carrega some e ficam as iniciais (sem ícone de imagem quebrada) */}
@@ -105,7 +106,7 @@ export default function Shell({ route, children, soServidor, espera, onde, ocult
         </nav> : null}
       </div>
       {/* o app interativo monta aqui; o React não mexe no que estiver dentro */}
-      {soServidor ? null : <MontaApp route={route} espera={espera} />}
+      {soServidor ? null : <MontaApp route={route} espera={espera} dados={dados} />}
     </>
   );
 }

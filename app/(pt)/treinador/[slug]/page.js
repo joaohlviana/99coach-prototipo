@@ -6,6 +6,7 @@ import Shell, { Cartao } from '../../../../components/Shell.js';
 import Visita from '../../../../components/Visita.js';
 import Programas from '../../../../components/Programas.js';
 import { miniDe, lugarMundo, chaveCidadeMundo, treinador, esportesDe, lista, slug as slugify, curta, SITE, publicadoAgora, treinadorAgora, servicoDe, cidadeUF, caber, resumo, nomeLimpo } from '../../../../lib/catalogo.js';
+import { dadosDoPerfil, perfilPronto } from '../../../../lib/perfilPronto.js';
 import { versoes } from '../../../../lib/rotas.js';
 
 export const revalidate = 3600; // 1 h: perfil retirado sai em até 1 h; menos regravações de cache (custo na Vercel)
@@ -58,8 +59,11 @@ export default async function Page({ params }) {
     { '@context': 'https://schema.org', '@type': 'ProfilePage', url, mainEntity: pessoa },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trilha.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.item })) }
   ];
+  // perfil de quem se cadastrou: a tela final já vai desenhada, com os dados junto
+  const dados = t.importado || t.teste ? null : await dadosDoPerfil(t.id), espera = perfilPronto(t.id, dados);
+  const pronto = espera ? { espera, dados, folha: 'perfil' } : {};
   return (
-    <Shell route={{ name: 'perfil', params: { id: t.id } }}>
+    <Shell route={{ name: 'perfil', params: { id: t.id } }} {...pronto}>
       <nav className="ssr-crumb" aria-label="Você está em">
         <a href="/">Início</a>{principal ? <> › <a href={'/treinadores/' + principal.slug}>{principal.label}</a></> : null}
         {principal && cid ? <> › <a href={'/treinadores/' + principal.slug + '/' + cid}>{t.city}</a></> : null} › <span>{t.name}</span>
@@ -81,9 +85,9 @@ export default async function Page({ params }) {
         </section>
       ) : (
         <section aria-labelledby="h-ped" className="ssr-aviso">
-          <h2 id="h-ped">Acompanhamento</h2>
-          <p>Perfil publicado por {t.name.split(' ')[0]} no 99coach. Pedido não é vínculo: {t.name.split(' ')[0]} responde e, se aceitar, o acompanhamento começa. Nada é cobrado no pedido.</p>
-          <p><a href={'/app#publico-pedir-' + t.id}>Pedir acompanhamento</a></p>
+          <h2 id="h-ped">Contato</h2>
+          <p>Perfil publicado por {t.name.split(' ')[0]} no 99coach. Tire suas dúvidas por mensagem. Mensagem não é contratação.</p>
+          <p><a href={'/app#publico-contato-' + t.id}>Entrar em contato</a></p>
         </section>
       )}
       <Programas slug={t.id} />

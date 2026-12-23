@@ -201,6 +201,11 @@
     }
   };
   window.REAL = REAL;
+  // campos públicos pedidos ao banco: linha da lista e detalhes do perfil
+  REAL.CAMPOS = {
+    lista: 'slug,name,initials,photo_url,specialty,formats,published_at,cities(name,uf),trainer_sports(sport_slug),offers(title,price_cents,unit,status,headline)',
+    detalhe: 'slug,role_line,pitch,bio,education,experience,languages,external_handle,origin,cref,cref_status,availability,availability_informed_on,area,regions,offers(id,title,price_cents,unit,status,headline,sort,format,includes,highlights),reviews(author_name,rating,body,period,created_at,reply)'
+  };
   // pedido de remoção feito nesta aba: o perfil some daqui na hora
   REAL.hide = function (id) { HID[id] = 1; setItems(lastRows); rerender(); };
 
@@ -454,6 +459,17 @@
 
   // detalhes do perfil (API real), guardados no aparelho
   var details = load('c99.perfis', {}), asked = {};
+  // linha do banco → detalhes do perfil (a página do servidor usa a mesma função)
+  function doBanco(d) {
+    var offers = (d.offers || []).filter(function (o) { return o.status === 'publicada'; }).sort(function (a, b) { return (b.headline ? 1 : 0) - (a.headline ? 1 : 0) || (a.sort || 0) - (b.sort || 0); })
+      .map(function (o) { return { id: o.id || '', title: o.title, priceCents: o.price_cents, unit: o.unit, format: o.format || '', includes: o.includes || '', highlights: o.highlights || null }; });
+    return { demo: d.origin === 'demonstracao', role: d.role_line || '', pitch: d.pitch || '', bio: d.bio || '', externalHandle: d.external_handle || '', imported: d.origin === 'importado',
+      receivesRequests: d.origin !== 'importado' && d.availability !== 'sem_vaga', availability: d.availability || 'desconhecida', availOn: d.availability_informed_on || '', crefStatus: d.cref_status || '', education: d.education || '', experience: d.experience || '', regions: d.regions || [], languages: d.languages || [], offers: offers, credentials: d.cref && d.cref_status !== 'nao_informado' ? [{ kind: 'CREF', status: d.cref_status }] : [],
+      // avaliações reais: só de quem teve acompanhamento; sem avaliação não há nota
+      reviews: (d.reviews || []).filter(function (v) { return v && v.rating >= 1 && v.rating <= 5; }).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); }).slice(0, 30).map(function (v) { return [v.author_name || 'Aluno', 'Acompanhamento' + (v.period ? ' · desde ' + v.period : ''), v.rating, v.body || '', v.reply || '']; }),
+      // média, total e distribuição saem de TODAS as avaliações publicadas, não só das 30 listadas
+      revStats: (function (all) { var d = [0, 0, 0, 0, 0]; all.forEach(function (v) { d[5 - v.rating]++; }); return { n: all.length, sum: all.reduce(function (n, v) { return n + v.rating; }, 0), dist: d }; })((d.reviews || []).filter(function (v) { return v && v.rating >= 1 && v.rating <= 5; })) };
+  }
   function fetchDetail(id) {
     if (asked[id] || !window.fetch) return; asked[id] = 1;
     var keep = function (d) { details[id] = d; save('c99.perfis', details); rerender(); };
@@ -465,19 +481,12 @@
     };
     // perfil vem do banco (99coach-v2); a API do site anterior só entra se o banco não responder
     if (!window.CONTA || !window.CONTA.pub) return legacy();
-    window.CONTA.pub('trainers?select=slug,role_line,pitch,bio,education,experience,languages,external_handle,origin,cref,cref_status,availability,availability_informed_on,area,regions,offers(id,title,price_cents,unit,status,headline,sort,format,includes,highlights),reviews(author_name,rating,body,period,created_at,reply)&reviews.status=eq.publicada&status=eq.publicado&slug=eq.' + encodeURIComponent(id)).then(function (r) {
+    window.CONTA.pub('trainers?select=' + REAL.CAMPOS.detalhe + '&reviews.status=eq.publicada&status=eq.publicado&slug=eq.' + encodeURIComponent(id)).then(function (r) {
       if (!r.ok || !Array.isArray(r.data)) return legacy();
       var d = r.data.filter(function (x) { return x && x.slug === id; })[0] || null;
       // o banco respondeu e o perfil não está publicado (retirado ou nunca publicado): some daqui e do cache, sem voltar pela API antiga
       if (!d) { delete details[id]; save('c99.perfis', details); if (byId[id]) { items = items.filter(function (x) { return x.id !== id; }); delete byId[id]; cache = {}; } (window.__RETIRADOS = window.__RETIRADOS || {})[id] = 1; rerender(); return; }
-      var offers = (d.offers || []).filter(function (o) { return o.status === 'publicada'; }).sort(function (a, b) { return (b.headline ? 1 : 0) - (a.headline ? 1 : 0) || (a.sort || 0) - (b.sort || 0); })
-        .map(function (o) { return { id: o.id || '', title: o.title, priceCents: o.price_cents, unit: o.unit, format: o.format || '', includes: o.includes || '', highlights: o.highlights || null }; });
-      keep({ demo: d.origin === 'demonstracao', role: d.role_line || '', pitch: d.pitch || '', bio: d.bio || '', externalHandle: d.external_handle || '', imported: d.origin === 'importado',
-        receivesRequests: d.origin !== 'importado' && d.availability !== 'sem_vaga', availability: d.availability || 'desconhecida', availOn: d.availability_informed_on || '', crefStatus: d.cref_status || '', education: d.education || '', experience: d.experience || '', regions: d.regions || [], languages: d.languages || [], offers: offers, credentials: d.cref && d.cref_status !== 'nao_informado' ? [{ kind: 'CREF', status: d.cref_status }] : [],
-        // avaliações reais: só de quem teve acompanhamento; sem avaliação não há nota
-        reviews: (d.reviews || []).filter(function (v) { return v && v.rating >= 1 && v.rating <= 5; }).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); }).slice(0, 30).map(function (v) { return [v.author_name || 'Aluno', 'Acompanhamento' + (v.period ? ' · desde ' + v.period : ''), v.rating, v.body || '', v.reply || '']; }),
-        // média, total e distribuição saem de TODAS as avaliações publicadas, não só das 30 listadas
-        revStats: (function (all) { var d = [0, 0, 0, 0, 0]; all.forEach(function (v) { d[5 - v.rating]++; }); return { n: all.length, sum: all.reduce(function (n, v) { return n + v.rating; }, 0), dist: d }; })((d.reviews || []).filter(function (v) { return v && v.rating >= 1 && v.rating <= 5; })) });
+      keep(doBanco(d));
     });
   }
   function rerender() { if (window.__rerender) window.__rerender(); }
@@ -491,8 +500,22 @@
     if (hit) { cache = {}; rerender(); }
   }, true);
 
+  function daLista(t) {
+    var of = (t.offers || []).filter(function (o) { return o.status === 'publicada'; });
+    return { slug: t.slug, name: t.name, initials: t.initials || '', photo: t.photo_url || null, specialty: t.specialty || '', sports: (t.trainer_sports || []).map(function (s) { return s.sport_slug; }),
+      city: t.cities ? { label: t.cities.name + ', ' + t.cities.uf } : null, formats: t.formats || [], imported: false, receivesRequests: true,
+      headlineOffers: of.map(function (o) { return { title: o.title, priceCents: o.price_cents, unit: o.unit }; }), publishedAt: (t.published_at || '').slice(0, 10) };
+  }
   // catálogo ao vivo: perfis cadastrados no app (não importados) entram no topo, com dados publicados reais
   var live = {};
+  // perfil que veio pronto com a página: entra completo já no primeiro desenho (nada de "carregando" nem serviço pela metade);
+  // a consulta ao banco continua e atualiza se algo mudou
+  REAL.semente = function (lista, detalhe) {
+    var t = daLista(lista); live[t.slug] = t; details[t.slug] = doBanco(detalhe);
+    setItems([t]);
+    if (window.fetch) setTimeout(function () { fetchDetail(t.slug); }, 0);
+  };
+  if (window.__PERFIL && !document.documentElement.classList.contains('demo')) try { REAL.semente(window.__PERFIL.lista, window.__PERFIL.detalhe); } catch (_) { }
   function fetchLive() {
     if (!window.fetch) return;
     var got = [], cursor = null, page = 0;
@@ -506,13 +529,10 @@
       });
     };
     // perfis publicados por quem se cadastrou no app vêm do banco; a API antiga só entra se o banco não responder
-    var fromDb = !window.CONTA || !window.CONTA.pub ? Promise.resolve(false) : window.CONTA.pub('trainers?select=slug,name,initials,photo_url,specialty,formats,published_at,cities(name,uf),trainer_sports(sport_slug),offers(title,price_cents,unit,status,headline)&status=eq.publicado&' + (function () { var m = /^\/treinador\/([a-z0-9-]+)$/.exec(location.pathname); return m ? 'or=(origin.eq.cadastro,and(origin.eq.demonstracao,slug.eq.' + m[1] + '))' : 'origin=eq.cadastro'; })() + '&order=published_at.desc&limit=200').then(function (r) {
+    var fromDb = !window.CONTA || !window.CONTA.pub ? Promise.resolve(false) : window.CONTA.pub('trainers?select=' + REAL.CAMPOS.lista + '&status=eq.publicado&' + (function () { var m = /^\/treinador\/([a-z0-9-]+)$/.exec(location.pathname); return m ? 'or=(origin.eq.cadastro,and(origin.eq.demonstracao,slug.eq.' + m[1] + '))' : 'origin=eq.cadastro'; })() + '&order=published_at.desc&limit=200').then(function (r) {
       var L = r.ok && Array.isArray(r.data) ? r.data.filter(function (t) { return t && t.slug && t.name; }) : [];
       L.forEach(function (t) {
-        var of = (t.offers || []).filter(function (o) { return o.status === 'publicada'; });
-        got.push({ slug: t.slug, name: t.name, initials: t.initials || '', photo: t.photo_url || null, specialty: t.specialty || '', sports: (t.trainer_sports || []).map(function (s) { return s.sport_slug; }),
-          city: t.cities ? { label: t.cities.name + ', ' + t.cities.uf } : null, formats: t.formats || [], imported: false, receivesRequests: true,
-          headlineOffers: of.map(function (o) { return { title: o.title, priceCents: o.price_cents, unit: o.unit }; }), publishedAt: (t.published_at || '').slice(0, 10) });
+        got.push(daLista(t));
       });
       return r.ok;
     });
