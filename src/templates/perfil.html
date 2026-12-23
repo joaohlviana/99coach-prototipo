@@ -101,19 +101,13 @@
           </div></sc-if>
               <sc-if value="{{showMstats}}" hint-placeholder-val="{{ true }}"><ul class="vfp-mstats" aria-label="Números do perfil"><sc-for list="{{mstats}}" as="d" hint-placeholder-count="3"><li><b>{{d.v}}</b><span>{{d.k}}</span></li></sc-for></ul></sc-if>
           <div class="vfp-mav"><sc-if value="{{t.showAv}}" hint-placeholder-val="{{ true }}"><span class="{{t.avChip}}"><i class="{{t.avIc}}" aria-hidden="true"></i>{{t.avText}}</span></sc-if><span class="fact"><i class="ic ic--sm i-monitor" aria-hidden="true"></i>{{t.formats}}</span><sc-if value="{{t.lang}}" hint-placeholder-val="{{ true }}"><span><i class="ic ic--sm i-message" aria-hidden="true"></i>{{t.lang}}</span></sc-if></div>
+          <sc-if value="{{hasNvFatos}}" hint-placeholder-val="{{ false }}"><dl class="cx-fatos"><sc-for list="{{nvFatos}}" as="f" hint-placeholder-count="3"><div><span class="cx-fatos__ic"><i class="{{f.ic}}" aria-hidden="true"></i></span><dt>{{f.k}}</dt><dd>{{f.v}}</dd></div></sc-for></dl></sc-if>
           <nav class="vfp-tabs no-sb" aria-label="Seções do perfil"><div class="seg seg--fit seg--sm"><sc-for list="{{anchors}}" as="a" hint-placeholder-count="6"><button type="button" class="{{a.cls}}" aria-current="{{a.cur}}" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div></nav>
         </section>
 
-        <!-- perfil do próprio treinador: destaques e textos dele, curtos até abrir -->
-        <sc-if value="{{nvSobre}}" hint-placeholder-val="{{ false }}"><section class="card vfp-card cx-sobre" aria-label="Sobre {{t.name}}">
-          <sc-if value="{{hasNvFatos}}" hint-placeholder-val="{{ true }}"><dl class="cx-fatos"><sc-for list="{{nvFatos}}" as="f" hint-placeholder-count="3"><div><dt>{{f.k}}</dt><dd>{{f.v}}</dd></div></sc-for></dl></sc-if>
-          <sc-if value="{{hasNvComo}}" hint-placeholder-val="{{ true }}"><div class="{{nvDuas}}">
-            <div><h2 class="vf-h3">Como trabalho</h2><p class="{{nvTxt}}" data-no-tr="1">{{nvComo}}</p></div>
-            <sc-if value="{{hasNvBio}}" hint-placeholder-val="{{ true }}"><div><h2 class="vf-h3">Sobre mim</h2><p class="{{nvTxt}}" data-no-tr="1">{{nvBio}}</p></div></sc-if>
-          </div></sc-if>
-          <sc-if value="{{nvLongo}}" hint-placeholder-val="{{ true }}"><button type="button" class="link-arrow v4-reset vfp-more" aria-expanded="{{bioExp}}" onClick="{{toggleBio}}">{{bioLabel}}<i class="ic ic--sm i-chev-d" aria-hidden="true" style="{{bioRot}}"></i></button></sc-if>
-          <sc-if value="{{nvCref}}" hint-placeholder-val="{{ false }}"><p class="cx-cref"><i class="ic ic--xs i-info" aria-hidden="true"></i><span>{{nvCrefTxt}}</span></p></sc-if>
-        </section></sc-if>
+        <sc-if value="{{nvCref}}" hint-placeholder-val="{{ false }}"><p class="cx-alerta" role="note"><i class="ic ic--sm i-alert" aria-hidden="true"></i><span><b>CREF não informado.</b> <span>{{nvCrefTxt}}</span></span></p></sc-if>
+        <!-- perfil do próprio treinador: textos dele, curtos até abrir -->
+        <sc-if value="{{nvSobre}}" hint-placeholder-val="{{ false }}"><section class="card vfp-card cx-sobre" aria-label="Sobre {{t.name}}"><div class="{{nvDuas}}"><sc-for list="{{nvTextos}}" as="x" hint-placeholder-count="2"><div><h2 class="vf-h3">{{x.t}}</h2><p class="{{x.cls}}" data-no-tr="1">{{x.v}}</p><sc-if value="{{x.more}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset cx-s__m" aria-expanded="{{x.exp}}" aria-label="{{x.aria}}" onClick="{{x.toggle}}">{{x.moreL}}<i class="ic ic--xs i-chev-d" aria-hidden="true" style="{{x.rot}}"></i></button></sc-if></div></sc-for></div></section></sc-if>
 
         <!-- Como trabalho (G11 · card) -->
         <sc-if value="{{hasPitch}}" hint-placeholder-val="{{ true }}"><section class="card vfp-card" aria-labelledby="como">
@@ -159,11 +153,13 @@
       <aside class="vfp-aside" aria-label="Serviços e próxima etapa">
         <sc-if value="{{nvSide}}" hint-placeholder-val="{{ false }}"><div class="card vfp-side vfp-nvside">
           <div class="vfp-nvside__h"><span class="label">Contato</span><sc-if value="{{nvAceita}}" hint-placeholder-val="{{ true }}"><span class="vfp-nvside__ok">Aceita novos alunos</span></sc-if></div>
-          <h2 class="vfp-nvside__t">Fale com {{nvFirst}}</h2>
-          <sc-if value="{{nvTemOf}}" hint-placeholder-val="{{ true }}"><ul class="cx-precos"><sc-for list="{{nvPrecos}}" as="p" hint-placeholder-count="4"><li><span>{{p.t}}</span><b>{{p.p}}</b></li></sc-for></ul><sc-if value="{{nvMaisOf}}" hint-placeholder-val="{{ false }}"><button type="button" class="link-arrow v4-reset" onClick="{{goSvc}}">{{nvMaisOfL}}</button></sc-if></sc-if>
-          <sc-if value="{{canMsg}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--brand btn--lg btn--block btn--arrow v4-wrapbtn" onClick="{{openMsg}}" style="justify-content: space-between">Entrar em contato<span class="btn__dot"><i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></span></button></sc-if>
+          <sc-if value="{{nvTemP}}" hint-placeholder-val="{{ true }}"><div class="cx-de"><span>{{nvDe}}</span><p><b>{{nvPreco}}</b> <small>{{nvPrecoU}}</small></p></div></sc-if>
+          <sc-if value="{{nvSemP}}" hint-placeholder-val="{{ false }}"><h2 class="vfp-nvside__t">{{nvFale}}</h2></sc-if>
+          <sc-if value="{{hasNvPrecos}}" hint-placeholder-val="{{ true }}"><ul class="cx-precos"><sc-for list="{{nvPrecos}}" as="p" hint-placeholder-count="3"><li><i class="{{p.ic}}" aria-hidden="true"></i><span>{{p.t}}</span><b>{{p.v}}</b></li></sc-for></ul></sc-if>
+          <sc-if value="{{canMsg}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--brand btn--lg btn--block" onClick="{{openMsg}}">Entrar em contato<i class="ic ic--sm i-arrow-r" aria-hidden="true"></i></button></sc-if>
+          <sc-if value="{{nvVerSv}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--lg btn--block cx-btn-ink" onClick="{{goSvc}}">{{nvVerSvL}}</button></sc-if>
           <sc-if value="{{t.hasExt}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--lg btn--block vfp-nvside__ig" onClick="{{openExt}}" style="justify-content: space-between">Instagram<svg class="vfp-nvside__ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></sc-if>
-          <p class="vfp-nvside__f">Tire suas dúvidas sem compromisso. Mensagem não é contratação.</p>
+          <p class="vfp-nvside__f"><i class="ic ic--sm i-info" aria-hidden="true"></i><span>Tire suas dúvidas sem compromisso. Mensagem não é contratação.</span></p>
         </div></sc-if>
         <sc-if value="{{hasA}}" hint-placeholder-val="{{ true }}">
         <div class="card vfp-side">
@@ -186,14 +182,18 @@
 
     <!-- perfil do próprio treinador: serviços separados em online e presencial -->
     <sc-if value="{{sServ}}" hint-placeholder-val="{{ false }}"><section id="ofertas" class="vf-sec vfp-sec cx-serv" aria-labelledby="h-sv">
-      <div class="sec-head"><div><h2 id="h-sv" class="sec-title sec-title--nonum">Serviços</h2></div></div>
+      <div class="cx-serv__h"><h2 id="h-sv" class="sec-title sec-title--nonum">Serviços</h2><sc-if value="{{hasNvFiltros}}" hint-placeholder-val="{{ true }}"><div class="seg seg--fit cx-filtro" role="group" aria-label="Mostrar serviços"><sc-for list="{{nvFiltros}}" as="f" hint-placeholder-count="3"><button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div></sc-if></div>
       <sc-for list="{{nvGrupos}}" as="g" hint-placeholder-count="2"><div class="cx-g">
-        <sc-if value="{{g.hasT}}" hint-placeholder-val="{{ true }}"><div class="cx-g__h"><h3 class="cx-g__t">{{g.t}}</h3><span>{{g.x}}</span></div></sc-if>
-        <sc-for list="{{g.items}}" as="o" hint-placeholder-count="2"><article class="cx-s">
-          <div class="cx-s__b"><h4>{{o.title}}</h4><sc-if value="{{o.hasDesc}}" hint-placeholder-val="{{ true }}"><p class="{{o.descCls}}" data-no-tr="1">{{o.desc}}</p></sc-if><sc-if value="{{o.more}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset cx-s__m" aria-expanded="{{o.exp}}" onClick="{{o.toggle}}">{{o.moreL}}<i class="ic ic--xs i-chev-d" aria-hidden="true" style="{{o.rot}}"></i></button></sc-if></div>
-          <div class="cx-s__p"><div><b>{{o.price}}</b><span>{{o.per}}</span></div><sc-if value="{{o.can}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--md" aria-label="{{o.aria}}" onClick="{{o.go}}">Quero este</button></sc-if></div>
-        </article></sc-for>
+        <sc-if value="{{g.hasT}}" hint-placeholder-val="{{ true }}"><div class="cx-g__h"><h3 class="cx-g__t">{{g.t}}</h3><sc-for list="{{g.x}}" as="r" hint-placeholder-count="3"><span class="cx-reg">{{r.v}}</span></sc-for></div></sc-if>
+        <div class="{{g.cls}}"><sc-for list="{{g.items}}" as="o" hint-placeholder-count="3"><article class="cx-s">
+          <div class="cx-s__b"><span class="cx-s__k">{{o.tipo}}</span><h4>{{o.title}}</h4>
+            <sc-if value="{{o.hasItens}}" hint-placeholder-val="{{ true }}"><ul class="cx-s__l"><sc-for list="{{o.itens}}" as="i" hint-placeholder-count="3"><li data-no-tr="1">{{i.v}}</li></sc-for></ul></sc-if>
+            <sc-if value="{{o.hasDesc}}" hint-placeholder-val="{{ false }}"><p class="{{o.descCls}}" data-no-tr="1">{{o.desc}}</p></sc-if>
+            <sc-if value="{{o.more}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset cx-s__m" aria-expanded="{{o.exp}}" aria-label="{{o.moreA}}" onClick="{{o.toggle}}">{{o.moreL}}<i class="ic ic--xs i-chev-d" aria-hidden="true" style="{{o.rot}}"></i></button></sc-if></div>
+          <div class="cx-s__p"><div><p><b>{{o.price}}</b> <small>{{o.per}}</small></p><sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ false }}"><span class="cx-s__sub"><b>{{o.sub}}</b> <span>por aula</span></span></sc-if><sc-if value="{{o.consulta}}" hint-placeholder-val="{{ false }}"><span class="cx-s__sub">{{o.comQuem}}</span></sc-if></div><sc-if value="{{o.can}}" hint-placeholder-val="{{ true }}"><button type="button" class="{{o.btnCls}}" aria-label="{{o.aria}}" onClick="{{o.go}}">{{o.btn}}</button></sc-if></div>
+        </article></sc-for></div>
       </div></sc-for>
+      <p class="cx-paga"><i class="ic ic--sm i-card" aria-hidden="true"></i><span>{{nvPaga}}</span></p>
     </section></sc-if>
 
     <!-- Ofertas: Plano ou serviço (G18 · plan) -->

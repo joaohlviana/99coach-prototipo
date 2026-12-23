@@ -465,13 +465,13 @@
     };
     // perfil vem do banco (99coach-v2); a API do site anterior só entra se o banco não responder
     if (!window.CONTA || !window.CONTA.pub) return legacy();
-    window.CONTA.pub('trainers?select=slug,role_line,pitch,bio,education,experience,languages,external_handle,origin,cref,cref_status,availability,availability_informed_on,area,regions,offers(id,title,price_cents,unit,status,headline,sort,format,includes),reviews(author_name,rating,body,period,created_at,reply)&reviews.status=eq.publicada&status=eq.publicado&slug=eq.' + encodeURIComponent(id)).then(function (r) {
+    window.CONTA.pub('trainers?select=slug,role_line,pitch,bio,education,experience,languages,external_handle,origin,cref,cref_status,availability,availability_informed_on,area,regions,offers(id,title,price_cents,unit,status,headline,sort,format,includes,highlights),reviews(author_name,rating,body,period,created_at,reply)&reviews.status=eq.publicada&status=eq.publicado&slug=eq.' + encodeURIComponent(id)).then(function (r) {
       if (!r.ok || !Array.isArray(r.data)) return legacy();
       var d = r.data.filter(function (x) { return x && x.slug === id; })[0] || null;
       // o banco respondeu e o perfil não está publicado (retirado ou nunca publicado): some daqui e do cache, sem voltar pela API antiga
       if (!d) { delete details[id]; save('c99.perfis', details); if (byId[id]) { items = items.filter(function (x) { return x.id !== id; }); delete byId[id]; cache = {}; } (window.__RETIRADOS = window.__RETIRADOS || {})[id] = 1; rerender(); return; }
       var offers = (d.offers || []).filter(function (o) { return o.status === 'publicada'; }).sort(function (a, b) { return (b.headline ? 1 : 0) - (a.headline ? 1 : 0) || (a.sort || 0) - (b.sort || 0); })
-        .map(function (o) { return { id: o.id || '', title: o.title, priceCents: o.price_cents, unit: o.unit, format: o.format || '', includes: o.includes || '' }; });
+        .map(function (o) { return { id: o.id || '', title: o.title, priceCents: o.price_cents, unit: o.unit, format: o.format || '', includes: o.includes || '', highlights: o.highlights || null }; });
       keep({ demo: d.origin === 'demonstracao', role: d.role_line || '', pitch: d.pitch || '', bio: d.bio || '', externalHandle: d.external_handle || '', imported: d.origin === 'importado',
         receivesRequests: d.origin !== 'importado' && d.availability !== 'sem_vaga', availability: d.availability || 'desconhecida', availOn: d.availability_informed_on || '', crefStatus: d.cref_status || '', education: d.education || '', experience: d.experience || '', regions: d.regions || [], languages: d.languages || [], offers: offers, credentials: d.cref && d.cref_status !== 'nao_informado' ? [{ kind: 'CREF', status: d.cref_status }] : [],
         // avaliações reais: só de quem teve acompanhamento; sem avaliação não há nota

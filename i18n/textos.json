@@ -7278,5 +7278,53 @@
  "Salve o perfil para voltar depois ou veja outros treinadores.": {
   "en": "Save the profile to come back later, or see other coaches.",
   "es": "Guarda el perfil para volver después o mira otros entrenadores."
+ },
+ "Serviços a partir de": {
+  "en": "Services from",
+  "es": "Servicios desde"
+ },
+ "Recorrente mensal": {
+  "en": "Monthly, recurring",
+  "es": "Mensual recurrente"
+ },
+ "Avulsa · por sessão": {
+  "en": "Single · per session",
+  "es": "Suelta · por sesión"
+ },
+ "Avulsa · por aula": {
+  "en": "Single · per class",
+  "es": "Suelta · por clase"
+ },
+ "Pacote · pagamento único": {
+  "en": "Package · one-time payment",
+  "es": "Paquete · pago único"
+ },
+ "/ pacote": {
+  "en": "/ package",
+  "es": "/ paquete"
+ },
+ "Personalizado": {
+  "en": "Custom",
+  "es": "Personalizado"
+ },
+ "Consultar": {
+  "en": "Ask",
+  "es": "Consultar"
+ },
+ "CREF não informado.": {
+  "en": "CREF (Brazilian license) not provided.",
+  "es": "CREF (registro brasileño) no informado."
+ },
+ "Informado, não verificado": {
+  "en": "Provided, not verified",
+  "es": "Informado, sin verificar"
+ },
+ "Mostrar serviços": {
+  "en": "Show services",
+  "es": "Mostrar servicios"
+ },
+ "Outros": {
+  "en": "Other",
+  "es": "Otros"
  }
 }

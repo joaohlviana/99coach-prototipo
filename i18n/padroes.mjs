@@ -153,4 +153,12 @@ export default [
   ['(\\S+) ainda não respondeu\\. Que tal falar com outro treinador\\?', '$1 hasn\'t replied yet. How about talking to another coach?', '$1 aún no respondió. ¿Qué tal hablar con otro entrenador?'],
   ['Seu acompanhamento com (\\S+) começou', 'Your coaching with $1 has started', 'Tu acompañamiento con $1 comenzó'],
   ['(\\S+) respondeu sua mensagem', '$1 replied to your message', '$1 respondió tu mensaje'],
+  ['Pergunte a (\\S+) antes de contratar aula presencial\\.', 'Ask $1 before booking in-person sessions.', 'Pregúntale a $1 antes de contratar clases presenciales.'],
+  ['Serviços \\((\\d+)\\)', 'Services ($1)', 'Servicios ($1)'],
+  ['Todos \\((\\d+)\\)', 'All ($1)', 'Todos ($1)'],
+  ['Presencial \\((\\d+)\\)', 'In person ($1)', 'Presencial ($1)'],
+  ['a partir de (R\\$ [\\d.,]+)', 'from $1', 'desde $1'],
+  ['Combine com (\\S+)', 'Arrange with $1', 'Acuérdalo con $1'],
+  ['O pagamento é feito direto com (\\S+), pelo meio que vocês combinarem\\. Mensagem não é contratação\\.', 'You pay $1 directly, however you both agree. A message is not a purchase.', 'El pago se hace directo con $1, por el medio que acuerden. Un mensaje no es una contratación.'],
+  ['(Ver tudo|Ver menos|Ler mais|Ler menos|Consultar): (.+)', '$t1: $t2', '$t1: $t2'],
 ];

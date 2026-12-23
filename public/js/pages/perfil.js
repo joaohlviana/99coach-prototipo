@@ -133,7 +133,8 @@ class Component extends DCLogic {
       ['Mensagem é contratação?', 'Não. Mensagem serve para tirar dúvidas. O acompanhamento só começa quando você e o treinador confirmam.', 'Regra da 99Coach'],
       ['Como corrigir ou denunciar um perfil?', 'Use “Corrigir ou retirar dados públicos” ou “Denunciar perfil”, no fim desta página. Para pedir correção não precisa de cadastro.', 'Regra da 99Coach']
     ];
-    const faqs = (x.id === 'rafael' ? FAQ_R : x.realLive ? FAQ_N : FAQ_G).map((f, i) => ({ q: f[0], a: f[1], who: f[2], open: st.faq === i, exp: String(st.faq === i), rot: st.faq === i ? 'transform: rotate(180deg)' : '', pick: () => set({ faq: st.faq === i ? -1 : i }) }));
+    const faqOn = x.realLive && !st.faqT ? -1 : st.faq; // perfil real: perguntas começam fechadas
+    const faqs = (x.id === 'rafael' ? FAQ_R : x.realLive ? FAQ_N : FAQ_G).map((f, i) => ({ q: f[0], a: f[1], who: f[2], open: faqOn === i, exp: String(faqOn === i), rot: faqOn === i ? 'transform: rotate(180deg)' : '', pick: () => set({ faq: faqOn === i ? -1 : i, faqT: true }) }));
     const ownLine = x.imported ? 'Perfil importado de dados públicos' : (x.own ? 'Titularidade confirmada em ' + x.own + ' pelo método oficial de verificação' : 'Perfil criado e mantido pelo próprio profissional na 99Coach');
     const msgTopic = x.id === 'rafael' ? 'servico' : x.avail === 'desconhecida' ? 'disp' : x.avail === 'nao' ? 'vaga' : 'geral';
     // produto: o dono do perfil não vê "Pedir acompanhamento" para si mesmo
@@ -347,26 +348,52 @@ class Component extends DCLogic {
     // textos do treinador: aparecem curtos e abrem inteiros em "Ler mais"
     const nvBio = nv && x.bio && String(x.bio).trim().indexOf(String(x.pitch || '#').trim().slice(0, 60)) !== 0 ? String(x.bio).trim() : '';
     const nvComo = nv ? (nvBio || !x.bio ? String(t.pitch || '').trim() : String(x.bio).trim()) : '';
-    const nvLongo = Math.max(nvComo.length, nvBio.length) > (nvBio ? 150 : 330);
-    const nvTxt = 'cx-txt' + (nvLongo && !st.bio ? ' is-curto' : '');
+    const ab = st.abre || {}, nvCurto = nvBio ? 150 : 330;
+    const nvTexto = (k, t0, v) => { const on = !!ab[k], longo = v.length > nvCurto; return { t: t0, v: on ? v : v.replace(/\s*\n+\s*/g, ' '), cls: 'cx-txt' + (longo && !on ? ' is-curto' : ''), more: longo, moreL: on ? 'Ler menos' : 'Ler mais', aria: (on ? 'Ler menos: ' : 'Ler mais: ') + t0, exp: String(on), rot: on ? 'transform: rotate(180deg)' : '', toggle: () => set({ abre: Object.assign({}, ab, { [k]: !on }) }) }; };
+    const nvTextos = nv ? [nvComo ? nvTexto('como', 'Como trabalho', nvComo) : null, nvBio ? nvTexto('bio', 'Sobre mim', nvBio) : null].filter(Boolean) : [];
     const nvCidade = String(x.city || '').split(',')[0], nvPres = /presencial/i.test(x.formats || '');
     const nvRegs = nvPres ? (x.regions || []).filter(Boolean) : [];
-    const nvFatos = nv ? [['Formação declarada', x.education], ['Experiência', x.experience], ['CREF', x.cref === 'ver' ? 'Verificado' : x.cref === 'inf' ? 'Informado, ainda não verificado' : ''],
-      nvRegs.length ? ['Atende em ' + nvCidade, nvRegs.length > 2 ? nvRegs.length + ' regiões' : nvRegs.join(' e ')] : ['', '']].filter((f) => f[1]).map((f) => ({ k: f[0], v: f[1] })) : [];
+    const nvFatos = nv ? [['Formação declarada', x.education, 'cap'], ['Experiência', x.experience, 'dumbbell'], ['CREF', x.cref === 'ver' ? 'Verificado' : x.cref === 'inf' ? 'Informado, não verificado' : '', 'shield'],
+      nvRegs.length ? ['Atende em ' + nvCidade, nvRegs.length > 2 ? nvRegs.length + ' regiões' : nvRegs.join(' e '), 'pin'] : ['', '']].filter((f) => f[1]).map((f) => ({ k: f[0], v: f[1], ic: 'ic i-' + f[2] })) : [];
     // serviços publicados, separados por online e presencial
-    const PER = { mes: 'por mês', sessao: 'por sessão', aula: 'por aula', pagamento_unico: 'pagamento único' };
+    const UN = { mes: '/ mês', sessao: '/ sessão', aula: '/ aula', pagamento_unico: '/ pacote' };
+    const TIPO = { mes: 'Recorrente mensal', sessao: 'Avulsa · por sessão', aula: 'Avulsa · por aula', pagamento_unico: 'Pacote · pagamento único' };
     const brl = (c) => 'R$ ' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+    // itens do serviço: os destaques gravados; sem eles, saem do próprio texto quando ele já é uma lista (linhas curtas ou
+    // "isto, aquilo e aquilo outro"). Texto corrido continua texto: nada é reescrito nem inventado.
+    const itensDe = (s) => {
+      if (Array.isArray(s.highlights) && s.highlights.length) return { l: s.highlights.slice(0, 6), tudo: false };
+      const d = String(s.includes || '').trim(), linhas = d.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      if (!d) return { l: [], tudo: true };
+      if (linhas.length > 1 && linhas.every((l) => l.length <= 75)) return { l: linhas.slice(0, 5), tudo: linhas.length <= 5 };
+      if (linhas.length === 1 && d.length <= 75 && !/, .+, /.test(d)) return { l: [d.replace(/\.$/, '')], tudo: true };
+      const frase = (linhas[0].match(/^.*?[.!?](?=\s|$)/) || [linhas[0]])[0].replace(/[.!?]$/, ''), p = frase.split(/,\s+/);
+      if (p.length < 3) return { l: [], tudo: false };
+      const u = /^(.+?) e (.+)$/.exec(p[p.length - 1]); if (u) p.splice(p.length - 1, 1, u[1], u[2]);
+      const l = p.map((v) => v.replace(/^com /, '').trim()).filter(Boolean).map((v) => v.charAt(0).toUpperCase() + v.slice(1));
+      return l.every((v) => v.length <= 75) ? { l: l.slice(0, 5), tudo: l.length <= 5 && frase.length + 1 >= d.length } : { l: [], tudo: false };
+    };
     const svA = st.svAberto || {}, podeFalar = nv && !!A && !!A.contato;
-    const nvServ = nv ? (x.realOffers || []).map((s, i) => { const kk = s.id || 's' + i, on = !!svA[kk], d = String(s.includes || '').trim(), rep = d.toLowerCase() === String(s.title || '').trim().toLowerCase(), longo = d.length > 170 || /\n/.test(d);
-      return { fmt: s.format, title: s.title || 'Acompanhamento', desc: rep ? '' : (on ? d : d.replace(/\s*\n+\s*/g, ' ')), hasDesc: !!d && !rep, descCls: 'cx-s__d' + (on || !longo ? '' : ' is-curto'), more: longo && !rep, moreL: on ? 'Ver menos' : 'Ver tudo', exp: String(on), rot: on ? 'transform: rotate(180deg)' : '',
-        toggle: () => set({ svAberto: Object.assign({}, svA, { [kk]: !on }) }), price: s.priceCents != null ? brl(s.priceCents) : 'Sob consulta', per: s.priceCents != null ? (PER[s.unit] || '') : 'combine com ' + nvFirst, side: s.priceCents != null ? brl(s.priceCents) + ({ mes: ' / mês', sessao: ' / sessão', aula: ' / aula' }[s.unit] || '') : 'Sob consulta',
-        can: podeFalar, aria: 'Quero este: ' + (s.title || 'Acompanhamento'), go: irContato(s.id || '') }; }) : [];
-    const nvGrupos = [['online', 'Online', 'De qualquer lugar'], ['presencial', 'Presencial', nvCidade + (nvRegs.length ? ': ' + nvRegs.join(', ') : '')], ['', 'Outros', '']].map((g) => ({ t: g[1], x: g[2], items: nvServ.filter((s) => g[0] ? s.fmt === g[0] : s.fmt !== 'online' && s.fmt !== 'presencial') })).filter((g) => g.items.length);
+    const nvServ = nv ? (x.realOffers || []).map((s, i) => {
+      const kk = s.id || 's' + i, on = !!svA[kk], d = String(s.includes || '').trim(), it = itensDe(s), lista = it.l.length > 0, inteiro = String(s.title || 'Acompanhamento').trim(), curto = inteiro.split(/\s+\|\s+/).pop(), temP = s.priceCents != null;
+      const rep = d.toLowerCase() === inteiro.toLowerCase(), more = !rep && (lista ? !it.tudo : d.length > 170 || /\n/.test(d));
+      // pacote com o número de aulas no nome: mostra quanto sai cada uma
+      const n = s.unit === 'pagamento_unico' && temP ? +((/(\d{1,3}) (?:aulas|sess[õo]es)/i.exec(inteiro) || [])[1] || 0) : 0;
+      return { fmt: s.format, title: curto.length > 3 ? curto : inteiro, tipo: temP ? (TIPO[s.unit] || 'Serviço') : 'Sob consulta', itens: rep ? [] : it.l.map((v) => ({ v })), hasItens: lista && !rep, desc: on ? d : d.replace(/\s*\n+\s*/g, ' '), hasDesc: !!d && !rep && (!lista || on), descCls: 'cx-s__d' + (on || !more ? '' : ' is-curto'),
+        more, moreL: on ? 'Ver menos' : 'Ver tudo', moreA: (on ? 'Ver menos: ' : 'Ver tudo: ') + inteiro, exp: String(on), rot: on ? 'transform: rotate(180deg)' : '', toggle: () => set({ svAberto: Object.assign({}, svA, { [kk]: !on }) }),
+        cents: temP ? s.priceCents : null, unit: UN[s.unit] || '', price: temP ? brl(s.priceCents) : 'Sob consulta', per: temP ? (UN[s.unit] || '') : '', sub: n > 1 ? brl(Math.round(s.priceCents / n)) : '', hasSub: n > 1, consulta: !temP, comQuem: 'Combine com ' + nvFirst,
+        can: podeFalar, btn: temP ? 'Quero este' : 'Consultar', aria: (temP ? 'Quero este: ' : 'Consultar: ') + inteiro, go: irContato(s.id || '') }; }) : [];
+    const nvTem = { online: nvServ.filter((s) => s.fmt === 'online').length, presencial: nvServ.filter((s) => s.fmt === 'presencial').length }, svF = nvTem.online && nvTem.presencial ? (st.svF || '') : '';
+    const nvGrupos = [['online', 'Online', ['De qualquer lugar']], ['presencial', 'Presencial', nvRegs.length ? nvRegs : [nvCidade].filter(Boolean)], ['', 'Outros', []]].map((g) => ({ f: g[0], t: g[1], x: g[2].map((v) => ({ v })), items: nvServ.filter((s) => g[0] ? s.fmt === g[0] : s.fmt !== 'online' && s.fmt !== 'presencial') })).filter((g) => g.items.length && (!svF || g.f === svF));
     if (nvGrupos.length === 1 && nvGrupos[0].t === 'Outros') nvGrupos[0].t = '';
-    nvGrupos.forEach((g) => { g.hasT = !!g.t; });
-    const nvMin = Math.min.apply(null, (x.realOffers || []).map((s) => s.priceCents).filter((c) => c != null && c > 0));
+    nvGrupos.forEach((g) => { const so = g.items.length === 1; g.hasT = !!g.t; g.cls = 'cx-cards' + (so ? ' is-um' : g.items.length === 2 || g.items.length === 4 ? ' is-dois' : ''); g.items.forEach((s) => { s.btnCls = 'btn btn--md ' + (s.consulta ? 'btn--outline' : so ? 'btn--brand' : 'btn--primary'); }); });
+    const nvFiltros = [['', 'Todos', nvServ.length], ['online', 'Online', nvTem.online], ['presencial', 'Presencial', nvTem.presencial]].map((f) => ({ label: f[1] + ' (' + f[2] + ')', on: String(svF === f[0]), cls: 'seg__it' + (svF === f[0] ? ' is-on' : ''), pick: () => set({ svF: f[0] }) }));
+    // caixa de contato: o menor preço e um resumo por formato
+    const menor = (L) => L.filter((s) => s.cents != null && s.cents > 0).sort((p, q) => p.cents - q.cents)[0] || null, nvMenor = menor(nvServ), nvMin = nvMenor ? nvMenor.cents : NaN;
+    const resumo = (k, t0, ic) => { const L = nvServ.filter((s) => s.fmt === k && s.cents != null), m = menor(L); return m ? { t: t0, ic: 'ic ic--sm i-' + ic, v: L.length > 1 ? 'a partir de ' + m.price : (m.price + ' ' + m.unit).trim() } : null; };
+    const nvPrecos = nvServ.length > 1 ? [resumo('online', 'Online', 'monitor'), resumo('presencial', 'Presencial', 'pin'), nvServ.some((s) => s.consulta) && nvMenor ? { t: 'Personalizado', ic: 'ic ic--sm i-message', v: 'Sob consulta' } : null].filter(Boolean) : [];
     const nvTemOf = offers.length > 0, nvTemPg = progs.length > 0, nvNota = !!x.avg;
-    const anchors = [['Visão geral', 'visao'], ['Ofertas', 'ofertas'], ['Programas', 'programas'], ['Avaliações', 'avaliacoes'], ['Atendimento', 'atendimento'], ['Perguntas', 'perguntas']].filter(([l]) => !nv || (l === 'Ofertas' ? nvTemOf : l === 'Programas' ? nvTemPg : l === 'Avaliações' ? nvNota : l !== 'Atendimento')).map(([l, h]) => [l, nv && l === 'Avaliações' ? 'avr-nv' : h]).filter(([l]) => !x.imported || (l === 'Ofertas' ? offers.length > 0 : l === 'Programas' ? progs.length > 0 : l !== 'Avaliações' && l !== 'Perguntas')).map(([l, h]) => ({ label: nv && l === 'Ofertas' ? 'Serviços' : l, cls: 'seg__it' + (st.sec === l ? ' is-on' : ''), cur: st.sec === l ? 'true' : 'false', pick: () => { set({ sec: l }); goSec(h); } }));
+    const anchors = [['Visão geral', 'visao'], ['Ofertas', 'ofertas'], ['Programas', 'programas'], ['Avaliações', 'avaliacoes'], ['Atendimento', 'atendimento'], ['Perguntas', 'perguntas']].filter(([l]) => !nv || (l === 'Ofertas' ? nvTemOf : l === 'Programas' ? nvTemPg : l === 'Avaliações' ? nvNota : l !== 'Atendimento')).map(([l, h]) => [l, nv && l === 'Avaliações' ? 'avr-nv' : h]).filter(([l]) => !x.imported || (l === 'Ofertas' ? offers.length > 0 : l === 'Programas' ? progs.length > 0 : l !== 'Avaliações' && l !== 'Perguntas')).map(([l, h]) => ({ label: nv && l === 'Ofertas' ? 'Serviços (' + nvServ.length + ')' : l, cls: 'seg__it' + (st.sec === l || (nv && l === 'Visão geral' && st.sec === 'Sobre') ? ' is-on' : ''), cur: st.sec === l || (nv && l === 'Visão geral' && st.sec === 'Sobre') ? 'true' : 'false', pick: () => { set({ sec: l }); goSec(h); } }));
 
     return {
       rootCls: 'w v4 vfp' + (barOn ? ' v4-has-bar' : '') + (raw ? ' has-sheet' : ''), scnChips, flowChips, reset: () => set(this.base(st.scn)),
@@ -411,8 +438,9 @@ class Component extends DCLogic {
       favOn: String(!!st.fav), favIc: st.fav ? 'color: var(--brand)' : '', favLabel: st.fav ? 'Salvo' : 'Salvar', toggleFav, favNote: !!st.favNote, undoFav: () => set({ fav: false, favNote: false }), openShare: open('share', { copied: false }),
       claimable: !own && !(nv && x.realLive), openClaim: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: x.imported ? 'inicio' : 'conflito' }), openExt: x.imported ? igGo : open('ext'),
       nv, nvNo: !nv, nvFirst, nvSport, nvCity, nvAtende, nvPitch: t.pitch, nvRev: nv && nvNota, hasRev1: x.reviews.length > 0, nvStars: '★★★★★', nvRevSub: x.n === 1 ? 'de aluno com contratação concluída' : 'de alunos com contratação concluída',
-      nvSide: podeFalar, nvAceita: x.avail === 'aceita', nvSemOf: !nvTemOf, nvPrecos: nvServ.slice(0, 6).map((s) => ({ t: s.title, p: s.side, go: s.go })), nvTemOf, nvMaisOf: nvServ.length > 6, nvMaisOfL: 'Ver os ' + nvServ.length + ' serviços', nvGrupos, hasNvComo: !!nvComo, nvComo: st.bio ? nvComo : nvComo.replace(/\s*\n+\s*/g, ' '), nvBio, hasNvBio: !!nvBio, nvTxt, nvLongo, nvFatos, hasNvFatos: nvFatos.length > 0, nvDuas: nvBio ? 'cx-two' : 'cx-one', nvSobre: nv && !!(nvComo || nvFatos.length),
-      nvCref: nv && x.cref === 'nao' && nvPres, nvCrefTxt: nvFirst + ' ainda não informou o CREF. Pergunte antes de contratar aula presencial.',
+      nvSide: podeFalar, nvAceita: x.avail === 'aceita', nvPrecos, hasNvPrecos: nvPrecos.length > 0, nvTemP: !!nvMenor, nvDe: nvServ.length > 1 ? 'Serviços a partir de' : 'Serviço', nvPreco: nvMenor ? nvMenor.price : '', nvPrecoU: nvMenor ? nvMenor.unit : '', nvSemP: !nvMenor, nvFale: 'Fale com ' + nvFirst, nvVerSv: nvServ.length > 1, nvVerSvL: 'Ver os ' + nvServ.length + ' serviços', nvGrupos, nvFiltros, hasNvFiltros: !!(nvTem.online && nvTem.presencial), nvPaga: 'O pagamento é feito direto com ' + nvFirst + ', pelo meio que vocês combinarem. Mensagem não é contratação.',
+      nvTextos, nvDuas: nvTextos.length > 1 ? 'cx-two' : 'cx-one', nvSobre: nvTextos.length > 0, nvFatos, hasNvFatos: nvFatos.length > 0,
+      nvCref: nv && x.cref === 'nao' && nvPres, nvCrefTxt: 'Pergunte a ' + nvFirst + ' antes de contratar aula presencial.',
       anchors, bioOpen: !!st.bio, bioExp: String(!!st.bio), bioLabel: st.bio ? 'Ler menos' : 'Ler mais', toggleBio: () => set({ bio: !st.bio }),
       sSlots: !x.imported, sFaq: !x.pending && !x.imported, sMsgNo: false,
       sCred: !(x.imported && !x.creds.length), sAvr: !x.imported && !nv, sOf: !nv && !(x.imported && !offers.length), sServ: nv && nvServ.length > 0, sPg: !((x.imported || nv) && !progs.length), sAvHead: !x.imported, sTwo: !nv && !(x.imported && !x.creds.length),

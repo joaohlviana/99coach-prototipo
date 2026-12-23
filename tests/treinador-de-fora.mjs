@@ -88,9 +88,9 @@ const t2 = await p2.evaluate(() => document.getElementById('app').innerText.repl
 ok('13 perfil público mostra a formação como declarada pelo treinador', /Formação declarada.{0,4}Tecnólogo en Actividad Física — SENA \(Colombia\)/i.test(t2), (t2.match(/.{0,60}SENA.{0,60}/) || ['sem formação na tela'])[0]);
 const sv = await p2.evaluate(() => [...document.querySelectorAll('#app .cx-s')].map((e) => e.innerText.replace(/\s+/g, ' ')));
 ok('14a seção de serviços lista os 3 publicados (sem o rascunho), o principal primeiro', sv.length === 3 && /Pacote de 8 aulas/.test(sv[0]) && /Clase individual online/.test(sv[1]) && /Pacote de 16 aulas/.test(sv[2]) && !sv.some((x) => /Rascunho/.test(x)), sv);
-ok('14b cada serviço com preço e unidade', /R\$ ?600.{0,4}pagamento único/i.test(sv[0] || '') && /R\$ ?90.{0,4}por sessão/i.test(sv[1] || '') && /R\$ ?1\.050.{0,4}pagamento único/i.test(sv[2] || ''), sv);
+ok('14b cada serviço com preço e unidade', /R\$ ?600.{0,4}\/ pacote.{0,4}R\$ ?75.{0,4}por aula/i.test(sv[0] || '') && /R\$ ?90.{0,4}\/ sessão/i.test(sv[1] || '') && /R\$ ?1\.050.{0,4}\/ pacote/i.test(sv[2] || ''), sv);
 ok('14c a seção não diz que não há serviços', !/Ainda sem serviços publicados/.test(t2), (t2.match(/.{0,40}Ainda sem serviços.{0,40}/) || [''])[0]);
-ok('14 o preço do pacote aparece também na caixa de contato', /Pacote de 8 aulas ?R\$ ?600/.test(t2), (t2.match(/Pacote de 8 aulas.{0,40}/) || ['sem pacote na tela'])[0]);
+ok('14 a caixa de contato mostra o menor preço', /a partir de ?R\$ ?90/i.test(t2), (t2.match(/Pacote de 8 aulas.{0,40}/) || ['sem pacote na tela'])[0]);
 await c2.close();
 ok('15 sem erro na página', errs.length === 0, errs);
 await b.close();
