@@ -97,6 +97,8 @@ class Component extends DCLogic {
     if (x.cref === 'ver') chips.push({ cls: 'trust trust--ver', ic: '', t: 'CREF verificado', seal: true, noSeal: false });
     else if (x.cref === 'inf') chips.push({ cls: 'trust trust--decl', ic: 'ic ic--xs i-file', t: 'CREF informado', seal: false, noSeal: true });
     const t = Object.assign({}, x, {
+      // nome comprido: letra menor, para caber em uma ou duas linhas
+      nmCls: ((n) => n > 40 ? 'is-long is-long3' : n > 24 ? 'is-long is-long2' : n > 14 ? 'is-long' : '')(String(x.name || '').length),
       hasPhoto: !!x.photo, noPhoto: !x.photo, avCls: av[0], avIc: av[1], avChip: 'fact' + (av[0].indexOf('badge--ok') >= 0 ? ' fact--ok' : av[0].indexOf('badge--warn') >= 0 ? ' fact--warn' : ''), avText: av[2], hasRating: !!x.avg, noRating: !x.avg && !x.imported, nLabel: x.n === 1 ? '1 avaliação' : x.n + ' avaliações',
       noRatingText: x.imported ? 'Perfis importados não recebem avaliações.' : (x.realLive ? 'Ainda sem avaliações. Só quem teve acompanhamento com ' + x.first + ' pela 99Coach pode avaliar; nenhuma nota aparece até lá.' : 'Só alunos com contratação concluída pela 99Coach podem avaliar. Nenhuma nota aparece até lá.'),
       trust: trust, chips: chips, verified: x.cref === 'ver', showAv: !x.pending && !(x.imported && x.avail !== 'aceita' && x.avail !== 'nao'), formats: x.formats || (x.pending ? '' : 'Atendimento não informado'), lang: x.lang || (x.pending ? '' : 'Atende em português'), pitch: x.pitch || x.bio || (x.pending || !x.role ? '' : x.role + (x.city ? ' em ' + x.city : '') + '.'), hasBio: !!x.bio, hasExt: !!x.ext, hasMap: !!x.map,

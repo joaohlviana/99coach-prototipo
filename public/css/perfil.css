@@ -1556,3 +1556,19 @@ html,body{margin:0;background:#EFEDEA}
   .vfp-nvh__selos .vfp-selo{min-height:32px;padding:0 13px 0 10px}
   .vfp-mtabs{margin-top:16px}
 }
+
+/* ---------- nome comprido: letra menor e linhas equilibradas; o selo desce para o nome usar a largura toda ---------- */
+.vfp .pf-name.is-long{font-size:44px;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+.vfp .pf-name.is-long2{font-size:38px}
+.vfp .pf-name.is-long3{font-size:30px;line-height:1.12}
+.vfp-nvh .vfp-name:has(.is-long){flex-direction:column;align-items:flex-start;gap:10px}
+@media (max-width:599px){
+  .vfp .pf-name.is-long{font-size:36px}
+  .vfp .pf-name.is-long2{font-size:32px}
+  .vfp .pf-name.is-long3{font-size:26px}
+}
+@media (min-width:600px) and (max-width:1100px){.vfp-nvh .vfp-name{flex-direction:column;align-items:flex-start;gap:10px}}
+@media (min-width:600px){.vfp-nvh .vfp-name:has(.is-long){margin-bottom:8px}}
+@media (min-width:600px) and (max-width:1100px){.vfp-nvh .vfp-name{margin-bottom:8px}}
+/* barra de contato do celular: o nome fica em uma linha */
+@media (max-width:599px){.vfp .v4-bar__t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
