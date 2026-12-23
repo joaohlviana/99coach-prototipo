@@ -121,10 +121,10 @@ begin
   end if;
   -- compra direta sem pagamento nunca vira acompanhamento de graça, mesmo que o treinador deixe de receber pelo site
   d := pg_get_functiondef('public.activate_accepted_request(uuid)'::regprocedure);
-  if position('r.direct' in d) = 0 then
+  if position('r.direct and' in d) = 0 then
     a := 'select * into o from public.offers where id = r.offer_id;';
     if position(a in d) = 0 then raise exception 'ativação: trecho não encontrado'; end if;
-    d := replace(d, a, 'if r.direct then return jsonb_build_object(''outcome'', ''pagamento_necessario''); end if;
+    d := replace(d, a, 'if r.direct and not exists (select 1 from public.orders x where x.request_id = r.id and x.status = ''pago'') then return jsonb_build_object(''outcome'', ''pagamento_necessario''); end if;
   ' || a);
     execute d;
   end if;
