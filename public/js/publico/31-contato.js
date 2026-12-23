@@ -69,7 +69,6 @@
       var done = S.done || null, vai = function () { window.scrollTo(0, 0); GO('@perfil', { id: slug }); }, mini = of ? PASSOS.mini(t, of.title, valor(ofV) + ' · com ' + nome) : PASSOS.mini(t, nome, t ? [t.spec, t.city || 'Atende online'].filter(Boolean).join(' · ') : '');
       var base = { passo: true, temVolta: true, first: p1, backL: 'Voltar', back: vai, err: S.err || '', hasErr: !!S.err };
       var pe = function (b, go, extra) { return Object.assign({ on: true, b: b, go: go, seta: !S.busy, cls: 'btn btn--brand btn--lg btn--block' }, extra || {}); };
-      var adulto = { adultOn: String(!!d.adult), adultCls: 'check' + (d.adult ? ' is-on' : ''), toggleAdult: function () { S.mostrouAdulto = true; guarda({ adult: !d.adult }); set({ err: '' }); } };
       var comprar = of && x && x.recebe && of.priceCents != null ? function () { try { localStorage.setItem('c99.compra.' + slug, JSON.stringify({ offer: of.id })); } catch (_) {} window.scrollTo(0, 0); GO('@publico', { s: 'comprar', id: slug }); } : null;
 
       if (done) {
@@ -82,19 +81,18 @@
       if (S.etapa === 'conta' && !logged) {
         var c = PASSOS.conta({ S: S, set: set, d: d, guarda: guarda, sub: 'É por ela que chega a resposta de ' + p1 + '.', volta: '#publico-contato-' + slug, antes: function () { guarda({ send: true, cid: d.cid || nid() }); }, confirmar: 'Enviar mensagem', pronto: function () { S.criou = true; S.auto = true; mandar(); } });
         base.back = function () { if (c.cod) return c.trocar(); window.scrollTo(0, 0); set({ etapa: '', err: '' }); };
-        return Object.assign(base, adulto, { h1: c.titulo, hasP: !!c.sub, p: c.sub, conta: c.dados, cod: c.cod, c: c, adulto: c.dados, resumo: c.cod, resumoT: corpo(), pe: pe(c.botao, c.go) });
+        return Object.assign(base, { h1: c.titulo, hasP: !!c.sub, p: c.sub, conta: c.dados, cod: c.cod, c: c, resumo: c.cod, resumoT: corpo(), pe: pe(c.botao, c.go) });
       }
-      var perguntaIdade = logged && (!S.adulto && !d.adult || !!S.mostrouAdulto);
       var continuar = function () {
         if (S.busy) return;
         if (!corpo()) return set({ err: 'Escreva sua mensagem ou marque uma opção acima.' });
-        if (logged) { if (!S.adulto && !d.adult) return set({ err: 'Confirme que você tem 18 anos ou mais.' }); return mandar(); }
+        if (logged) return mandar();
         window.scrollTo(0, 0); set({ etapa: 'conta', sub: '', err: '' });
       };
-      return Object.assign(base, adulto, { h1: 'Fale com ' + p1, mini: mini, tiraOf: !!of, ofX: function () { muda({ offer: '' }); },
+      return Object.assign(base, { h1: 'Fale com ' + p1, mini: mini, tiraOf: !!of, ofX: function () { muda({ offer: '' }); },
         ja: !!S.ja, jaGo: function () { GO('CONT03', { id: S.ja.id }); }, noCard: true, grupos: grupos, hasGrupos: true,
         msg: true, msgV: d.msg || '', setMsg: function (e) { muda({ msg: U.val(e) }); }, msgL: of ? 'Sua dúvida' : 'Sua mensagem', ph: of ? 'Ex.: treino à noite, tenho halteres em casa.' : 'Ex.: quero voltar a treinar, tenho 1 hora por dia.',
-        adulto: perguntaIdade, pe: pe(S.busy ? 'Enviando…' : logged ? 'Enviar mensagem' : 'Continuar', continuar) });
+        idade: logged && !S.adulto, pe: pe(S.busy ? 'Enviando…' : logged ? 'Enviar mensagem' : 'Continuar', continuar) });
     }
   });
 

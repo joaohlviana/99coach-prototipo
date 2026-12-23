@@ -37,7 +37,6 @@
       }
       var mes = of.unit === 'mes', et = d.etapa || 'plano';
       if (et === 'conta' && logged) et = 'pagar'; if (et === 'pagar' && !logged) et = 'conta';
-      if (logged) P.adulto(S, set);
       var L = logged && !S.criou ? ['Plano', 'Pagamento'] : ['Plano', 'Conta', 'Pagamento'], ir = function (e) { guarda({ etapa: e }); set({ err: '', sub: '' }); window.scrollTo(0, 0); };
       var itens = (Array.isArray(of.highlights) && of.highlights.length ? of.highlights : String(of.includes || '').split(/\n+/)).map(function (v) { return String(v).trim(); }).filter(Boolean).slice(0, 8);
       base.steps = P.etapas(L, et === 'plano' ? 'Plano' : et === 'conta' ? 'Conta' : 'Pagamento'); base.hasSteps = true;
@@ -51,7 +50,7 @@
       if (et === 'conta') {
         var c = P.conta({ S: S, set: set, d: d, guarda: guarda, sub: 'É por ela que você fala com ' + p1 + ' e recebe seu treino.', volta: '#publico-comprar-' + slug, antes: function () { guarda({ etapa: 'pagar' }); }, confirmar: 'Confirmar', pronto: function () { S.criou = true; ir('pagar'); } });
         base.back = function () { if (c.cod) return c.trocar(); ir('plano'); };
-        return Object.assign(base, { h1: c.titulo, hasP: !!c.sub, p: c.sub, conta: c.dados, cod: c.cod, c: c, adulto: c.dados, adultOn: String(!!d.adult), adultCls: 'check' + (d.adult ? ' is-on' : ''), toggleAdult: function () { guarda({ adult: !d.adult }); set({ err: '' }); }, pe: pe(c.botao, c.go) });
+        return Object.assign(base, { h1: c.titulo, hasP: !!c.sub, p: c.sub, conta: c.dados, cod: c.cod, c: c, pe: pe(c.botao, c.go) });
       }
 
       // ---------- pagamento ----------
@@ -63,7 +62,7 @@
           C.syncRoles(); depois(v);
         });
       };
-      var pronto = function () { if (S.busy) return false; if (!S.adulto && !d.adult) { set({ err: 'Confirme que você tem 18 anos ou mais.' }); return false; } return true; };
+      var pronto = function () { return !S.busy; };
       var pagar = function () {
         if (!pronto()) return;
         pedido(function (v) {
@@ -86,7 +85,6 @@
         cpAbre: function () { set({ cpAberto: true, err: '' }); }, cpCode: S.cpCode || '', cpSet: function (e) { set({ cpCode: String(U.val(e)).toUpperCase().slice(0, 40), err: '' }); }, cpUsa: cupom,
         hoje: real(total, 1), mes: mes, depois: 'Depois, ' + real(total, 1) + ' por mês até você cancelar.',
         meioT: mes ? 'Cartão de crédito' : 'Cartão ou outro meio disponível', meioX: 'Você paga na página segura do Stripe',
-        adulto: !S.adulto && !d.adult || !!S.mostrouAdulto, adultOn: String(!!d.adult), adultCls: 'check' + (d.adult ? ' is-on' : ''), toggleAdult: function () { S.mostrouAdulto = true; guarda({ adult: !d.adult }); set({ err: '' }); },
         pe: pe(S.busy ? 'Aguarde…' : 'Pagar ' + real(total, 1), pagar) });
     }
   });

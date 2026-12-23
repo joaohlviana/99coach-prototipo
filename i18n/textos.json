@@ -7834,5 +7834,17 @@
  "Escreva sua mensagem ou marque uma opção acima.": {
   "en": "Write your message or pick an option above.",
   "es": "Escribe tu mensaje o marca una opción arriba."
+ },
+ "Ao continuar, você confirma que tem 18 anos ou mais e aceita os": {
+  "en": "By continuing, you confirm you are 18 or older and accept the",
+  "es": "Al continuar, confirmas que tienes 18 años o más y aceptas los"
+ },
+ "Ao pagar, você confirma que tem 18 anos ou mais e aceita os": {
+  "en": "By paying, you confirm you are 18 or older and accept the",
+  "es": "Al pagar, confirmas que tienes 18 años o más y aceptas los"
+ },
+ "Ao enviar, você confirma que tem 18 anos ou mais.": {
+  "en": "By sending, you confirm you are 18 or older.",
+  "es": "Al enviar, confirmas que tienes 18 años o más."
  }
 }

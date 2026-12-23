@@ -49,12 +49,12 @@ await perfil(a, 'jb-teste'); t = await txt(a); ok('A1 perfil: comprar é o princ
 await a.locator('article', { hasText: 'Consultoria online' }).locator('button', { hasText: 'Comprar plano' }).click();
 ok('A2 etapa do plano', await ve(a, /Plano Conta Pagamento.*Confira seu plano.*Renova todo mês.*7 dias para desistir.*R\$ 180/i)); await foto(a, '2-plano');
 ok('A2b uma barra só no celular', await a.evaluate(() => { const e = document.querySelector('.onb-tabbar'); return !e || getComputedStyle(e).display === 'none'; }));
-await bt(a, /^Continuar$/); ok('A3 etapa da conta', await ve(a, /Crie sua conta/i)); await foto(a, '3-conta');
-await a.fill('#ct-nm', 'Ana Souza'); await a.fill('#ct-em', 'ana@exemplo.com'); await bt(a, 'Tenho 18 anos'); await bt(a, /^Continuar$/); await ve(a, /Confirme seu e-mail/i); await foto(a, '4-codigo');
+await bt(a, /^Continuar$/); ok('A3 etapa da conta', await ve(a, /Crie sua conta/i)); ok('A3b idade no texto, sem caixinha', /você confirma que tem 18 anos ou mais e aceita os Termos/.test(await txt(a)) && !(await a.locator('#app [role=checkbox]').count())); await foto(a, '3-conta');
+await a.fill('#ct-nm', 'Ana Souza'); await a.fill('#ct-em', 'ana@exemplo.com'); await bt(a, /^Continuar$/); await ve(a, /Confirme seu e-mail/i); await foto(a, '4-codigo');
 await a.fill('#ct-cod', '000000'); await bt(a, 'Confirmar'); ok('A4 código errado não passa', await ve(a, /incorreto ou vencido/));
 await a.fill('#ct-cod', '123456'); await bt(a, 'Confirmar'); ok('A5 revisão com o valor de hoje e o de depois', await ve(a, /Revise e pague.*Hoje R\$ 180,00 Depois, R\$ 180,00 por mês/i)); await foto(a, '5-pagar');
 ok('A6 nada é criado antes de tocar em pagar', !srv.log.some((l) => /^buy/.test(l)));
-await bt(a, 'Pagar R$'); await a.waitForURL(/checkout\.stripe\.com/); ok('A7 vai para o Stripe com o pedido certo', srv.log.includes('buy OF1') && srv.log.some((l) => /pagamentos.*INT1/.test(l)) && srv.log.includes('checkout RQ1'), srv.log);
+await bt(a, 'Pagar R$'); await a.waitForURL(/checkout\.stripe\.com/); ok('A7b idade fica registrada', srv.adult.al === true); ok('A7 vai para o Stripe com o pedido certo', srv.log.includes('buy OF1') && srv.log.some((l) => /pagamentos.*INT1/.test(l)) && srv.log.includes('checkout RQ1'), srv.log);
 srv.leituras = 0; srv.compra = () => srv.leituras < 2 ? pago({ status: 'aguardando_pagamento' })() : pago()();
 await volta(a, '#publico-comprado-ORD1'); ok('A8 espera a confirmação', await ve(a, /Confirmando seu pagamento/i));
 ok('A9 confirma e pergunta', await ve(a, /Plano comprado.*Seu objetivo.*Onde vai treinar/i, 9000)); await foto(a, '6-pronto');

@@ -10,7 +10,7 @@ window.PASSOS = (function () {
       return L.map(function (t, k) { return { t: t, cls: 'ps__i' + (k < i ? ' is-ok' : k === i ? ' is-on' : ''), cur: k === i ? 'step' : 'false', ok: k < i }; });
     },
     mini: function (t, titulo, sub) { return { on: true, ini: t ? t.ini : '', photo: (t && (t.mini || t.photo)) || '', hasPhoto: !!(t && t.photo), noPhoto: !(t && t.photo), t: titulo, s: sub }; },
-    // já confirmou 18 anos nesta conta? Sem resposta do banco, a pergunta aparece
+    // a idade é declarada no texto junto dos Termos (sem caixinha). Conta que ainda não declarou vê a frase antes de enviar
     adulto: function (S, set) {
       var C = window.CONTA; if (S.adPediu || !C || !C.session()) return; S.adPediu = true;
       C.db('GET', 'profiles?select=adult_confirmed_at&id=eq.' + encodeURIComponent((C.user() || {}).id || '')).then(function (r) { if (r.ok && r.data && r.data[0] && r.data[0].adult_confirmed_at) set({ adulto: true }); });
@@ -22,7 +22,6 @@ window.PASSOS = (function () {
         if (S.busy) return; var em = String(d.email || '').trim();
         if (!String(d.name || '').trim()) return set({ err: 'Escreva seu nome.' });
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return set({ err: 'Confira o e-mail.' });
-        if (!d.adult) return set({ err: 'Confirme que você tem 18 anos ou mais.' });
         set({ busy: true, err: '' });
         C.sendCode(em, String(d.name).trim()).then(function (r) {
           if (!r.ok) return set({ busy: false, err: r.offline ? 'Sem conexão. Tente de novo.' : (r.status === 429 ? 'Aguarde um minuto para pedir outro código.' : 'Não foi possível enviar o código. Confira o e-mail.') });
@@ -41,7 +40,7 @@ window.PASSOS = (function () {
       };
       return {
         titulo: cod ? 'Confirme seu e-mail' : 'Crie sua conta', sub: cod ? '' : o.sub, dados: !cod, cod: cod,
-        google: function () { if (!d.adult) return set({ err: 'Confirme que você tem 18 anos ou mais.' }); o.antes(); entrar(o.volta); C.oauth('google', { flow: 'aluno', role: 'aluno' }); },
+        google: function () { o.antes(); entrar(o.volta); C.oauth('google', { flow: 'aluno', role: 'aluno' }); },
         login: function () { o.antes(); entrar(o.volta); GO('@onboarding', { flow: 'entrar' }); },
         nm: d.name || '', setNm: function (e) { guarda({ name: U.val(e) }); set({ err: '' }); }, em: d.email || '', setEm: function (e) { guarda({ email: U.val(e) }); set({ err: '' }); },
         code: S.code || '', setCode: function (e) { set({ code: String(U.val(e)).replace(/\D/g, '').slice(0, 6), err: '' }); }, trocar: function () { set({ sub: '', err: '' }); }, outro: pedir,
