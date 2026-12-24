@@ -44,7 +44,7 @@ class Component extends DCLogic {
     const langs = on(st.langs).map((x) => ({ pt: 'português', en: 'inglês', es: 'espanhol' })[x]).join(' e ');
     const of = {}, offers = [], progs = [];
     (st.services || []).forEach((s, i) => {
-      const id = 'd' + i, cons = s.kind === 'consulta', unit = s.kind === 'recorrente' ? '/ mês' : (s.kind === 'avulsa' ? '/ sessão' : ''), price = cons ? '' : 'R$ ' + s.price;
+      const id = 'd' + i, cons = s.kind === 'consulta', unit = s.kind === 'recorrente' ? '/ mês' : (s.kind === 'avulsa' ? '/ sessão' : ''), price = cons ? '' : 'R$ ' + s.price, cheio = price + (/,/.test(price) ? '' : ',00');
       const flow = cons ? 'consulta' : (s.acc === 'aceite' ? 'pedido' : 'contratar');
       const cycle = s.kind === 'recorrente' ? 'Mensal · cancela quando quiser' : (cons ? 'Combinado' : 'Por sessão');
       offers.push(id);
@@ -52,7 +52,7 @@ class Component extends DCLogic {
         meta: (s.fmt === 'online' ? 'Online' : 'Presencial') + ' · ' + cycle + (flow === 'pedido' ? ' · sujeito a aceite de ' + first : ''), price: price, unit: cons ? '' : unit, unitNone: cons ? 'Sob consulta' : undefined,
         label: cons ? 'Sob consulta' : price + ' ' + unit, flow: flow,
         cta: flow === 'pedido' ? 'Solicitar ' + s.title.toLowerCase() : (flow === 'contratar' ? 'Contratar ' + s.title.toLowerCase() : 'Consultar condições'), short: flow === 'pedido' ? 'Solicitar' : (flow === 'contratar' ? 'Contratar' : 'Consultar'),
-        total: flow === 'pedido' ? 'R$ 0,00 hoje' : (cons ? '' : price + ',00'), next: s.kind === 'recorrente' ? price + ',00 por mês' + (flow === 'pedido' ? ', só depois do aceite' : '') : 'Não renova',
+        total: flow === 'pedido' ? 'R$ 0,00 hoje' : (cons ? '' : cheio), next: s.kind === 'recorrente' ? cheio + ' por mês' + (flow === 'pedido' ? ', só depois do aceite' : '') : 'Não renova',
         cycle: cycle, access: s.kind === 'recorrente' ? 'Enquanto a assinatura estiver ativa' : 'Use em até 30 dias',
         list: [s.inc, s.fmt === 'online' ? 'Online, com treino no app' : 'Presencial em ' + (st.city || '').split(',')[0], cycle],
         fine: flow === 'pedido' ? 'Pedido não é vínculo: nada é cobrado até ' + first + ' aceitar.' : (cons ? 'Mensagem não é contratação.' : 'Você revisa o total antes de pagar. Pix ou cartão.') };
@@ -254,7 +254,7 @@ class Component extends DCLogic {
     };
 
     const ap = {
-      pitch: st.pitch, pitchN: String((st.pitch || '').length), setPitch: (ev) => set({ pitch: val(ev).slice(0, 400) }),
+      pitch: st.pitch, pitchN: String((st.pitch || '').length), setPitch: (ev) => set({ pitch: val(ev).slice(0, 300) }),
       bio: st.bio, bioN: String((st.bio || '').length), setBio: (ev) => set({ bio: val(ev).slice(0, 800) }),
       since: st.since, setSince: (ev) => set({ since: val(ev).replace(/\D/g, '').slice(0, 4) })
     };
@@ -275,13 +275,13 @@ class Component extends DCLogic {
       formTitle: st.svcEdit === 'new' ? 'Novo serviço' : 'Editar serviço', d: dft,
       kinds: Object.keys(KIND).map((kk) => ({ title: KIND[kk][0], sub: KIND[kk][1], ic: 'ic ic--sm i-' + KIND[kk][3], on: String(dft.kind === kk), cls: 'ocard onb-choice' + (dft.kind === kk ? ' is-on' : ''), pick: () => set({ svcDraft: Object.assign({}, dft, { kind: kk }, kk === 'pacote' && !/pacote/i.test(dft.title || '') ? { title: 'Pacote de 8 aulas', inc: '8 aulas individuais de 60 minutos', price: '' } : {}) }) })),
       setTitle: (ev) => set({ svcDraft: Object.assign({}, dft, { title: val(ev) }) }), setInc: (ev) => set({ svcDraft: Object.assign({}, dft, { inc: val(ev) }) }),
-      setPrice: (ev) => set({ svcDraft: Object.assign({}, dft, { price: val(ev).replace(/[^\d,]/g, '').slice(0, 6) }) }),
+      setPrice: (ev) => set({ svcDraft: Object.assign({}, dft, { price: val(ev).replace(/[^\d.,]/g, '').slice(0, 10) }) }),
       fmts: [['presencial', 'Presencial'], ['online', 'Online']].map(([kk, l]) => ({ label: l, on: String(dft.fmt === kk), cls: 'opt' + (dft.fmt === kk ? ' is-on' : ''), pick: () => set({ svcDraft: Object.assign({}, dft, { fmt: kk }) }) })),
       hasPrice: dft.kind !== 'consulta', unit: dft.kind ? KIND[dft.kind][2] : '',
       accs: [['direta', 'Contratação direta', 'O aluno revisa o resumo e paga', 'card'], ['aceite', 'Sujeito ao seu aceite', 'O aluno pede; a cobrança só começa se você aceitar', 'clock']].map(([kk, t, s2, ic]) => ({ title: t, sub: s2, ic: 'ic ic--sm i-' + ic, on: String(dft.acc === kk), cls: 'ocard onb-choice' + (dft.acc === kk ? ' is-on' : ''), pick: () => set({ svcDraft: Object.assign({}, dft, { acc: kk }) }) })),
       preview: (dft.title || 'Serviço') + ' · ' + (dft.kind ? svcPrice(dft) : ''), previewSub: (dft.kind ? KIND[dft.kind][0] : '') + ' · ' + (dft.fmt === 'online' ? 'Online' : 'Presencial') + (dft.kind === 'consulta' ? ' · sem preço público' : (dft.acc === 'aceite' ? ' · sujeito a aceite' : ' · contratação direta')),
       err: !!st.svcErr,
-      save: () => { if (!(dft.title || '').trim() || (dft.kind !== 'consulta' && !(dft.price || '').trim())) return set({ svcErr: true }); const list = st.services.slice(); if (st.svcEdit === 'new') list.push(Object.assign({}, dft)); else list[st.svcEdit] = Object.assign({}, dft); saved({ services: list, svcEdit: null, svcDraft: null, svcErr: false }, 'Serviço salvo às ' + now() + '. Ainda não publicado.'); },
+      save: () => { if (!(dft.title || '').trim() || (dft.kind !== 'consulta' && !(window.CONTA ? window.CONTA.centavos(dft.price) : (dft.price || '').trim()))) return set({ svcErr: true }); const list = st.services.slice(); if (st.svcEdit === 'new') list.push(Object.assign({}, dft)); else list[st.svcEdit] = Object.assign({}, dft); saved({ services: list, svcEdit: null, svcDraft: null, svcErr: false }, 'Serviço salvo às ' + now() + '. Ainda não publicado.'); },
       cancel: () => set({ svcEdit: null, svcDraft: null, svcErr: false })
     };
 
@@ -289,7 +289,8 @@ class Component extends DCLogic {
     const pg = {
       empty: !st.programs.length, adding: !!st.pgAdding, canAdd: !st.pgAdding, d: pgd,
       items: st.programs.map((p2, i) => ({ title: p2.title, meta: p2.weeks + ' semanas · ' + p2.workouts + ' treinos · 12 meses de acesso', price: 'R$ ' + p2.price + ' · pagamento único', remove: () => set({ programs: st.programs.filter((_, j) => j !== i) }) })),
-      add: () => set({ pgAdding: true }), cancel: () => set({ pgAdding: false }),
+      // conta real: o curso é criado na tela de Programas, que grava no servidor (aqui ficava só neste aparelho e nunca ia à venda)
+      add: () => (REALP ? window.GO('PROGR') : set({ pgAdding: true })), cancel: () => set({ pgAdding: false }),
       setTitle: (ev) => set({ pgDraft: Object.assign({}, pgd, { title: val(ev) }) }), setWeeks: (ev) => set({ pgDraft: Object.assign({}, pgd, { weeks: val(ev).replace(/\D/g, '').slice(0, 2) }) }),
       setWorkouts: (ev) => set({ pgDraft: Object.assign({}, pgd, { workouts: val(ev).replace(/\D/g, '').slice(0, 3) }) }), setPrice: (ev) => set({ pgDraft: Object.assign({}, pgd, { price: val(ev).replace(/[^\d,]/g, '').slice(0, 6) }) }),
       save: () => { if (!(pgd.title || '').trim() || !pgd.price) return toast('Informe o nome e o preço do programa.'); saved({ programs: st.programs.concat([Object.assign({}, pgd)]), pgAdding: false }, 'Programa salvo em rascunho às ' + now() + '.'); }

@@ -175,6 +175,9 @@
   })();
   var CONTA = {
     // grava o perfil do treinador no servidor (mesmas tabelas e campos do site): trainers, trainer_sports e a oferta principal
+    // preço digitado ("90,50", "1.200", "1200,5") em centavos; vazio ou inválido vira null
+    centavos: function (v) { var t = String(v == null ? '' : v).trim().replace(/[^\d.,]/g, ''); if (/,/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); var n = Math.round(100 * Number(t)); return t && n > 0 && isFinite(n) ? n : null; },
+    precoTexto: function (c) { return c ? (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)) : ''; },
     saveTrainer: function (st) {
       if (!sess) return Promise.resolve({ ok: false, nosession: true });
       var uid = sess.user.id, city = (st.city || '').split(',')[0], mods = on(st.sports);
@@ -250,12 +253,13 @@
         }).then(function () {
           // todas as ofertas do cadastro (a primeira é a principal); as que saíram do cadastro são retiradas, não apagadas
           var SV = (st.services || []).filter(function (x) { return x && String(x.title || '').trim(); }).slice(0, 12);
-          if (!SV.length) return { ok: true };
+          // tirou todos os serviços: o que estava publicado sai do ar
+          if (!SV.length) return Array.isArray(st.services) ? db('PATCH', 'offers?trainer_id=eq.' + encodeURIComponent(tr.id) + '&status=eq.publicada', { status: 'retirada' }) : { ok: true };
           var rows = SV.map(function (s0, i) {
-            var mes = s0.kind === 'recorrente', price = Number(s0.price) > 0 && s0.kind !== 'consulta';
+            var mes = s0.kind === 'recorrente', price = s0.kind !== 'consulta' ? CONTA.centavos(s0.price) : null;
             return Object.assign({ trainer_id: tr.id, key: i === 0 ? 'principal' : 'oferta_' + (i + 1), title: String(s0.title).trim(), kind: mes ? 'Recorrente mensal' : (s0.kind === 'consulta' ? 'Sob consulta' : (s0.kind === 'pacote' ? 'Pacote' : 'Avulso')), includes: s0.inc || s0.title,
               format: s0.fmt === 'online' ? 'online' : 'presencial', headline: i === 0, status: 'publicada', sort: i },
-              price ? { flow: 'pedido', pricing_mode: mes ? 'recurring' : 'one_time', price_cents: Math.round(100 * Number(s0.price)), unit: mes ? 'mes' : (s0.kind === 'pacote' ? 'pagamento_unico' : 'sessao') } : { flow: 'consulta', pricing_mode: 'one_time', price_cents: null, unit: null });
+              price ? { flow: 'pedido', pricing_mode: mes ? 'recurring' : 'one_time', price_cents: price, unit: mes ? 'mes' : (s0.kind === 'pacote' ? 'pagamento_unico' : 'sessao') } : { flow: 'consulta', pricing_mode: 'one_time', price_cents: null, unit: null });
           });
           var keys = rows.map(function (x) { return x.key; });
           return db('POST', 'offers?on_conflict=trainer_id,key', rows, 'resolution=merge-duplicates').then(function (x) {
@@ -271,12 +275,15 @@
       var uid = sess.user.id, out = null;
       var BACK = {}; Object.keys(SPORT).forEach(function (k) { BACK[SPORT[k]] = k; });
       var REG_BACK = {}; Object.keys(REGIAO).forEach(function (k) { REG_BACK[REGIAO[k]] = k; });
-      return db('GET', 'trainers?select=id,slug,name,city_id,regions,formats,languages,specialty,cref,status,pitch,bio,education,experience,availability,availability_informed_on&user_id=eq.' + encodeURIComponent(uid)).then(function (r) {
+      return db('GET', 'trainers?select=id,slug,name,city_id,country,locality,photo_url,regions,formats,languages,specialty,cref,status,pitch,bio,education,experience,availability,availability_informed_on&user_id=eq.' + encodeURIComponent(uid)).then(function (r) {
         var t = r.ok && r.data && r.data[0]; if (!t) return null;
         keepSlug(t.slug);
         out = { name: t.name || '', cref: t.cref || '', pres: (t.formats || []).indexOf('presencial') >= 0, onl: (t.formats || []).indexOf('online') >= 0,
           regions: {}, langs: {}, sports: {}, published: t.status === 'publicado', dadosSaved: true, serverSlug: t.slug, pubSlug: t.status === 'publicado' ? t.slug : '',
           pitch: t.pitch || '', bio: t.bio || '', formacao: t.education || '', experiencia: t.experience || '', avail: t.availability === 'aceita' ? 'sim' : (t.availability === 'sem_vaga' ? 'nao' : (t.availability_informed_on ? 'nd' : '')), availOn: t.availability_informed_on || '' };
+        // fora do Brasil a cidade vem de locality; a foto já publicada volta como publicada (antes sumia do cadastro)
+        if (t.country && t.country !== 'BR') { out.pais = t.country; out.city = t.locality || ''; }
+        if (t.photo_url) { out.photoUrl = t.photo_url; out.photoOk = true; }
         (t.regions || []).forEach(function (x) { out.regions[REG_BACK[x] || x] = true; });
         (t.languages && t.languages.length ? t.languages : ['pt']).forEach(function (x) { out.langs[x] = true; });
         return Promise.all([
@@ -287,8 +294,8 @@
           var c = x[0].ok && x[0].data && x[0].data[0]; if (c) out.city = c.name + ', ' + c.uf;
           ((x[1].ok && x[1].data) || []).forEach(function (s) { out.sports[BACK[s.sport_slug] || s.sport_slug] = true; });
           var O = (x[2].ok && x[2].data) || [];
-          if (O.length) out.services = O.map(function (o) { return { kind: o.flow === 'consulta' ? 'consulta' : (o.pricing_mode === 'recurring' ? 'recorrente' : 'avulsa'), title: o.title, inc: o.includes || o.title,
-            fmt: o.format === 'online' ? 'online' : 'presencial', acc: o.flow === 'pedido' ? 'aceite' : 'direta', price: o.price_cents ? String(Math.round(o.price_cents / 100)) : '' }; });
+          if (O.length) out.services = O.map(function (o) { return { kind: o.flow === 'consulta' ? 'consulta' : (o.pricing_mode === 'recurring' ? 'recorrente' : (o.unit === 'pagamento_unico' ? 'pacote' : 'avulsa')), title: o.title, inc: o.includes || o.title,
+            fmt: o.format === 'online' ? 'online' : 'presencial', acc: o.flow === 'pedido' ? 'aceite' : 'direta', price: CONTA.precoTexto(o.price_cents) }; });
           return out;
         });
       });

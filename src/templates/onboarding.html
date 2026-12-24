@@ -326,7 +326,7 @@
         <!-- Apresentação -->
         <sc-if value="{{sx.is.apresentacao}}" hint-placeholder-val="{{ false }}">
           <section class="card onb-sec" aria-label="Apresentação">
-            <div class="field"><label class="field__label" for="ca-pitch">Como você trabalha</label><div class="input input--area onb-area"><textarea id="ca-pitch" rows="4" onInput="{{ap.setPitch}}">{{ap.pitch}}</textarea><span class="cnt">{{ap.pitchN}}/400</span></div><span class="field__help">Duas ou três frases: a quem atende, como é o acompanhamento e o que oferece. Aparece no topo do perfil.</span></div>
+            <div class="field"><label class="field__label" for="ca-pitch">Como você trabalha</label><div class="input input--area onb-area"><textarea id="ca-pitch" rows="4" onInput="{{ap.setPitch}}">{{ap.pitch}}</textarea><span class="cnt">{{ap.pitchN}}/300</span></div><span class="field__help">Duas ou três frases: a quem atende, como é o acompanhamento e o que oferece. Aparece no topo do perfil.</span></div>
             <div class="field"><label class="field__label" for="ca-bio">Sobre você (opcional)</label><div class="input input--area onb-area"><textarea id="ca-bio" rows="4" onInput="{{ap.setBio}}">{{ap.bio}}</textarea><span class="cnt">{{ap.bioN}}/800</span></div><span class="field__help">Experiência, metodologia e limites do seu trabalho. Fica em “Ler mais”.</span></div>
             <div class="field onb-narrow"><label class="field__label" for="ca-since">Treina alunos desde</label><div class="input"><input id="ca-since" type="text" inputmode="numeric" maxlength="4" value="{{ap.since}}" onInput="{{ap.setSince}}"></div><span class="field__help">Aparece como “declarado pelo treinador”.</span></div>
           </section>
