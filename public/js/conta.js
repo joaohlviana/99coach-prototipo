@@ -195,6 +195,7 @@
         g.forEach(function (f) { out[f] = srv[f]; });
         if (k === 'photoUrl') { out.photoOk = !!srv.photoUrl; out.photoRemoved = false; } if (k === 'avail') out.availOn = srv.availOn;
       });
+      if (srv && srv.availOn && !st.availOn && srv.avail === st.avail) out.availOn = srv.availOn;
       return out;
     },
     baseTreinador: function (srv) {
@@ -202,11 +203,23 @@
       if (srv) { try { LS.setItem(K, JSON.stringify({ uid: uid, d: srv })); } catch (_) {} return srv; }
       try { var v = JSON.parse(LS.getItem(K) || 'null'); return v && v.uid === uid ? v.d : null; } catch (_) { return null; }
     },
+    // grava no cadastro guardado neste aparelho o que veio do servidor (a tela pode ter sido trocada enquanto a resposta vinha)
+    guardarNovos: function (de, novos) {
+      var g = window.STORE && window.STORE.loadOnb('treinador'); if (!g || !novos) return; var mudou = false;
+      Object.keys(novos).forEach(function (k) { if (!de || JSON.stringify(g[k]) === JSON.stringify(de[k])) { g[k] = novos[k]; mudou = true; } });
+      if (mudou) window.STORE.saveOnb(g);
+    },
     // ao abrir o cadastro: traz do servidor o que mudou desde a última vez. Devolve { novos, srv }
+    // duas telas abertas em seguida usam a mesma leitura e a mesma base: nenhuma fica com o dado antigo
     atualizarTreinador: function (st) {
-      return CONTA.loadTrainer().then(function (srv) {
-        if (!srv) return null; var novos = CONTA.juntar(st, srv, CONTA.baseTreinador() || st); CONTA.baseTreinador(srv); return { novos: novos, srv: srv };
-      }).catch(function () { return null; });
+      var P = CONTA._leitura;
+      if (!P) {
+        P = CONTA._leitura = CONTA.loadTrainer().then(function (srv) {
+          CONTA._leitura = null; if (!srv) return null; var base = CONTA.baseTreinador(), g = window.STORE && window.STORE.loadOnb('treinador');
+          if (g) CONTA.guardarNovos(null, CONTA.juntar(g, srv, base || g)); CONTA.baseTreinador(srv); return { srv: srv, base: base };
+        }).catch(function () { CONTA._leitura = null; return null; });
+      }
+      return P.then(function (r) { return r && { novos: CONTA.juntar(st, r.srv, r.base || st), srv: r.srv }; });
     },
     // uma gravação de cada vez; antes de gravar, junta com o que está no servidor
     saveTrainer: function (st) {
@@ -217,7 +230,7 @@
           var novos = srv ? CONTA.juntar(st, srv, base) : {};
           return CONTA.gravarTreinador(Object.assign({}, st, novos)).then(function (r) {
             if (!r || !r.ok) return r;
-            r.novos = novos; return CONTA.loadTrainer().then(function (d) { if (d) CONTA.baseTreinador(d); return r; }, function () { return r; });
+            r.novos = novos; CONTA.guardarNovos(st, novos); return CONTA.loadTrainer().then(function (d) { if (d) CONTA.baseTreinador(d); return r; }, function () { return r; });
           });
         });
       };
@@ -236,7 +249,7 @@
       // apresentação e disponibilidade para novos alunos (com a data em que foi informada); só vai o que a pessoa preencheu
       if (st.pitch != null) row.pitch = String(st.pitch || '').trim().slice(0, 300) || null;
       if (st.bio != null) row.bio = String(st.bio || '').trim().slice(0, 4000) || null;
-      if (st.avail) { row.availability = st.avail === 'sim' ? 'aceita' : (st.avail === 'nao' ? 'sem_vaga' : 'desconhecida'); row.availability_informed_on = new Date().toISOString().slice(0, 10); }
+      if (st.avail) { row.availability = st.avail === 'sim' ? 'aceita' : (st.avail === 'nao' ? 'sem_vaga' : 'desconhecida'); row.availability_informed_on = /^\d{4}-\d\d-\d\d$/.test(st.availOn || '') ? st.availOn : new Date().toISOString().slice(0, 10); }
       // foto: só vai ao servidor com a autorização marcada; a imagem é reduzida (até 800 px, JPEG) antes de subir
       var photoP = Promise.resolve();
       if (st.photoRemoved && !st.photoUrl) row.photo_url = null;

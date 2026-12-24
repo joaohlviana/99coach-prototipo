@@ -328,7 +328,6 @@
           <section class="card onb-sec" aria-label="Apresentação">
             <div class="field"><label class="field__label" for="ca-pitch">Como você trabalha</label><div class="input input--area onb-area"><textarea id="ca-pitch" rows="4" onInput="{{ap.setPitch}}">{{ap.pitch}}</textarea><span class="cnt">{{ap.pitchN}}/300</span></div><span class="field__help">Duas ou três frases: a quem atende, como é o acompanhamento e o que oferece. Aparece no topo do perfil.</span></div>
             <div class="field"><label class="field__label" for="ca-bio">Sobre você (opcional)</label><div class="input input--area onb-area"><textarea id="ca-bio" rows="4" onInput="{{ap.setBio}}">{{ap.bio}}</textarea><span class="cnt">{{ap.bioN}}/800</span></div><span class="field__help">Experiência, metodologia e limites do seu trabalho. Fica em “Ler mais”.</span></div>
-            <div class="field onb-narrow"><label class="field__label" for="ca-since">Treina alunos desde</label><div class="input"><input id="ca-since" type="text" inputmode="numeric" maxlength="4" value="{{ap.since}}" onInput="{{ap.setSince}}"></div><span class="field__help">Aparece como “declarado pelo treinador”.</span></div>
           </section>
         </sc-if>
 
@@ -337,10 +336,9 @@
           <section class="card onb-sec" aria-label="Onde e como atende">
             <sc-if value="{{at.pres}}" hint-placeholder-val="{{ true }}">
               <div class="field"><span class="field__label" id="ct-lreg">Regiões de {{at.city}}</span><div class="onb-chips" role="group" aria-labelledby="ct-lreg"><sc-for list="{{at.regions}}" as="o" hint-placeholder-count="6"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div><span class="field__help">O endereço exato nunca aparece. Mostramos só as regiões.</span></div>
-              <div class="field"><span class="field__label" id="ct-lloc">Onde acontecem as sessões</span><div class="onb-chips" role="group" aria-labelledby="ct-lloc"><sc-for list="{{at.places}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
             </sc-if>
             <sc-if value="{{at.onl}}" hint-placeholder-val="{{ true }}">
-              <div class="field"><span class="field__label" id="ct-lon">Atendimento online</span><div class="onb-chips" role="group" aria-labelledby="ct-lon"><sc-for list="{{at.scopes}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div><span class="field__help">Vendas pela 99Coach são no Brasil, em reais, nesta versão.</span></div>
+              <p class="field__help">No online, você atende alunos de qualquer lugar. Vendas pela 99Coach são em reais.</p>
             </sc-if>
             <sc-if value="{{at.none}}" hint-placeholder-val="{{ false }}"><div class="alert alert--warn"><i class="ic ic--sm i-alert" aria-hidden="true"></i><div><b>Escolha presencial, online ou os dois</b>Volte em Básico para marcar o formato.</div></div></sc-if>
           </section>
@@ -351,7 +349,7 @@
           <sc-if value="{{sv.listing}}" hint-placeholder-val="{{ true }}">
             <section class="card onb-sec" aria-label="Serviços">
               <sc-if value="{{sv.empty}}" hint-placeholder-val="{{ false }}"><div class="state onb-state"><span class="state__ic onb-ok" aria-hidden="true"><i class="ic i-tag"></i></span><b>Nenhum serviço ainda</b><span>Sem serviço, o perfil mostra “Enviar mensagem” no lugar do preço.</span></div></sc-if>
-              <ul class="onb-svcs"><sc-for list="{{sv.items}}" as="s" hint-placeholder-count="2"><li class="onb-svc"><span class="onb-lrow__ic" aria-hidden="true"><i class="{{s.ic}}"></i></span><div class="onb-svc__t"><b>{{s.title}}</b><span>{{s.meta}}</span><span class="{{s.accCls}}">{{s.acc}}</span></div><b class="onb-svc__p">{{s.price}}</b><div class="onb-svc__a"><button type="button" class="btn btn--ghost btn--sm" onClick="{{s.edit}}">Editar</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{s.remove}}" aria-label="Remover {{s.title}}">Remover</button></div></li></sc-for></ul>
+              <ul class="onb-svcs"><sc-for list="{{sv.items}}" as="s" hint-placeholder-count="2"><li class="onb-svc"><span class="onb-lrow__ic" aria-hidden="true"><i class="{{s.ic}}"></i></span><div class="onb-svc__t"><b>{{s.title}}</b><span>{{s.meta}}</span><sc-if value="{{s.acc}}" hint-placeholder-val="{{ false }}"><span class="badge badge--plain">{{s.acc}}</span></sc-if></div><b class="onb-svc__p">{{s.price}}</b><div class="onb-svc__a"><button type="button" class="btn btn--ghost btn--sm" onClick="{{s.edit}}">Editar</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{s.remove}}" aria-label="Remover {{s.title}}">Remover</button></div></li></sc-for></ul>
               <button type="button" class="btn btn--outline" onClick="{{sv.add}}"><i class="ic ic--xs i-plus" aria-hidden="true"></i>Adicionar serviço</button>
             </section>
           </sc-if>
@@ -364,7 +362,6 @@
               <div class="field"><span class="field__label" id="cs-lf">Formato</span><div class="onb-chips" role="group" aria-labelledby="cs-lf"><sc-for list="{{sv.fmts}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
               <sc-if value="{{sv.hasPrice}}" hint-placeholder-val="{{ true }}">
                 <div class="field onb-narrow"><label class="field__label" for="cs-p">Preço</label><div class="input"><span class="fix">R$</span><input id="cs-p" type="text" inputmode="decimal" value="{{sv.d.price}}" onInput="{{sv.setPrice}}"><span class="fix">{{sv.unit}}</span></div></div>
-                <div class="field"><span class="field__label" id="cs-la">Como o aluno contrata</span><div class="onb-choices" role="radiogroup" aria-labelledby="cs-la"><sc-for list="{{sv.accs}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><i class="{{o.ic}}" aria-hidden="true"></i><b>{{o.title}}</b><span>{{o.sub}}</span></button></sc-for></div></div>
               </sc-if>
               <div class="onb-how"><span class="label">Como aparece no perfil</span><b>{{sv.preview}}</b><span class="v4-sub">{{sv.previewSub}}</span></div>
               <sc-if value="{{sv.err}}" hint-placeholder-val="{{ false }}"><span class="field__err" role="alert">Informe o nome e o preço do serviço.</span></sc-if>
@@ -398,13 +395,6 @@
             <h2 class="onb-h2">Você aceita novos alunos?</h2>
             <div class="onb-choices" role="radiogroup" aria-label="Vagas"><sc-for list="{{av.opts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><i class="{{o.ic}}" aria-hidden="true"></i><b>{{o.title}}</b><span>{{o.sub}}</span></button></sc-for></div>
             <p class="field__help">{{av.note}}</p>
-          </section>
-          <section class="card onb-sec" aria-label="Horários">
-            <div class="onb-sec__h"><div><h2 class="onb-h2">Mostrar horários livres</h2><p class="v4-sub">Opcional. Horário exibido não é reserva: o aluno confirma no pagamento.</p></div><button type="button" class="{{av.swCls}}" role="switch" aria-checked="{{av.swOn}}" aria-label="Mostrar horários livres" onClick="{{av.toggle}}"></button></div>
-            <sc-if value="{{av.agenda}}" hint-placeholder-val="{{ false }}">
-              <div class="field"><span class="field__label" id="cv-ld">Dias</span><div class="onb-chips" role="group" aria-labelledby="cv-ld"><sc-for list="{{av.days}}" as="o" hint-placeholder-count="6"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
-              <div class="field"><span class="field__label" id="cv-lp">Períodos</span><div class="onb-chips" role="group" aria-labelledby="cv-lp"><sc-for list="{{av.periods}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div><span class="field__help">Horário de Brasília (UTC−3).</span></div>
-            </sc-if>
           </section>
         </sc-if>
 

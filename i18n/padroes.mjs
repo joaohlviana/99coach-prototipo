@@ -170,6 +170,7 @@ export default [
   ['(R\\$ [\\d.,]+) / mês · com (.+)', '$1 / month · with $2', '$1 / mes · con $2'],
   ['(R\\$ [\\d.,]+) / sessão · com (.+)', '$1 / session · with $2', '$1 / sesión · con $2'],
   ['(R\\$ [\\d.,]+) · com (.+)', '$1 · with $2', '$1 · con $2'],
+  ['Informado em (\\d\\d/\\d\\d)\\. Atualize quando mudar: a data aparece junto\\.', 'Provided on $1. Update it when it changes: the date shows with it.', 'Informado el $1. Actualízalo cuando cambie: la fecha aparece junto.'],
   ['Quero este: (.+)', 'I want this one: $1', 'Quiero este: $1'],
   ['(\\S+) entrou em contato', '$1 got in touch', '$1 te contactó'],
   ['(\\S+) enviou uma proposta', '$1 sent you an offer', '$1 te envió una propuesta'],

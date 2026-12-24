@@ -36,7 +36,6 @@ class Component extends DCLogic {
   static draft(st) {
     const SP = { crossfit: 'CrossFit', funcional: 'Funcional', lpo: 'LPO', corrida: 'Corrida', musculacao: 'Musculação', pilates: 'Pilates', yoga: 'Yoga', lutas: 'Lutas', natacao: 'Natação', ciclismo: 'Ciclismo', mobilidade: 'Mobilidade', calistenia: 'Calistenia', hiit: 'HIIT', danca: 'Dança', tenis: 'Tênis', beach: 'Beach tennis', escalada: 'Escalada', futebol: 'Futebol', volei: 'Vôlei', basquete: 'Basquete' };
     const REG = { centro: 'Centro', zonasul: 'Zona Sul', zonanorte: 'Zona Norte', zonaleste: 'Zona Leste', zonaoeste: 'Zona Oeste', gleba: 'Gleba Palhano' };
-    const PLC = { box: 'box ou academia parceira', parque: 'parque ou ao ar livre', domicilio: 'na casa do aluno', estudio: 'estúdio próprio' };
     const on = (o) => Object.keys(o || {}).filter((x) => o[x]);
     const first = (st.name || '').split(' ')[0] || 'Treinador';
     const ini = (st.name || '').split(' ').filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -45,7 +44,7 @@ class Component extends DCLogic {
     const of = {}, offers = [], progs = [];
     (st.services || []).forEach((s, i) => {
       const id = 'd' + i, cons = s.kind === 'consulta', unit = s.kind === 'recorrente' ? '/ mês' : (s.kind === 'avulsa' ? '/ sessão' : ''), price = cons ? '' : 'R$ ' + s.price, cheio = price + (/,/.test(price) ? '' : ',00');
-      const flow = cons ? 'consulta' : (s.acc === 'aceite' ? 'pedido' : 'contratar');
+      const flow = cons ? 'consulta' : 'contratar';
       const cycle = s.kind === 'recorrente' ? 'Mensal · cancela quando quiser' : (cons ? 'Combinado' : 'Por sessão');
       offers.push(id);
       of[id] = { id: id, pk: s.inc, title: s.title, kind: { recorrente: 'Recorrente mensal', avulsa: 'Sessão avulsa', consulta: 'Sob consulta' }[s.kind], inc: s.inc,
@@ -67,10 +66,9 @@ class Component extends DCLogic {
     if (st.cref) creds.push(['CREF', st.cref, st.crefDoc ? 'Informado · comprovante em conferência' : 'Informado · ainda não verificado', 0]);
     if (st.formacao) creds.push(['Formação', st.formacao, 'Declarada pelo treinador', 0]);
     (st.certs || []).forEach((c) => creds.push(['Certificação', c, 'Declarada · não conferida', 0]));
-    if (st.since) creds.push(['Experiência', 'Treina alunos desde ' + st.since, 'Declarada pelo treinador', 0]);
     const where = [];
-    if (st.pres) where.push(['Presencial', (st.city || '') + (regions ? ' — ' + regions + ' (regiões informadas)' : '') + (on(st.places).length ? ' · ' + on(st.places).map((x) => PLC[x]).join(', ') : '')]);
-    if (st.onl) where.push(['Online', st.onlineScope === 'estado' ? 'Só no estado' + ((/,\s*([A-Z]{2})$/.exec(st.city || '') || [])[1] ? ' (' + /,\s*([A-Z]{2})$/.exec(st.city)[1] + ')' : '') + ', com treino no app da 99Coach' : 'Todo o Brasil, com treino no app da 99Coach']);
+    if (st.pres) where.push(['Presencial', (st.city || '') + (regions ? ' — ' + regions + ' (regiões informadas)' : '')]);
+    if (st.onl) where.push(['Online', 'Todo o Brasil, com treino no app da 99Coach']);
     where.push(['Idioma', langs ? langs.charAt(0).toUpperCase() + langs.slice(1) : 'Não informado']);
     const tr = { id: 'thiago', crumb: { sport: on(st.sports).map((x) => SP[x])[0] || '', slug: on(st.sports)[0] || '', city: st.pres ? (st.city || '') : '' }, name: st.name, first: first, photo: st.photoOk ? st.photoUrl : '', ini: ini, role: st.title || 'Treinador', city: st.city, formats: st.pres && st.onl ? 'Presencial e online' : (st.pres ? 'Presencial' : 'Online'), lang: 'Atende em ' + (langs || 'português'),
       avail: st.avail === 'sim' ? 'aceita' : (st.avail === 'nao' ? 'nao' : 'desconhecida'), availDate: document.documentElement.classList.contains('demo') ? '26/10' : new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), own: document.documentElement.classList.contains('demo') ? '26/10/2026' : '', ownNext: document.documentElement.classList.contains('demo') ? '10/2027' : '', cref: st.cref ? 'inf' : 'nao', crefNum: st.cref, avg: '', n: 0,
@@ -180,7 +178,6 @@ class Component extends DCLogic {
     const svcPrice = (s) => s.kind === 'consulta' ? 'Sob consulta' : 'R$ ' + (s.price || '—') + ' ' + KIND[s.kind][2];
     // o bairro Gleba Palhano só existe em Londrina: não é oferecido para outras cidades
     const REG = [['centro', 'Centro'], ['zonasul', 'Zona Sul'], ['zonanorte', 'Zona Norte'], ['zonaleste', 'Zona Leste'], ['zonaoeste', 'Zona Oeste'], ['gleba', 'Gleba Palhano']].filter((r) => r[0] !== 'gleba' || /^Londrina, PR$/.test(st.city || ''));
-    const PLC = [['box', 'Box ou academia parceira'], ['parque', 'Parque ou ao ar livre'], ['domicilio', 'Na casa do aluno'], ['estudio', 'Estúdio próprio']];
     const regTxt = REG.filter(([kk]) => st.regions[kk]).map(([, l]) => l).join(', ');
     const minOk = sportsOn.length > 0 && !!(st.city || '').trim() && (st.pres || st.onl);
 
@@ -188,10 +185,10 @@ class Component extends DCLogic {
       ['basico', 'Básico', 'Nome, modalidades, local e idioma', 'user'],
       ['foto', 'Foto de perfil', 'Opcional', 'camera'],
       ['apresentacao', 'Apresentação', 'Como você trabalha e sua experiência', 'edit'],
-      ['atendimento', 'Onde e como atende', 'Regiões, locais e online', 'pin'],
+      ['atendimento', 'Onde e como atende', 'Regiões e online', 'pin'],
       ['servicos', 'Serviços e preços', 'O que você vende, sempre com unidade', 'tag'],
       ['programas', 'Programas', 'Opcional · compra única', 'book'],
-      ['disponibilidade', 'Vagas e horários', 'Se aceita alunos e quando', 'calendar'],
+      ['disponibilidade', 'Vagas', 'Se aceita novos alunos', 'calendar'],
       ['credenciais', 'Credenciais', 'CREF, formação e certificações', 'shield'],
       ['instagram', 'Instagram', 'Opcional · confirma que o perfil é seu', 'instagram'],
       ['recebimentos', 'Receber pagamentos', 'Necessário para vender pela 99Coach', 'bank'],
@@ -234,7 +231,7 @@ class Component extends DCLogic {
         basico: 'O mínimo para aparecer na busca. Treinador só online não precisa informar endereço.',
         foto: 'Uma foto sua, de rosto, ajuda o aluno a reconhecer você.',
         apresentacao: 'O que o aluno lê antes de escolher. Sem promessas de resultado.',
-        atendimento: 'Onde você atende presencialmente e até onde vai o online.',
+        atendimento: 'As regiões onde você atende presencialmente.',
         servicos: 'Cada serviço diz o que entrega, o formato, o ciclo e o preço com unidade.',
         programas: 'Conteúdo pronto, de compra única, separado dos seus serviços.',
         disponibilidade: 'Diga se aceita novos alunos. Isso aparece com a data em que você informou.',
@@ -261,22 +258,19 @@ class Component extends DCLogic {
 
     const ap = {
       pitch: st.pitch, pitchN: String((st.pitch || '').length), setPitch: (ev) => set({ pitch: val(ev).slice(0, 300) }),
-      bio: st.bio, bioN: String((st.bio || '').length), setBio: (ev) => set({ bio: val(ev).slice(0, 800) }),
-      since: st.since, setSince: (ev) => set({ since: val(ev).replace(/\D/g, '').slice(0, 4) })
+      bio: st.bio, bioN: String((st.bio || '').length), setBio: (ev) => set({ bio: val(ev).slice(0, 800) })
     };
 
     const at = {
       pres: !!st.pres, onl: !!st.onl, none: !st.pres && !st.onl, city: cityShort || 'sua cidade',
-      regions: REG.map(([kk, l]) => ({ label: l, on: String(!!st.regions[kk]), cls: 'opt' + (st.regions[kk] ? ' is-on' : ''), pick: () => set({ regions: Object.assign({}, st.regions, { [kk]: !st.regions[kk] }) }) })),
-      places: PLC.map(([kk, l]) => ({ label: l, on: String(!!st.places[kk]), cls: 'opt' + (st.places[kk] ? ' is-on' : ''), pick: () => set({ places: Object.assign({}, st.places, { [kk]: !st.places[kk] }) }) })),
-      scopes: [['brasil', 'Todo o Brasil'], ['estado', 'Só no Paraná']].map(([kk, l]) => ({ label: l, on: String(st.onlineScope === kk), cls: 'opt' + (st.onlineScope === kk ? ' is-on' : ''), pick: () => set({ onlineScope: kk }) }))
+      regions: REG.map(([kk, l]) => ({ label: l, on: String(!!st.regions[kk]), cls: 'opt' + (st.regions[kk] ? ' is-on' : ''), pick: () => set({ regions: Object.assign({}, st.regions, { [kk]: !st.regions[kk] }) }) }))
     };
 
     // serviços: lista e editor
     const dft = st.svcDraft || {};
     const sv = {
       listing: st.svcEdit === null, editing: st.svcEdit !== null, empty: !st.services.length,
-      items: st.services.map((s, i) => ({ title: s.title, ic: 'ic ic--sm i-' + KIND[s.kind][3], meta: KIND[s.kind][0] + ' · ' + (s.fmt === 'online' ? 'Online' : 'Presencial'), price: svcPrice(s), acc: s.kind === 'consulta' ? 'Combinado por mensagem' : (s.acc === 'aceite' ? 'Sujeito ao seu aceite' : 'Contratação direta'), accCls: 'badge badge--plain ' + (s.acc === 'aceite' ? 'badge--info' : ''), edit: () => set({ svcEdit: i, svcDraft: Object.assign({}, s), svcErr: false }), remove: () => set({ services: st.services.filter((_, j) => j !== i), toast: s.title + ' removido. Salve para confirmar.' }) })),
+      items: st.services.map((s, i) => ({ title: s.title, ic: 'ic ic--sm i-' + KIND[s.kind][3], meta: KIND[s.kind][0] + ' · ' + (s.fmt === 'online' ? 'Online' : 'Presencial'), price: svcPrice(s), acc: s.kind === 'consulta' ? 'Combinado por mensagem' : '', edit: () => set({ svcEdit: i, svcDraft: Object.assign({}, s), svcErr: false }), remove: () => set({ services: st.services.filter((_, j) => j !== i), toast: s.title + ' removido. Salve para confirmar.' }) })),
       add: () => set({ svcEdit: 'new', svcErr: false, svcDraft: { kind: 'avulsa', title: 'Sessão presencial', inc: '60 minutos de treino individual em ' + (cityShort || 'sua cidade'), fmt: st.pres ? 'presencial' : 'online', acc: 'direta', price: '80' } }),
       formTitle: st.svcEdit === 'new' ? 'Novo serviço' : 'Editar serviço', d: dft,
       kinds: Object.keys(KIND).map((kk) => ({ title: KIND[kk][0], sub: KIND[kk][1], ic: 'ic ic--sm i-' + KIND[kk][3], on: String(dft.kind === kk), cls: 'ocard onb-choice' + (dft.kind === kk ? ' is-on' : ''), pick: () => set({ svcDraft: Object.assign({}, dft, { kind: kk }, kk === 'pacote' && !/pacote/i.test(dft.title || '') ? { title: 'Pacote de 8 aulas', inc: '8 aulas individuais de 60 minutos', price: '' } : {}) }) })),
@@ -284,8 +278,7 @@ class Component extends DCLogic {
       setPrice: (ev) => set({ svcDraft: Object.assign({}, dft, { price: val(ev).replace(/[^\d.,]/g, '').slice(0, 10) }) }),
       fmts: [['presencial', 'Presencial'], ['online', 'Online']].map(([kk, l]) => ({ label: l, on: String(dft.fmt === kk), cls: 'opt' + (dft.fmt === kk ? ' is-on' : ''), pick: () => set({ svcDraft: Object.assign({}, dft, { fmt: kk }) }) })),
       hasPrice: dft.kind !== 'consulta', unit: dft.kind ? KIND[dft.kind][2] : '',
-      accs: [['direta', 'Contratação direta', 'O aluno revisa o resumo e paga', 'card'], ['aceite', 'Sujeito ao seu aceite', 'O aluno pede; a cobrança só começa se você aceitar', 'clock']].map(([kk, t, s2, ic]) => ({ title: t, sub: s2, ic: 'ic ic--sm i-' + ic, on: String(dft.acc === kk), cls: 'ocard onb-choice' + (dft.acc === kk ? ' is-on' : ''), pick: () => set({ svcDraft: Object.assign({}, dft, { acc: kk }) }) })),
-      preview: (dft.title || 'Serviço') + ' · ' + (dft.kind ? svcPrice(dft) : ''), previewSub: (dft.kind ? KIND[dft.kind][0] : '') + ' · ' + (dft.fmt === 'online' ? 'Online' : 'Presencial') + (dft.kind === 'consulta' ? ' · sem preço público' : (dft.acc === 'aceite' ? ' · sujeito a aceite' : ' · contratação direta')),
+      preview: (dft.title || 'Serviço') + ' · ' + (dft.kind ? svcPrice(dft) : ''), previewSub: (dft.kind ? KIND[dft.kind][0] : '') + ' · ' + (dft.fmt === 'online' ? 'Online' : 'Presencial') + (dft.kind === 'consulta' ? ' · sem preço público' : ''),
       err: !!st.svcErr,
       save: () => { if (!(dft.title || '').trim() || (dft.kind !== 'consulta' && !(window.CONTA ? window.CONTA.centavos(dft.price) : (dft.price || '').trim()))) return set({ svcErr: true }); const list = st.services.slice(); if (st.svcEdit === 'new') list.push(Object.assign({}, dft)); else list[st.svcEdit] = Object.assign({}, dft); saved({ services: list, svcEdit: null, svcDraft: null, svcErr: false }, 'Serviço salvo às ' + now() + '. Ainda não publicado.'); },
       cancel: () => set({ svcEdit: null, svcDraft: null, svcErr: false })
@@ -302,14 +295,9 @@ class Component extends DCLogic {
       save: () => { if (!(pgd.title || '').trim() || !pgd.price) return toast('Informe o nome e o preço do programa.'); saved({ programs: st.programs.concat([Object.assign({}, pgd)]), pgAdding: false }, 'Programa salvo em rascunho às ' + now() + '.'); }
     };
 
-    const DAYS = [['seg', 'Seg'], ['ter', 'Ter'], ['qua', 'Qua'], ['qui', 'Qui'], ['sex', 'Sex'], ['sab', 'Sáb']];
-    const PER = [['manha', 'Manhã'], ['tarde', 'Tarde'], ['noite', 'Noite']];
     const av = {
-      opts: [['sim', 'Sim, aceito', 'Aparece “Aceita novos alunos”', 'check'], ['nao', 'Não no momento', 'Pedidos ficam pausados', 'pause'], ['nd', 'Prefiro não informar', 'O aluno pergunta antes', 'info']].map(([kk, t, s2, ic]) => ({ title: t, sub: s2, ic: 'ic ic--sm i-' + ic, on: String(st.avail === kk), cls: 'ocard onb-choice' + (st.avail === kk ? ' is-on' : ''), pick: () => set({ avail: kk }) })),
-      note: st.avail ? 'Informado em 26/10. Atualize quando mudar: a data aparece junto.' : 'Sem resposta, o perfil mostra “Disponibilidade não informada”.',
-      agenda: !!st.agenda, swOn: String(!!st.agenda), swCls: 'switch onb-switch' + (st.agenda ? ' is-on' : ''), toggle: () => set({ agenda: !st.agenda }),
-      days: DAYS.map(([kk, l]) => ({ label: l, on: String(!!st.days[kk]), cls: 'opt' + (st.days[kk] ? ' is-on' : ''), pick: () => set({ days: Object.assign({}, st.days, { [kk]: !st.days[kk] }) }) })),
-      periods: PER.map(([kk, l]) => ({ label: l, on: String(!!st.periods[kk]), cls: 'opt' + (st.periods[kk] ? ' is-on' : ''), pick: () => set({ periods: Object.assign({}, st.periods, { [kk]: !st.periods[kk] }) }) }))
+      opts: [['sim', 'Sim, aceito', 'Aparece “Aceita novos alunos”', 'check'], ['nao', 'Não no momento', 'Pedidos ficam pausados', 'pause'], ['nd', 'Prefiro não informar', 'O aluno pergunta antes', 'info']].map(([kk, t, s2, ic]) => ({ title: t, sub: s2, ic: 'ic ic--sm i-' + ic, on: String(st.avail === kk), cls: 'ocard onb-choice' + (st.avail === kk ? ' is-on' : ''), pick: () => set({ availOn: st.avail === kk && st.availOn ? st.availOn : new Date().toISOString().slice(0, 10), avail: kk }) })),
+      note: st.avail ? 'Informado em ' + (/^\d{4}-\d\d-\d\d$/.test(st.availOn || '') ? st.availOn.slice(8) + '/' + st.availOn.slice(5, 7) : new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })) + '. Atualize quando mudar: a data aparece junto.' : 'Sem resposta, o perfil mostra “Disponibilidade não informada”.'
     };
 
     const k = {
@@ -744,7 +732,7 @@ class Component extends DCLogic {
     // ---------- convite: treinador (REL01) ----------
     const iv = {
       name: st.invName, setName: (ev) => set({ invName: val(ev) }), nameOr: st.invName || 'aluno sem nome',
-      svcs: [['online', 'Acompanhamento online', priceLine + ' · cobrança só depois do aceite e do resumo', 'monitor'], ['none', 'Sem serviço por enquanto', 'Vocês combinam depois', 'user-plus']].map(([kk, t, s, icn]) => ({ title: t, sub: s, ic: 'ic ic--sm i-' + icn, on: String(st.invSvc === kk), cls: 'ocard onb-choice' + (st.invSvc === kk ? ' is-on' : ''), pick: () => set({ invSvc: kk }) })),
+      svcs: [['online', 'Acompanhamento online', priceLine + ' · cobrança só depois do resumo', 'monitor'], ['none', 'Sem serviço por enquanto', 'Vocês combinam depois', 'user-plus']].map(([kk, t, s, icn]) => ({ title: t, sub: s, ic: 'ic ic--sm i-' + icn, on: String(st.invSvc === kk), cls: 'ocard onb-choice' + (st.invSvc === kk ? ' is-on' : ''), pick: () => set({ invSvc: kk }) })),
       notCreated: !st.invCreated, created: st.invCreated, create: () => set({ invCreated: true, toast: 'Convite criado. Ainda não foi enviado: escolha como compartilhar.' }),
       badge: st.invShared ? 'Enviado · não aceito' : 'Criado · não enviado', badgeCls: 'badge ' + (st.invShared ? 'badge--info' : 'badge--plain'),
       svcLine: st.invSvc === 'online' ? 'Ao aceitar, o aluno entra no Acompanhamento online.' : 'Sem serviço: o aluno fica conectado e vocês combinam depois.',

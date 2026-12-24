@@ -7850,5 +7850,21 @@
  "Ao aceitar, você confirma que tem 18 anos ou mais.": {
   "en": "By accepting, you confirm you are 18 or older.",
   "es": "Al aceptar, confirmas que tienes 18 años o más."
+ },
+ "No online, você atende alunos de qualquer lugar. Vendas pela 99Coach são em reais.": {
+  "en": "Online, you coach clients from anywhere. Sales through 99Coach are in Brazilian reais.",
+  "es": "En línea, atiendes alumnos de cualquier lugar. Las ventas por 99Coach son en reales."
+ },
+ "Regiões e online": {
+  "en": "Areas and online",
+  "es": "Zonas y en línea"
+ },
+ "As regiões onde você atende presencialmente.": {
+  "en": "The areas where you coach in person.",
+  "es": "Las zonas donde atiendes en persona."
+ },
+ "Se aceita novos alunos": {
+  "en": "Whether you take new clients",
+  "es": "Si aceptas nuevos alumnos"
  }
 }
