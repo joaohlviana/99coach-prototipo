@@ -178,7 +178,52 @@
     // preço digitado ("90,50", "1.200", "1200,5") em centavos; vazio ou inválido vira null
     centavos: function (v) { var t = String(v == null ? '' : v).trim().replace(/[^\d.,]/g, ''); if (/,/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); var n = Math.round(100 * Number(t)); return t && n > 0 && isFinite(n) ? n : null; },
     precoTexto: function (c) { return c ? (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)) : ''; },
+    // ---------- cadastro do treinador em mais de um lugar (outro aparelho, painel da administração) ----------
+    // "base" é a última versão que este aparelho viu no servidor. Campo que a pessoa não mudou aqui e mudou lá vale o de lá;
+    // campo que ela mudou aqui vale o daqui. Devolve só o que precisa mudar neste aparelho.
+    juntar: function (st, srv, base) {
+      var mapa = function (o) { return on(o).sort().join(','); }, txt = function (v) { return String(v == null ? '' : v).trim(); };
+      var serv = function (L) { return (L || []).filter(function (s) { return s && txt(s.title); }).map(function (s) { return [s.kind, txt(s.title), txt(s.inc || s.title), s.fmt === 'online' ? 'online' : 'presencial', s.kind === 'consulta' ? null : CONTA.centavos(s.price)]; }); };
+      var igual = { sports: mapa, regions: mapa, langs: mapa, services: function (v) { return JSON.stringify(serv(v)); }, pres: function (v) { return !!v; }, onl: function (v) { return !!v; } };
+      var GRUPOS = [['name'], ['cref'], ['pres'], ['onl'], ['sports'], ['regions'], ['langs'], ['pitch'], ['bio'], ['formacao'], ['experiencia'], ['avail'], ['services'], ['photoUrl'], ['city', 'pais']], out = {};
+      var chave = function (o, g) { return g.map(function (k) { return k === 'pais' ? (txt(o[k]) || 'BR') : (igual[k] || txt)(o[k]); }).join('|'); };
+      GRUPOS.forEach(function (g) {
+        var k = g[0]; if (!srv || srv[k] === undefined) return;
+        // o servidor nunca apaga daqui o que é obrigatório para publicar
+        if (/^(name|sports|city)$/.test(k) && !(k === 'sports' ? on(srv.sports).length : txt(srv[k]))) return;
+        if (chave(srv, g) === chave(st, g) || chave(st, g) !== chave(base || st, g)) return;
+        g.forEach(function (f) { out[f] = srv[f]; });
+        if (k === 'photoUrl') { out.photoOk = !!srv.photoUrl; out.photoRemoved = false; } if (k === 'avail') out.availOn = srv.availOn;
+      });
+      return out;
+    },
+    baseTreinador: function (srv) {
+      var K = 'c99.cadastro.base', uid = sess && sess.user.id;
+      if (srv) { try { LS.setItem(K, JSON.stringify({ uid: uid, d: srv })); } catch (_) {} return srv; }
+      try { var v = JSON.parse(LS.getItem(K) || 'null'); return v && v.uid === uid ? v.d : null; } catch (_) { return null; }
+    },
+    // ao abrir o cadastro: traz do servidor o que mudou desde a última vez. Devolve { novos, srv }
+    atualizarTreinador: function (st) {
+      return CONTA.loadTrainer().then(function (srv) {
+        if (!srv) return null; var novos = CONTA.juntar(st, srv, CONTA.baseTreinador() || st); CONTA.baseTreinador(srv); return { novos: novos, srv: srv };
+      }).catch(function () { return null; });
+    },
+    // uma gravação de cada vez; antes de gravar, junta com o que está no servidor
     saveTrainer: function (st) {
+      if (!sess) return Promise.resolve({ ok: false, nosession: true });
+      var vez = function () {
+        var base = CONTA.baseTreinador();
+        return (base ? CONTA.loadTrainer().catch(function () { return null; }) : Promise.resolve(null)).then(function (srv) {
+          var novos = srv ? CONTA.juntar(st, srv, base) : {};
+          return CONTA.gravarTreinador(Object.assign({}, st, novos)).then(function (r) {
+            if (!r || !r.ok) return r;
+            r.novos = novos; return CONTA.loadTrainer().then(function (d) { if (d) CONTA.baseTreinador(d); return r; }, function () { return r; });
+          });
+        });
+      };
+      return (CONTA._fila = (CONTA._fila || Promise.resolve()).then(vez, vez));
+    },
+    gravarTreinador: function (st) {
       if (!sess) return Promise.resolve({ ok: false, nosession: true });
       var uid = sess.user.id, city = (st.city || '').split(',')[0], mods = on(st.sports);
       var row = { name: st.name, city_id: null, regions: on(st.regions).map(function (k) { return REGIAO[k] || k; }), formats: [st.pres && 'presencial', st.onl && 'online'].filter(Boolean),
@@ -281,17 +326,21 @@
         out = { name: t.name || '', cref: t.cref || '', pres: (t.formats || []).indexOf('presencial') >= 0, onl: (t.formats || []).indexOf('online') >= 0,
           regions: {}, langs: {}, sports: {}, published: t.status === 'publicado', dadosSaved: true, serverSlug: t.slug, pubSlug: t.status === 'publicado' ? t.slug : '',
           pitch: t.pitch || '', bio: t.bio || '', formacao: t.education || '', experiencia: t.experience || '', avail: t.availability === 'aceita' ? 'sim' : (t.availability === 'sem_vaga' ? 'nao' : (t.availability_informed_on ? 'nd' : '')), availOn: t.availability_informed_on || '' };
+        [['pitch', 'pitch'], ['bio', 'bio'], ['education', 'formacao'], ['experience', 'experiencia'], ['cref', 'cref'], ['availability', 'avail'], ['formats', 'pres'], ['formats', 'onl'], ['regions', 'regions'], ['languages', 'langs']].forEach(function (p) { if (t[p[0]] === undefined) delete out[p[1]]; });
+        if (t.photo_url === null) out.photoUrl = '';
         // fora do Brasil a cidade vem de locality; a foto já publicada volta como publicada (antes sumia do cadastro)
         if (t.country && t.country !== 'BR') { out.pais = t.country; out.city = t.locality || ''; }
         if (t.photo_url) { out.photoUrl = t.photo_url; out.photoOk = true; }
-        (t.regions || []).forEach(function (x) { out.regions[REG_BACK[x] || x] = true; });
-        (t.languages && t.languages.length ? t.languages : ['pt']).forEach(function (x) { out.langs[x] = true; });
+        (out.regions ? t.regions || [] : []).forEach(function (x) { out.regions[REG_BACK[x] || x] = true; });
+        (!out.langs ? [] : t.languages && t.languages.length ? t.languages : ['pt']).forEach(function (x) { out.langs[x] = true; });
         return Promise.all([
           t.city_id ? db('GET', 'cities?select=name,uf&id=eq.' + t.city_id) : Promise.resolve({ ok: false }),
           db('GET', 'trainer_sports?select=sport_slug&trainer_id=eq.' + t.id),
           db('GET', 'offers?select=title,includes,format,price_cents,unit,pricing_mode,flow,sort,key&status=eq.publicada&order=sort.asc&trainer_id=eq.' + t.id)
         ]).then(function (x) {
           var c = x[0].ok && x[0].data && x[0].data[0]; if (c) out.city = c.name + ', ' + c.uf;
+          // leitura que falhou não conta como "vazio no servidor"
+          if (!x[1].ok) delete out.sports; if (x[2].ok) out.services = [];
           ((x[1].ok && x[1].data) || []).forEach(function (s) { out.sports[BACK[s.sport_slug] || s.sport_slug] = true; });
           var O = (x[2].ok && x[2].data) || [];
           if (O.length) out.services = O.map(function (o) { return { kind: o.flow === 'consulta' ? 'consulta' : (o.pricing_mode === 'recurring' ? 'recorrente' : (o.unit === 'pagamento_unico' ? 'pacote' : 'avulsa')), title: o.title, inc: o.includes || o.title,

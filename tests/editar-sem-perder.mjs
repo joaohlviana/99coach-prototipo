@@ -18,6 +18,20 @@ for (const k of ['br', 'fora']) {
   ok(k + ': serviços iguais (preço com centavos, pacote, sob consulta)', of.length === OF.length && of.every((o, i) => ['key', 'title', 'includes', 'format', 'price_cents', 'unit', 'pricing_mode', 'flow'].every((f) => o[f] === OF[i][f])), of);
   if (k === 'br') {
     ok('preço digitado vira centavos certos', await p.evaluate(() => [['90,50', 9050], ['1.200', 120000], ['1.200,5', 120050], ['80', 8000], ['90.5', 9050], ['', null], ['abc', null], [',', null]].every(([v, c]) => CONTA.centavos(v) === c)));
+    // alguém (administração ou outro aparelho) muda a apresentação e o preço; este aparelho, com a versão antiga, muda só a formação
+    const guarda = { t: { ...T.br }, o: OF[0].price_cents }; T.br.pitch = 'Texto novo da administração'; OF[0].price_cents = 20000;
+    log.length = 0; const r = await p.evaluate(() => CONTA.saveTrainer(Object.assign({}, STORE.loadOnb('treinador'), { formacao: 'Unicamp' })));
+    const w = (log.find((l) => l[0] === 'PATCH' && /^trainers/.test(l[1])) || [])[2] || {}, wo = (log.find((l) => l[0] === 'POST' && /^offers/.test(l[1])) || [])[2] || [{}];
+    ok('dado antigo não passa por cima do novo', w.pitch === 'Texto novo da administração' && wo[0].price_cents === 20000 && w.education === 'Unicamp', [w, wo[0]]);
+    ok('o aparelho recebe o que mudou', r.novos && r.novos.pitch === 'Texto novo da administração' && r.novos.services[0].price === '200', r.novos);
+    log.length = 0; await p.evaluate(() => CONTA.saveTrainer(Object.assign({}, STORE.loadOnb('treinador'), { pitch: 'Mudei aqui' })));
+    ok('mudou nos dois lugares: vale o que a pessoa acabou de escrever', ((log.find((l) => l[0] === 'PATCH' && /^trainers/.test(l[1])) || [])[2] || {}).pitch === 'Mudei aqui');
+    // abrir o cadastro com a cópia antiga guardada (sem base, como nos aparelhos de hoje): a tela mostra o que está no servidor
+    T.br.bio = 'Bio do servidor'; await p.evaluate(() => { localStorage.removeItem('c99.cadastro.base'); const s = STORE.loadOnb('treinador'); s.bio = 'Bio velha'; STORE.saveOnb(s); });
+    log.length = 0; await p.reload({ waitUntil: 'load' }); await p.evaluate(() => NAV.go('onboarding', { flow: 'treinador' }, null)); await p.waitForTimeout(1800);
+    const d = await p.evaluate(() => { const s = STORE.loadOnb('treinador'); return { bio: s.bio, pitch: s.pitch, preco: (s.services[0] || {}).price, cidade: s.city }; });
+    ok('ao abrir, o cadastro mostra o que está no servidor e não grava nada', d.bio === 'Bio do servidor' && d.pitch === 'Texto novo da administração' && d.preco === '200' && d.cidade === 'Londrina, PR' && !log.length, [d, log.map((l) => l[1])]);
+    Object.assign(T.br, guarda.t); OF[0].price_cents = guarda.o;
     log.length = 0; await p.evaluate(() => CONTA.saveTrainer(Object.assign({}, STORE.loadOnb('treinador'), { services: [] })));
     ok('tirar todos os serviços tira do ar', log.some((l) => l[0] === 'PATCH' && /^offers\?trainer_id=eq\.T1&status=eq\.publicada/.test(l[1]) && l[2].status === 'retirada'), log.map((l) => l[1]));
   }

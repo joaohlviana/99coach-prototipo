@@ -168,7 +168,13 @@ class Component extends DCLogic {
     const ini = (st.name || '').split(' ').filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
     // ========== cadastro completo do treinador (ACC05–ACC10 por seções) ==========
     const now = () => { const d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
-    const sync = (next, pub) => { if (!window.CONTA || !window.CONTA.session() || st.scn) return; window.CONTA.saveTrainer(next).then((r) => (r.ok && pub ? window.CONTA.publish() : r)).then((r) => { if (!r.ok && !r.offline && !r.nosession) set({ toast: 'O servidor não aceitou salvar o perfil: ' + (r.msg || 'erro ' + r.status) + '. Seus dados continuam neste aparelho.' }); else if (r.ok && pub) set({ toast: 'Perfil publicado na 99Coach.' }); }); };
+    // o que mudou em outro lugar entra na tela, menos o campo em que a pessoa mexeu enquanto isso
+    const trazer = (de, novos) => { const N = novos || {}; if (Object.keys(N).length) this.setState((a) => { const o = {}; Object.keys(N).forEach((k) => { if (JSON.stringify(a[k]) === JSON.stringify(de[k])) o[k] = N[k]; }); return o; }); };
+    if (!this.__srv && !st.scn && st.flow === 'treinador' && st.dadosSaved && window.CONTA && window.CONTA.session() && !document.documentElement.classList.contains('demo')) {
+      this.__srv = true; const de = Object.assign({}, st);
+      window.CONTA.atualizarTreinador(de).then((r) => { if (!r) return; trazer(de, r.novos); if (r.srv.published !== undefined && !!r.srv.published !== !!de.published) this.setState({ published: !!r.srv.published, pubSlug: r.srv.pubSlug || '' }); });
+    }
+    const sync = (next, pub) => { if (!window.CONTA || !window.CONTA.session() || st.scn) return; window.CONTA.saveTrainer(next).then((r) => { if (r && r.ok) trazer(next, r.novos); return r; }).then((r) => (r.ok && pub ? window.CONTA.publish() : r)).then((r) => { if (!r.ok && !r.offline && !r.nosession) set({ toast: 'O servidor não aceitou salvar o perfil: ' + (r.msg || 'erro ' + r.status) + '. Seus dados continuam neste aparelho.' }); else if (r.ok && pub) set({ toast: 'Perfil publicado na 99Coach.' }); }); };
     const saved = (extra, msg) => { const t = now(); sync(Object.assign({}, st, extra || {}), false); set(Object.assign({ savedAt: t, version: st.version + 1, toast: msg || ('Salvo às ' + t + ' · versão ' + (st.version + 1) + (st.published ? '. Publique de novo para atualizar o perfil.' : '. Ainda não publicado.')) }, extra || {})); };
     const KIND = { recorrente: ['Recorrente mensal', 'Acompanhamento com ciclo mensal', '/ mês', 'calendar'], avulsa: ['Sessão avulsa', 'Uma sessão, sem renovação', '/ sessão', 'dumbbell'], pacote: ['Pacote de aulas', 'Número fechado de aulas, um pagamento', '/ pacote', 'grid'], consulta: ['Sob consulta', 'Valor combinado antes de marcar', '', 'message'] };
     const svcPrice = (s) => s.kind === 'consulta' ? 'Sob consulta' : 'R$ ' + (s.price || '—') + ' ' + KIND[s.kind][2];
@@ -427,7 +433,7 @@ class Component extends DCLogic {
           if (st.pubBusy) return;
           set({ pubBusy: true, toast: 'Publicando…' });
           const C = window.CONTA;
-          return C.saveTrainer(st).then((r) => (r.ok ? C.publish() : r)).then((r) => {
+          return C.saveTrainer(st).then((r) => { if (r && r.ok) trazer(st, r.novos); return r; }).then((r) => (r.ok ? C.publish() : r)).then((r) => {
             if (!r.ok && /email_nao_confirmado/.test(r.msg || '')) { const em = (C.user() || {}).email || st.email; return C.sendCode(em, st.name).then(() => { set({ pubBusy: false, email: em, step: 'codigo', code: '', real: true, afterVerify: 'pub', toast: 'Para publicar, confirme seu e-mail: enviamos um código para ' + em + '.' }); top(); }); }
             if (!r.ok) { set({ pubBusy: false, pubUnknown: !!r.offline, toast: r.offline ? 'Sem resposta do servidor: vamos consultar antes de tentar de novo, para não publicar duas vezes.' : 'O servidor não publicou: ' + (r.msg || 'erro ' + r.status) + '. Nada mudou na busca.' }); return; }
             return C.db('GET', 'trainers?select=slug,status&user_id=eq.' + encodeURIComponent(C.user().id)).then((q) => {
