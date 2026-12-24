@@ -72,7 +72,7 @@ class Component extends DCLogic {
     where.push(['Idioma', langs ? langs.charAt(0).toUpperCase() + langs.slice(1) : 'Não informado']);
     const tr = { id: 'thiago', crumb: { sport: on(st.sports).map((x) => SP[x])[0] || '', slug: on(st.sports)[0] || '', city: st.pres ? (st.city || '') : '' }, name: st.name, first: first, photo: st.photoOk ? st.photoUrl : '', ini: ini, role: st.title || 'Treinador', city: st.city, formats: st.pres && st.onl ? 'Presencial e online' : (st.pres ? 'Presencial' : 'Online'), lang: 'Atende em ' + (langs || 'português'),
       avail: st.avail === 'sim' ? 'aceita' : (st.avail === 'nao' ? 'nao' : 'desconhecida'), availDate: document.documentElement.classList.contains('demo') ? '26/10' : new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), own: document.documentElement.classList.contains('demo') ? '26/10/2026' : '', ownNext: document.documentElement.classList.contains('demo') ? '10/2027' : '', cref: st.cref ? 'inf' : 'nao', crefNum: st.cref, avg: '', n: 0,
-      pitch: st.pitch || (first + ' ainda não escreveu a apresentação.'), bio: st.bio, offers: offers, progs: progs, ext: st.igStep === 'ok' ? st.ig : '', creds: creds, where: where, map: st.pres && regions ? regions + ' de ' + (st.city || '').split(',')[0] : '', reviews: [] };
+      pitch: st.pitch || (first + ' ainda não escreveu a apresentação.'), bio: st.bio, offers: offers, progs: progs, ext: st.igStep === 'ok' ? st.ig : (window.CONTA && window.CONTA.instagram(st.insta) ? '@' + window.CONTA.instagram(st.insta) : ''), creds: creds, where: where, map: st.pres && regions ? regions + ' de ' + (st.city || '').split(',')[0] : '', reviews: [] };
     return { tr: tr, of: of, line: on(st.sports).map((x) => SP[x]).join(' e ') + (regions ? ' · ' + regions : '') + ' · ' + (st.city || '').split(',')[0] };
   }
 
@@ -190,7 +190,7 @@ class Component extends DCLogic {
       ['programas', 'Programas', 'Opcional · compra única', 'book'],
       ['disponibilidade', 'Vagas', 'Se aceita novos alunos', 'calendar'],
       ['credenciais', 'Credenciais', 'CREF, formação e certificações', 'shield'],
-      ['instagram', 'Instagram', 'Opcional · confirma que o perfil é seu', 'instagram'],
+      ['instagram', 'Instagram', document.documentElement.classList.contains('demo') ? 'Opcional · confirma que o perfil é seu' : 'Opcional · aparece no seu perfil', 'instagram'],
       ['recebimentos', 'Receber pagamentos', 'Necessário para vender pela 99Coach', 'bank'],
       ['plano', 'Assinatura 99Coach', 'Essencial grátis · Pro opcional', 'crown']
     ];
@@ -204,7 +204,7 @@ class Component extends DCLogic {
       programas: st.programs.length ? [st.programs.length + (st.programs.length === 1 ? ' programa' : ' programas'), 'ok'] : ['Opcional', 'opt'],
       disponibilidade: st.avail ? ['Feito', 'ok'] : ['Opcional', 'todo'],
       credenciais: st.crefDoc ? ['Em conferência', 'wait'] : (st.cref ? ['CREF informado', 'ok'] : ['Opcional', 'opt']),
-      instagram: !document.documentElement.classList.contains('demo') && !st.scn ? ['Em breve', 'opt'] : st.igStep === 'ok' ? ['Confirmado', 'ok'] : (st.igStep === 'review' ? ['Em revisão', 'wait'] : (st.igStep ? ['Em andamento', 'wait'] : ['Opcional', 'opt'])),
+      instagram: !document.documentElement.classList.contains('demo') && !st.scn ? (st.insta ? ['Feito', 'ok'] : ['Opcional', 'opt']) : st.igStep === 'ok' ? ['Confirmado', 'ok'] : (st.igStep === 'review' ? ['Em revisão', 'wait'] : (st.igStep ? ['Em andamento', 'wait'] : ['Opcional', 'opt'])),
       recebimentos: st.payout === 'ok' ? ['Vendas habilitadas', 'ok'] : (st.payout === 'wait' ? ['Em verificação', 'wait'] : ['Para vender', 'todo']),
       plano: st.pro === 'active' ? ['Teste do Pro ativo', 'ok'] : ['Essencial · grátis', 'opt']
     };
@@ -223,7 +223,8 @@ class Component extends DCLogic {
     };
     const si = Math.max(0, SEC.findIndex(([kk]) => kk === st.sec));
     const nx = SEC[si + 1];
-    const noSaveSec = ['instagram', 'recebimentos', 'plano'];
+    const noSaveSec = (document.documentElement.classList.contains('demo') || st.scn ? ['instagram'] : []).concat(['recebimentos', 'plano']);
+    const igRuim = () => st.sec === 'instagram' && !st.scn && window.CONTA && window.CONTA.instagram(st.insta) === null;
     const isSec = {}; SEC.forEach(([kk]) => { isSec[kk] = st.sec === kk; });
     const sx = {
       is: isSec, pos: 'Seção ' + (si + 1) + ' de ' + SEC.length + ' · ' + STAT[SEC[si][0]][0], title: SEC[si][1],
@@ -236,14 +237,14 @@ class Component extends DCLogic {
         programas: 'Conteúdo pronto, de compra única, separado dos seus serviços.',
         disponibilidade: 'Diga se aceita novos alunos. Isso aparece com a data em que você informou.',
         credenciais: 'Informar não é verificar: o selo diz exatamente o que foi conferido.',
-        instagram: 'Prova por mensagem. Nunca pedimos senha.',
+        instagram: document.documentElement.classList.contains('demo') ? 'Prova por mensagem. Nunca pedimos senha.' : 'Para o aluno conhecer seu trabalho. Nunca pedimos senha.',
         recebimentos: 'Para receber pelos serviços vendidos na 99Coach.',
         plano: 'O Essencial é grátis e suficiente para publicar, convidar e vender.'
       }[SEC[si][0]],
       hasSave: noSaveSec.indexOf(st.sec) < 0, noSave: noSaveSec.indexOf(st.sec) >= 0 || st.svcEdit !== null,
       saveLabel: 'Salvar', hasNext: !!nx, nextTitle: nx ? nx[1] : '',
-      save: () => { if (st.sec === 'foto' && st.photoUrl && !st.photoOk) return set({ photoErr: true }); saved({ dadosSaved: true }); },
-      next: () => { if (st.sec === 'foto' && st.photoUrl && !st.photoOk) return set({ photoErr: true }); if (nx) { saved({ sec: nx[0], svcEdit: null, pgAdding: false }); top(); } }
+      save: () => { if (igRuim()) return set({ instaErr: true }); if (st.sec === 'foto' && st.photoUrl && !st.photoOk) return set({ photoErr: true }); saved({ dadosSaved: true }); },
+      next: () => { if (igRuim()) return set({ instaErr: true }); if (st.sec === 'foto' && st.photoUrl && !st.photoOk) return set({ photoErr: true }); if (nx) { saved({ sec: nx[0], svcEdit: null, pgAdding: false }); top(); } }
     };
     if (st.svcEdit !== null) { sx.hasSave = false; }
 
@@ -313,6 +314,7 @@ class Component extends DCLogic {
     const g = {
       // conta real: não há verificação de Instagram no servidor; nada de código preenchido nem selo simulado
       real: !document.documentElement.classList.contains('demo') && !st.scn, demo: document.documentElement.classList.contains('demo') || !!st.scn,
+      insta: st.insta || '', setInsta: (ev) => set({ insta: val(ev).slice(0, 80), instaErr: false }), instaErr: !!st.instaErr, instaCls: 'input' + (st.instaErr ? ' is-err' : ''),
       s: { intro: !st.igStep, instr: st.igStep === 'instr', wait: st.igStep === 'wait', code: st.igStep === 'code', ok: st.igStep === 'ok', review: st.igStep === 'review' },
       handle: st.ig, fromTxt: String(st.ig || '').trim() ? 'de ' + String(st.ig).trim() : 'do seu perfil', setHandle: (ev) => set({ ig: val(ev) }),
       copyMsg: () => set({ igStep: 'instr', toast: 'Mensagem copiada. (Demonstração: a área de transferência pode estar bloqueada.)' }),
@@ -414,7 +416,7 @@ class Component extends DCLogic {
         ck('servicos', true, 'Serviços com preço e unidade', st.services.length ? st.services.map(svcPrice).join(' · ') : 'Sem serviço: o perfil mostra “Enviar mensagem”'),
         ck('disponibilidade', true, 'Vagas', st.avail === 'sim' ? 'Aceita novos alunos' : (st.avail === 'nao' ? 'Não aceita no momento' : (st.avail ? 'Não informada' : 'Opcional'))),
         ck('credenciais', true, 'CREF', st.cref ? 'Informado · verificação é outra etapa' : 'Opcional'),
-        ck('instagram', true, 'Instagram', st.igStep === 'ok' ? st.ig + ' confirmado' : 'Opcional'),
+        ck('instagram', true, 'Instagram', st.igStep === 'ok' ? st.ig + ' confirmado' : (st.insta ? '@' + String(st.insta).replace(/^@/, '') : 'Opcional')),
         ck('recebimentos', true, 'Recebimentos', st.payout === 'ok' ? 'Vendas habilitadas' : 'Sem isto, os serviços aparecem mas a contratação fica indisponível')
       ],
       line: sportTxt + ' · ' + cityShort + ' · ' + fmtTxt, trust: meTrust, price: firstPrice,

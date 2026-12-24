@@ -1428,6 +1428,11 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-nvh__meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0 0;font-size:14px;color:var(--text-2)}
 .vfp-nvh__rate{display:inline-flex;align-items:center;gap:4px;color:var(--fg);cursor:pointer}
 .vfp-nvh__rate svg{width:15px;height:15px}
+/* Instagram do treinador: discreto, perto do nome */
+.vfp-ig{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;max-width:100%;min-height:32px;margin-top:2px;font-size:14px;font-weight:600;color:var(--fg);text-decoration:none}
+.vfp-ig span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vfp-ig:hover span{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:767px){.vfp-ig{min-height:44px;margin-top:-4px}}
 .vfp-nvh__dot{color:var(--text-3)}
 .vfp-nvrev__g{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
 .vfp-nvrev__s{display:flex;gap:12px;align-items:flex-start}

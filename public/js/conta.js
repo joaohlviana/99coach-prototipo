@@ -177,6 +177,8 @@
     // grava o perfil do treinador no servidor (mesmas tabelas e campos do site): trainers, trainer_sports e a oferta principal
     // preço digitado ("90,50", "1.200", "1200,5") em centavos; vazio ou inválido vira null
     centavos: function (v) { var t = String(v == null ? '' : v).trim().replace(/[^\d.,]/g, ''); if (/,/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); var n = Math.round(100 * Number(t)); return t && n > 0 && isFinite(n) ? n : null; },
+    // "@usuario", "usuario" ou o endereço do perfil viram "usuario"; '' = vazio, null = não é um usuário do Instagram
+    instagram: function (v) { var t = String(v || '').trim(); if (!t) return ''; var m = /instagram\.com\/([^/?#\s]+)/i.exec(t); t = (m ? m[1] : t).replace(/^@+/, ''); return /^[a-z0-9._]{1,30}$/i.test(t) && !/^(p|reel|reels|explore|stories)$/i.test(t) ? t.toLowerCase() : null; },
     precoTexto: function (c) { return c ? (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)) : ''; },
     // ---------- cadastro do treinador em mais de um lugar (outro aparelho, painel da administração) ----------
     // "base" é a última versão que este aparelho viu no servidor. Campo que a pessoa não mudou aqui e mudou lá vale o de lá;
@@ -185,7 +187,7 @@
       var mapa = function (o) { return on(o).sort().join(','); }, txt = function (v) { return String(v == null ? '' : v).trim(); };
       var serv = function (L) { return (L || []).filter(function (s) { return s && txt(s.title); }).map(function (s) { return [s.kind, txt(s.title), txt(s.inc || s.title), s.fmt === 'online' ? 'online' : 'presencial', s.kind === 'consulta' ? null : CONTA.centavos(s.price)]; }); };
       var igual = { sports: mapa, regions: mapa, langs: mapa, services: function (v) { return JSON.stringify(serv(v)); }, pres: function (v) { return !!v; }, onl: function (v) { return !!v; } };
-      var GRUPOS = [['name'], ['cref'], ['pres'], ['onl'], ['sports'], ['regions'], ['langs'], ['pitch'], ['bio'], ['formacao'], ['experiencia'], ['avail'], ['services'], ['photoUrl'], ['city', 'pais']], out = {};
+      var GRUPOS = [['name'], ['cref'], ['pres'], ['onl'], ['sports'], ['regions'], ['langs'], ['pitch'], ['bio'], ['formacao'], ['experiencia'], ['insta'], ['avail'], ['services'], ['photoUrl'], ['city', 'pais']], out = {};
       var chave = function (o, g) { return g.map(function (k) { return k === 'pais' ? (txt(o[k]) || 'BR') : (igual[k] || txt)(o[k]); }).join('|'); };
       GRUPOS.forEach(function (g) {
         var k = g[0]; if (!srv || srv[k] === undefined) return;
@@ -246,6 +248,7 @@
       // formação declarada (curso e instituição): aparece no perfil como declarada pelo treinador
       if (st.formacao != null) row.education = String(st.formacao || '').trim().slice(0, 160) || null;
       if (st.experiencia != null) row.experience = String(st.experiencia || '').trim().slice(0, 80) || null;
+      if (st.insta != null) { var ig = CONTA.instagram(st.insta); if (ig !== null) row.external_handle = ig ? '@' + ig : null; }
       // apresentação e disponibilidade para novos alunos (com a data em que foi informada); só vai o que a pessoa preencheu
       if (st.pitch != null) row.pitch = String(st.pitch || '').trim().slice(0, 300) || null;
       if (st.bio != null) row.bio = String(st.bio || '').trim().slice(0, 4000) || null;
@@ -333,13 +336,13 @@
       var uid = sess.user.id, out = null;
       var BACK = {}; Object.keys(SPORT).forEach(function (k) { BACK[SPORT[k]] = k; });
       var REG_BACK = {}; Object.keys(REGIAO).forEach(function (k) { REG_BACK[REGIAO[k]] = k; });
-      return db('GET', 'trainers?select=id,slug,name,city_id,country,locality,photo_url,regions,formats,languages,specialty,cref,status,pitch,bio,education,experience,availability,availability_informed_on&user_id=eq.' + encodeURIComponent(uid)).then(function (r) {
+      return db('GET', 'trainers?select=id,slug,name,city_id,country,locality,photo_url,external_handle,regions,formats,languages,specialty,cref,status,pitch,bio,education,experience,availability,availability_informed_on&user_id=eq.' + encodeURIComponent(uid)).then(function (r) {
         var t = r.ok && r.data && r.data[0]; if (!t) return null;
         keepSlug(t.slug);
         out = { name: t.name || '', cref: t.cref || '', pres: (t.formats || []).indexOf('presencial') >= 0, onl: (t.formats || []).indexOf('online') >= 0,
           regions: {}, langs: {}, sports: {}, published: t.status === 'publicado', dadosSaved: true, serverSlug: t.slug, pubSlug: t.status === 'publicado' ? t.slug : '',
-          pitch: t.pitch || '', bio: t.bio || '', formacao: t.education || '', experiencia: t.experience || '', avail: t.availability === 'aceita' ? 'sim' : (t.availability === 'sem_vaga' ? 'nao' : (t.availability_informed_on ? 'nd' : '')), availOn: t.availability_informed_on || '' };
-        [['pitch', 'pitch'], ['bio', 'bio'], ['education', 'formacao'], ['experience', 'experiencia'], ['cref', 'cref'], ['availability', 'avail'], ['formats', 'pres'], ['formats', 'onl'], ['regions', 'regions'], ['languages', 'langs']].forEach(function (p) { if (t[p[0]] === undefined) delete out[p[1]]; });
+          pitch: t.pitch || '', bio: t.bio || '', formacao: t.education || '', experiencia: t.experience || '', insta: String(t.external_handle || '').replace(/^@/, ''), avail: t.availability === 'aceita' ? 'sim' : (t.availability === 'sem_vaga' ? 'nao' : (t.availability_informed_on ? 'nd' : '')), availOn: t.availability_informed_on || '' };
+        [['pitch', 'pitch'], ['bio', 'bio'], ['education', 'formacao'], ['experience', 'experiencia'], ['external_handle', 'insta'], ['cref', 'cref'], ['availability', 'avail'], ['formats', 'pres'], ['formats', 'onl'], ['regions', 'regions'], ['languages', 'langs']].forEach(function (p) { if (t[p[0]] === undefined) delete out[p[1]]; });
         if (t.photo_url === null) out.photoUrl = '';
         // fora do Brasil a cidade vem de locality; a foto já publicada volta como publicada (antes sumia do cadastro)
         if (t.country && t.country !== 'BR') { out.pais = t.country; out.city = t.locality || ''; }

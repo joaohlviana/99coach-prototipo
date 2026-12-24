@@ -7866,5 +7866,25 @@
  "Se aceita novos alunos": {
   "en": "Whether you take new clients",
   "es": "Si aceptas nuevos alumnos"
+ },
+ "Seu Instagram (opcional)": {
+  "en": "Your Instagram (optional)",
+  "es": "Tu Instagram (opcional)"
+ },
+ "Aparece perto do seu nome e abre a sua página no Instagram.": {
+  "en": "It shows near your name and opens your Instagram page.",
+  "es": "Aparece cerca de tu nombre y abre tu página de Instagram."
+ },
+ "Digite só o seu usuário, por exemplo: maria.treina": {
+  "en": "Type just your username, for example: maria.treina",
+  "es": "Escribe solo tu usuario, por ejemplo: maria.treina"
+ },
+ "Opcional · aparece no seu perfil": {
+  "en": "Optional · shows on your profile",
+  "es": "Opcional · aparece en tu perfil"
+ },
+ "Para o aluno conhecer seu trabalho. Nunca pedimos senha.": {
+  "en": "So clients can see your work. We never ask for your password.",
+  "es": "Para que el alumno conozca tu trabajo. Nunca pedimos tu contraseña."
  }
 }
