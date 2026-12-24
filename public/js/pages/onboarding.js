@@ -339,6 +339,8 @@ class Component extends DCLogic {
           const base = this.base('treinador', '');
           window.STORE.saveOnb(Object.assign(base, srv, { email: email, conta: true, real: true, step: 'hoje', scn: '' }));
         }
+        // treinador que criou a conta e parou antes do perfil: volta direto para criar o perfil (só quando o servidor confirma que não há um)
+        const semPerfil = !srv && login && (window.CONTA.roles() || []).indexOf('treinador') >= 0 && !(window.STORE && (window.STORE.loadOnb('treinador') || {}).dadosSaved);
         set({ conta: true, real: true, pw: '', toast: '' });
         let pend = ''; try { pend = localStorage.getItem('c99.conviteCode') || ''; } catch (_) {}
         if (pend && window.NAV) return window.NAV.go('publico', { s: 'convite', id: pend }, this);
@@ -350,6 +352,12 @@ class Component extends DCLogic {
         const m = /^#publico-(perfilpedido|pedir|contato|comprar|conversa)-(.+)$/.exec(back);
         if (back === '#publico-contatos' && window.NAV) return window.NAV.go('publico', { s: 'contatos' }, this);
         if (m && window.NAV) return window.NAV.go('publico', { s: m[1], id: m[2] }, this);
+        if (semPerfil) return window.CONTA.temPerfil().then((tem) => {
+          if (tem !== false) return afterAuth();
+          const b0 = this.base('treinador', '');
+          window.STORE.saveOnb(Object.assign(b0, LIMPO, { name: window.CONTA.nome() || st.name || '', email: email, conta: true, real: true, step: 'dados', scn: '', toast: '' }));
+          window.NAV.go('onboarding', { flow: 'treinador' }, null); top();
+        });
         afterAuth();
       });
     };

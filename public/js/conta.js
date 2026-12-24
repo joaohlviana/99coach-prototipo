@@ -635,10 +635,14 @@
     },
     roles: function () { try { return JSON.parse(LS.getItem('c99.papeis') || '[]'); } catch (_) { return []; } },
     syncRoles: function () {
-      return CONTA.me().then(function (r) { var roles = r.ok && r.data && r.data[0] && r.data[0].roles || null; if (roles) { try { LS.setItem('c99.papeis', JSON.stringify(roles)); } catch (_) {} } return roles || CONTA.roles(); });
+      return CONTA.me().then(function (r) { var roles = r.ok && r.data && r.data[0] && r.data[0].roles || null; if (r.ok && r.data && r.data[0] && sess) { try { LS.setItem('c99.nome', JSON.stringify({ uid: sess.user.id, n: r.data[0].display_name || '' })); } catch (_) {} } if (roles) { try { LS.setItem('c99.papeis', JSON.stringify(roles)); } catch (_) {} } return roles || CONTA.roles(); });
     },
+    // nome da conta que está aberta (guardado na última leitura do perfil)
+    nome: function () { try { var v = JSON.parse(LS.getItem('c99.nome') || 'null'); return v && sess && v.uid === sess.user.id ? String(v.n || '').trim() : ''; } catch (_) { return ''; } },
+    // a conta tem perfil de treinador no servidor? true, false ou null (não deu para saber)
+    temPerfil: function () { return sess ? db('GET', 'trainers?select=id&user_id=eq.' + encodeURIComponent(sess.user.id)).then(function (r) { return r.ok && Array.isArray(r.data) ? r.data.length > 0 : null; }) : Promise.resolve(null); },
     me: function () { return sess ? call('GET', '/rest/v1/profiles?id=eq.' + encodeURIComponent(sess.user.id) + '&select=*', null, true) : Promise.resolve({ ok: false }); },
-    signOut: function () { try { if (window.__PH && window.posthog && window.posthog.reset) window.posthog.reset(); } catch (_) {} var p = sess ? call('POST', '/auth/v1/logout', null, true) : Promise.resolve(); keep(null); try { LS.removeItem('c99.papeis'); } catch (_) {} return p; }
+    signOut: function () { try { if (window.__PH && window.posthog && window.posthog.reset) window.posthog.reset(); } catch (_) {} var p = sess ? call('POST', '/auth/v1/logout', null, true) : Promise.resolve(); keep(null); try { LS.removeItem('c99.papeis'); LS.removeItem('c99.nome'); } catch (_) {} return p; }
   };
   window.CONTA = CONTA;
 })();

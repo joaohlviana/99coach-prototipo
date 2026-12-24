@@ -117,7 +117,7 @@ REG.screen({
       };
       return {
         pst: pst ? pst[0] : '', pstCls: pst ? pst[1] : '', hasPst: !!pst, goPub: function () { if (published && ui.ts && ui.ts.slug) location.href = '/treinador/' + encodeURIComponent(ui.ts.slug); else GO('@onboarding', { flow: 'treinador' }); }, pstAct: published ? 'Ver perfil público' : 'Abrir cadastro',
-        isNew: false, notNew: false, real: true, date: window.TODAY(), hello: 'Olá, ' + fn(st0.name || t.first),
+        isNew: false, notNew: false, real: true, date: window.TODAY(), hello: 'Olá, ' + fn(st0.name || C.nome() || 'treinador'),
         rSub: failed ? 'Não foi possível atualizar agora. A lista abaixo pode estar desatualizada.' : (mine.length ? U.plural(mine.length, 'pendência sua', 'pendências suas') + ' agora' : (empty ? 'Sua conta está pronta.' : 'Tudo em dia: nada depende de você agora.')),
         q: ui.q || '', setQ: function (e) { ctx.setUi({ q: U.val(e) }); }, clearQ: function () { ctx.setUi({ q: '' }); }, qText: ui.q || '',
         found: found, hasFound: found.length > 0, noFound: !!qs && !found.length,

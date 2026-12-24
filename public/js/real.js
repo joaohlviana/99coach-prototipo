@@ -343,13 +343,18 @@
   if (document.readyState === 'complete') setTimeout(bootSync, 0); else window.addEventListener('load', bootSync);
   window.__applyMe = function () { applyMe(); };
   // quem aparece no rodapé do menu: a conta cadastrada, sem a foto de exemplo
+  // treinador com conta e ainda sem cadastro neste aparelho: o nome vem da conta, nunca do exemplo
+  function treinadorDaqui() {
+    var c = STORE.loadOnb('treinador'); if (c && c.name && (c.conta || c.dadosSaved)) return c;
+    return window.CONTA && window.CONTA.session() && window.CONTA.roles().indexOf('treinador') >= 0 ? { name: window.CONTA.nome(), conta: true, semCadastro: true } : c;
+  }
   function applyMe() {
     var a = STORE.loadOnb('aluno'), area = ACCT.area();
     if (area && window.ROLES && window.ROLES.aluno && !document.documentElement.classList.contains('demo')) {
       var nm = (a && a.name) || ((STORE.loadOnb('treinador') || {}).name) || 'Sua conta';
       window.ROLES.aluno.me = { name: nm, role: ACCT.hasLink() ? 'Com acompanhamento' : 'Sem acompanhamento ainda', photo: '' };
     }
-    var c = STORE.loadOnb('treinador');
+    var c = treinadorDaqui(); if (c && c.semCadastro && !c.name) c.name = 'Sua conta';
     if (ACCT.area() === 'treinador' && c && c.name && window.ROLES && window.ROLES.treinador.me) {
       window.ROLES.treinador.me = { name: c.name, role: 'Treinador · ' + ((c.city || '').split(',')[0] || 'sem cidade'), photo: c.photoOk && c.photoUrl ? c.photoUrl : '' };
       if (c.photoOk && c.photoUrl) (window.__IMG = window.__IMG || {})[c.photoUrl] = c.photoUrl;
@@ -453,7 +458,7 @@
     }
     if (window.__demoIdent) return;
     var c;
-    if (page === 'treinador' && (c = STORE.loadOnb('treinador')) && c.name && (c.conta || c.dadosSaved)) swap(root, [['Rafael Lima', c.name], ['Rafael', c.name.split(' ')[0]]]);
+    if (page === 'treinador' && (c = treinadorDaqui()) && (c.name || c.semCadastro) && (c.conta || c.dadosSaved)) swap(root, [['Rafael Lima', c.name || 'Sua conta'], ['Rafael', (c.name || 'treinador').split(' ')[0]]]);
     if (page === 'aluno' && (c = STORE.loadOnb('aluno')) && c.name && (c.conta || c.step === 'pronto' || c.step === 'alunoHoje')) swap(root, [['Ana Carolina Souza', c.name], ['Ana Carolina', c.name], ['Ana', c.name.split(' ')[0]]]);
   };
 
