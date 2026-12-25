@@ -7894,5 +7894,13 @@
  "Atende presencial e online": {
   "en": "In-person and online sessions",
   "es": "Atiende presencial y online"
+ },
+ "A partir de": {
+  "en": "From",
+  "es": "Desde"
+ },
+ "Fale com": {
+  "en": "Talk to",
+  "es": "Habla con"
  }
 }

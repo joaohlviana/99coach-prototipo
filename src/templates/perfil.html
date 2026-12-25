@@ -353,11 +353,12 @@
 
   <!-- Barra fixa de contato (G18 · sticky-bar): rodapé no tablet, acima da barra inferior no celular -->
   <sc-if value="{{barOn}}" hint-placeholder-val="{{ false }}">
-  <div class="v4-bar" role="region" aria-label="Próxima etapa"><div class="sticky-bar">
+  <div class="v4-bar" role="region" aria-label="Próxima etapa"><div class="{{barBoxCls}}">
     <span class="av av--sm" style="background: var(--ink-2); color: var(--paper)"><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ true }}"><img loading="lazy" decoding="async" src="{{t.photo}}" alt=""></sc-if><sc-if value="{{t.noPhoto}}" hint-placeholder-val="{{ false }}">{{t.ini}}</sc-if></span>
-    <div class="v4-bar__t"><b style="font-size: 14px">{{A.title}}</b><div style="font-size: 13px; color: var(--text-on-dark)">{{A.barLine}}</div></div>
+    <sc-if value="{{nvBar}}" hint-placeholder-val="{{ true }}"><div class="v4-bar__t"><small>{{barK}}</small><b>{{barV}}</b></div></sc-if>
+    <sc-if value="{{barVelha}}" hint-placeholder-val="{{ false }}"><div class="v4-bar__t"><b style="font-size: 14px">{{A.title}}</b><div style="font-size: 13px; color: var(--text-on-dark)">{{A.barLine}}</div></div></sc-if>
     <sc-if value="{{A.isAnchor}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn--white btn--arrow v4-wrapbtn" onClick="{{goSvc}}"><span class="vfp-cta-s">{{A.short}}</span><span class="vfp-cta-l">{{A.label}}</span><span class="btn__dot"><i class="ic ic--xs i-arrow-r" aria-hidden="true"></i></span></button></sc-if>
-    <sc-if value="{{A.hasAction}}" hint-placeholder-val="{{ true }}"><button type="button" class="{{A.barCls}}" onClick="{{A.go}}"><span class="vfp-cta-s">{{A.short}}</span><span class="vfp-cta-l">{{A.label}}</span><span class="btn__dot"><i class="ic ic--xs i-arrow-r" aria-hidden="true"></i></span></button></sc-if>
+    <sc-if value="{{A.hasAction}}" hint-placeholder-val="{{ true }}"><button type="button" class="{{A.barCls}}" onClick="{{A.go}}"><sc-if value="{{barTemIc}}" hint-placeholder-val="{{ true }}"><i class="{{barIc}}" aria-hidden="true"></i></sc-if><span class="vfp-cta-s">{{A.short}}</span><span class="vfp-cta-l">{{A.label}}</span><sc-if value="{{barSeta}}" hint-placeholder-val="{{ false }}"><span class="btn__dot"><i class="ic ic--xs i-arrow-r" aria-hidden="true"></i></span></sc-if></button></sc-if>
   </div></div>
   </sc-if>
 
