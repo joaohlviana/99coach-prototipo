@@ -7,6 +7,8 @@
   var demo = false;
   try {
     var q = /[?&]demo=([01])/.exec(location.search);
+    // guarda a escolha já aqui: o endereço pode ser trocado antes de o app ler (boot.js)
+    var dm = q ? q[1] : location.hash === '#demo' ? '1' : location.hash === '#produto' ? '0' : ''; if (dm) window.localStorage.setItem('c99.demo', dm);
     demo = q ? q[1] === '1' : (location.hash === '#demo' || window.localStorage.getItem('c99.demo') === '1');
   } catch (_) {}
   // Medição de uso no PostHog: só com a chave do projeto e fora da demonstração. Nada fica gravado no aparelho

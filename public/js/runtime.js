@@ -386,6 +386,7 @@
       order = order.slice(0, pos + 1); order.push(key); pos = order.length - 1;
       entries[key] = { name: name, props: props, state: null, scroll: 0 };
       try { history.pushState({ k: key }, '', urlFor(name, props)); } catch (_) { pushOk = false; }
+      if (pushOk && trocaVersao(name)) return;
       mount(name, props, null, key, function () { scrollLater(0); });
     },
     // "Voltar para a busca": volta de fato quando a tela anterior é a busca; senão abre a busca com o contexto atual
@@ -438,6 +439,23 @@
       homeOn: String(page === 'home'), esporteOn: String(page === 'esporte'), perfilOn: String(page === 'perfil')
     };
   }
+
+  // VERSÃO NOVA · uma aba aberta antes de uma publicação continuaria no código antigo. Ao voltar para a aba ou trocar de
+  // página (no máximo a cada 5 min) confere a versão no ar; se mudou, a próxima página pública abre inteira, já atualizada.
+  var novaV = '', conferidaEm = Date.now();
+  function confereVersao() {
+    if (!window.__V || novaV || Date.now() - conferidaEm < (window.__confereMs || 300000)) return; conferidaEm = Date.now();
+    try { fetch('/shell/version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && /^[a-z0-9]{6,}$/i.test(j.v || '') && j.v !== window.__V) novaV = j.v; }).catch(function () {}); } catch (_) {}
+  }
+  function trocaVersao(name) {
+    if (!novaV) { confereVersao(); return false; }
+    if (!/^(home|esporte|perfil)$/.test(name) || location.hash || location.pathname === '/app') return false;
+    // uma vez por versão: se a página ainda vier antiga, não fica recarregando
+    try { if (sessionStorage.getItem('c99.versao') === novaV) return false; sessionStorage.setItem('c99.versao', novaV); } catch (_) { return false; }
+    try { window.__persist(); } catch (_) {}
+    location.reload(); return true;
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') confereVersao(); });
 
   window.addEventListener('popstate', function (e) {
     var k = e.state && e.state.k;

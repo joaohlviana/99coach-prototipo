@@ -330,7 +330,7 @@
         </div>
       </li></sc-for></ul>
     </section>
-    <sc-if value="{{nv}}" hint-placeholder-val="{{ false }}"><div class="vfp-about">
+    <sc-if value="{{nvSobre}}" hint-placeholder-val="{{ false }}"><div class="vfp-about">
       <span class="vfp-about__k">Sobre este perfil</span>
       <div class="vfp-about__l"><sc-if value="{{claimable}}" hint-placeholder-val="{{ true }}"><span>É o seu perfil? <button type="button" class="v4-reset vfp-about__u" onClick="{{openClaim}}">É meu perfil</button></span></sc-if><button type="button" class="v4-reset" onClick="{{openFix}}"><i class="ic ic--xs i-edit" aria-hidden="true"></i>Corrigir ou retirar dados públicos</button><sc-if value="{{removeNv}}" hint-placeholder-val="{{ false }}"><button type="button" class="v4-reset" onClick="{{openRemove}}"><i class="ic ic--xs i-x" aria-hidden="true"></i>Remover este perfil</button></sc-if><button type="button" class="v4-reset" onClick="{{openReport}}"><i class="ic ic--xs i-alert" aria-hidden="true"></i>Denunciar perfil</button></div>
     </div></sc-if>
