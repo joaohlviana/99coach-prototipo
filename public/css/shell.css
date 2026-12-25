@@ -577,3 +577,26 @@ html body #app .onb-aceite{margin:0;font-size:14px;line-height:1.5;color:var(--t
 html body #app .onb-aceite a,html body #app .onb-checkrow--docs a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 /* campo de texto com várias linhas: a caixa cresce com o texto (antes o texto vazava por cima do rótulo) */
 html body #app .input:has(>textarea){height:auto;align-items:stretch;padding-top:12px;padding-bottom:12px}
+
+/* ÍCONES PADRÃO · voltar, favorito e compartilhar no site inteiro: traço na cor do texto e detalhe na cor da marca (o mesmo desenho dos .k do perfil).
+   Botão de voltar usa sempre i-arrow-l; i-chev-l fica para "anterior" (semana, mês, página). */
+.ic.i-heart{--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E");--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.6 7.2a3 3 0 0 0-4.2 0l-.4.4-.4-.4a3 3 0 0 0-4.2 4.2L12 16l4.6-4.6a3 3 0 0 0 0-4.2z' fill='black' stroke='none'/%3E%3C/svg%3E")}
+.ic.i-share{--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.6 13.5 6.8 4M15.4 6.5l-6.8 4'/%3E%3C/svg%3E");--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3' fill='black' stroke='none'/%3E%3Ccircle cx='6' cy='12' r='3' fill='black' stroke='none'/%3E%3Ccircle cx='18' cy='19' r='3' fill='black' stroke='none'/%3E%3C/svg%3E")}
+.ic.i-arrow-l{--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H5'/%3E%3C/svg%3E");--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m11 6-6 6 6 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E")}
+.ic:is(.i-heart,.i-share,.i-arrow-l){position:relative;background:none;-webkit-mask:none;mask:none}
+.ic:is(.i-heart,.i-share,.i-arrow-l)::before,.ic:is(.i-heart,.i-share,.i-arrow-l)::after{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:var(--a) center/contain no-repeat;mask:var(--a) center/contain no-repeat}
+.ic:is(.i-heart,.i-share,.i-arrow-l)::after{background:var(--brand,#DF0A3D);-webkit-mask-image:var(--b);mask-image:var(--b)}
+/* salvo: coração cheio */
+[aria-pressed="true"] .ic.i-heart{--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E")}
+[aria-pressed="true"] .ic.i-heart::before{background:var(--brand,#DF0A3D)}
+/* tamanhos: 22 no botão redondo, 18 junto de texto */
+html body #app :is(.hdr__ico,.icon-btn,.pghead__back,.onb-back,.vfe-ios__b,.vfs-nb,.p1-heart,.btn--icon)>.ic:is(.i-heart,.i-share,.i-arrow-l){width:22px!important;height:22px!important}
+#app :is(.btn:not(.btn--icon),.link-arrow,.ct-back)>.ic:is(.i-heart,.i-share,.i-arrow-l){width:18px;height:18px}
+/* em botão cheio (vermelho ou preto) o detalhe acompanha o texto */
+:is(.btn--primary,.btn--brand,.btn--dark)>.ic:is(.i-heart,.i-share,.i-arrow-l)::after{background:currentColor}
+/* salvar em cima da foto: mesmo botão branco redondo do perfil */
+#app :is(.tc__fav,.e-fav){display:grid;place-items:center;width:44px;height:44px}
+#app .tc__fav:not(.vfm-fav,.vfe-mfav){top:6px;right:6px}
+.favb{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);color:#121214}
+.favb .ic{width:20px;height:20px}
+.p1-heart.is-on.is-on{background:var(--paper);border-color:var(--line);color:var(--fg)}

@@ -30,7 +30,7 @@
         <button type="button" class="hdr__ico v4-menu" onClick="{{openMenu}}" aria-label="Abrir menu" aria-expanded="{{menuOpen}}"><i class="ic ic--sm i-menu"></i></button>
       </div>
     </div>
-    <div class="vfe-ios v4-only-m"><button type="button" class="vfe-ios__b" onClick="{{goHome}}" aria-label="Voltar para o início"><i class="ic ic--sm i-chev-l"></i></button><button type="button" class="vf-ioslogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button><button type="button" class="vfe-ios__b" onClick="{{openSaved}}" aria-label="Salvos, {{favCount}} profissionais"><i class="ic ic--sm i-heart"></i><sc-if value="{{hasFavs}}" hint-placeholder-val="{{ false }}"><span class="pip"></span></sc-if></button></div>
+    <div class="vfe-ios v4-only-m"><button type="button" class="vfe-ios__b" onClick="{{goHome}}" aria-label="Voltar para o início"><i class="ic ic--sm i-arrow-l"></i></button><button type="button" class="vf-ioslogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button><button type="button" class="vfe-ios__b" onClick="{{openSaved}}" aria-label="Salvos, {{favCount}} profissionais"><i class="ic ic--sm i-heart"></i><sc-if value="{{hasFavs}}" hint-placeholder-val="{{ false }}"><span class="pip"></span></sc-if></button></div>
     <div class="wrap vfe-msearch v4-only-m"><div class="hdr__search vfe-msearch__b" role="group" aria-label="Busca atual: {{ctxLine}}"><button type="button" class="vf-hsb vf-hsb--mod" onClick="{{openMod}}" aria-label="Modalidade {{mod}}, trocar"><i class="ic ic--sm i-search" aria-hidden="true"></i><span class="vf-hsl"><small>Modalidade</small><b>{{mod}}</b></span><i class="ic ic--xs i-chev-d" aria-hidden="true"></i></button><span class="vf-hsep" aria-hidden="true"></span><button type="button" class="vf-hsb vf-hsb--city" onClick="{{openCity}}" aria-label="Onde {{cityLabelShort}}, trocar"><i class="ic ic--sm i-pin" aria-hidden="true"></i><span class="vf-hsl"><small>Onde</small><b>{{cityLabelShort}}</b></span><i class="ic ic--xs i-chev-d" aria-hidden="true"></i></button><sc-if value="{{hasCity}}" hint-placeholder-val="{{ true }}"><button type="button" class="vf-hclr" onClick="{{clearCity}}" aria-label="Limpar cidade e ver todo o Brasil" title="Limpar cidade"><i class="ic ic--xs i-x" aria-hidden="true"></i></button></sc-if></div></div>
   </header>
   <!-- Barra de esportes (Componentes-5 G16) -->
@@ -118,7 +118,7 @@
                 <a class="v4-hit" href="{{t.href}}" data-spa="1" onClick="{{t.open}}" aria-label="Ver perfil de {{t.name}}"></a>
                 <sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ true }}"><span class="{{t.badgeCls}}"><sc-if value="{{t.badgeDot}}" hint-placeholder-val="{{ true }}"><span class="dot"></span></sc-if>{{t.badge}}</span></sc-if>
                 <button type="button" class="vf-hide vf-hidex" onClick="{{t.hide}}" aria-label="{{t.hideLabel}}" title="Não tenho interesse"><i class="ic ic--xs i-x" aria-hidden="true"></i></button>
-                <button type="button" class="{{t.favCls}}" onClick="{{t.fav}}" aria-pressed="{{t.favOn}}" aria-label="{{t.favLabel}}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28c7-4.73 14-10 14-17a6.98 6.98 0 0 0-7-7c-1.8 0-3.58.68-4.95 2.05L16 8.1l-2.05-2.05A6.98 6.98 0 0 0 9 4a6.98 6.98 0 0 0-7 7c0 7 7 12.27 14 17z"/></svg></button>
+                <button type="button" class="{{t.favCls}}" onClick="{{t.fav}}" aria-pressed="{{t.favOn}}" aria-label="{{t.favLabel}}"><span class="favb"><i class="ic i-heart" aria-hidden="true"></i></span></button>
               </div>
               <div class="vfe-mrow v4-only-m">
                 <a class="v4-hit" href="{{t.href}}" data-spa="1" onClick="{{t.open}}" aria-label="Ver perfil de {{t.name}}"></a>
@@ -129,7 +129,7 @@
                   <span class="vfe-mrow__meta"><sc-if value="{{t.rated}}" hint-placeholder-val="{{ true }}"><span class="vfe-mrow__rt"><i class="ic ic--xs i-star"></i>{{t.rating}} ({{t.reviews}})</span></sc-if><span>{{t.mplace}}</span></span>
                   <sc-if value="{{t.hasOffer}}" hint-placeholder-val="{{ true }}"><span class="vfe-mrow__p"><b>{{t.price}}</b> {{t.unit}}</span></sc-if>
                 </span>
-                <button type="button" class="{{t.favCls}} vfe-mfav" onClick="{{t.fav}}" aria-pressed="{{t.favOn}}" aria-label="{{t.favLabel}}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28c7-4.73 14-10 14-17a6.98 6.98 0 0 0-7-7c-1.8 0-3.58.68-4.95 2.05L16 8.1l-2.05-2.05A6.98 6.98 0 0 0 9 4a6.98 6.98 0 0 0-7 7c0 7 7 12.27 14 17z"/></svg></button>
+                <button type="button" class="{{t.favCls}} vfe-mfav" onClick="{{t.fav}}" aria-pressed="{{t.favOn}}" aria-label="{{t.favLabel}}"><span class="favb"><i class="ic i-heart" aria-hidden="true"></i></span></button>
                 <span class="vfe-mrow__chev" aria-hidden="true"><i class="ic ic--sm i-chev-r"></i></span>
               </div>
               <div class="vf-tc__b">

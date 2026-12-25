@@ -14,7 +14,7 @@
   <sc-if value="{{authShell}}" hint-placeholder-val="{{ true }}">
   <header class="onb-top">
     <div class="wrap onb-top__in">
-      <button type="button" class="onb-back" onClick="{{back}}" aria-label="{{backLabel}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+      <button type="button" class="onb-back" onClick="{{back}}" aria-label="{{backLabel}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
       <button type="button" class="v4-reset onb-logo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img class="hdr__logo" src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button>
       <span class="onb-top__step label">{{stepLabel}}</span>
     </div>
@@ -265,7 +265,7 @@
       <div class="snav__me"><span class="av av--sm">{{me.ini}}</span><div class="onb-me"><b>{{me.name}}</b><span>{{me.role}}</span></div><button type="button" class="snav__out" data-sair="1" aria-label="Sair da conta" title="Sair da conta"><i class="ic ic--sm i-logout" aria-hidden="true"></i><span>Sair</span></button></div>
     </nav>
     <div class="onb-main">
-      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><span class="av av--sm onb-mme">{{me.ini}}</span></div>
+      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><span class="av av--sm onb-mme">{{me.ini}}</span></div>
       <main class="onb-page" id="conteudo">
 
       <!-- TRE01 · Hoje do treinador (conta nova): cabeçalho do Hoje do DS, tarefas primeiro -->
@@ -285,7 +285,7 @@
 
       <!-- ACC05/ACC06 · cadastro por seções (DS · edição por seções) -->
       <sc-if value="{{is.cad}}" hint-placeholder-val="{{ false }}">
-        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goHoje}}" aria-label="Voltar para Hoje"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button><div class="pghead__txt"><span class="label">{{cad.saved}}</span><h1 class="pghead__title">Seu cadastro</h1><p class="pghead__sub">Complete por seções, no seu ritmo. Só o básico é obrigatório para publicar; vender exige recebimentos.</p></div></div>
+        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goHoje}}" aria-label="Voltar para Hoje"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button><div class="pghead__txt"><span class="label">{{cad.saved}}</span><h1 class="pghead__title">Seu cadastro</h1><p class="pghead__sub">Complete por seções, no seu ritmo. Só o básico é obrigatório para publicar; vender exige recebimentos.</p></div></div>
         <section class="card onb-sec" aria-labelledby="h-prog">
           <div class="onb-sec__h"><div><h2 id="h-prog" class="onb-h2">{{cad.progress}}</h2><p class="v4-sub">{{cad.summary}}</p></div><span class="{{cad.badgeCls}}">{{cad.badge}}</span></div>
           <div class="bar onb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{cad.total}}" aria-valuenow="{{cad.done}}" aria-label="Cadastro"><span style="{{cad.barW}}"></span></div>
@@ -296,7 +296,7 @@
 
       <!-- Uma seção do cadastro -->
       <sc-if value="{{is.sec}}" hint-placeholder-val="{{ false }}">
-        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goCad}}" aria-label="Voltar para o cadastro"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button><div class="pghead__txt"><span class="label">{{sx.pos}}</span><h1 class="pghead__title">{{sx.title}}</h1><p class="pghead__sub">{{sx.sub}}</p></div></div>
+        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goCad}}" aria-label="Voltar para o cadastro"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button><div class="pghead__txt"><span class="label">{{sx.pos}}</span><h1 class="pghead__title">{{sx.title}}</h1><p class="pghead__sub">{{sx.sub}}</p></div></div>
 
         <!-- Básico -->
         <sc-if value="{{sx.is.basico}}" hint-placeholder-val="{{ false }}">
@@ -519,7 +519,7 @@
 
       <!-- ACC07 · prévia e publicação -->
       <sc-if value="{{is.pub}}" hint-placeholder-val="{{ false }}">
-        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goCad}}" aria-label="Voltar para o cadastro"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button><div class="pghead__txt"><h1 class="pghead__title">Pronto para publicar?</h1><p class="pghead__sub">O que falta não impede o que já está pronto.</p></div></div>
+        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goCad}}" aria-label="Voltar para o cadastro"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button><div class="pghead__txt"><h1 class="pghead__title">Pronto para publicar?</h1><p class="pghead__sub">O que falta não impede o que já está pronto.</p></div></div>
         <div class="onb-pub">
           <section class="card onb-sec" aria-labelledby="h-ck">
             <h2 id="h-ck" class="onb-h2">Checklist</h2>
@@ -549,7 +549,7 @@
 
       <!-- REL01 · convidar aluno -->
       <sc-if value="{{is.convidar}}" hint-placeholder-val="{{ false }}">
-        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goHoje}}" aria-label="Voltar para Hoje"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button><div class="pghead__txt"><h1 class="pghead__title">Convidar aluno</h1><p class="pghead__sub">O aluno aceita uma vez e vocês ficam conectados. Sem cartão e sem Pro.</p></div></div>
+        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goHoje}}" aria-label="Voltar para Hoje"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button><div class="pghead__txt"><h1 class="pghead__title">Convidar aluno</h1><p class="pghead__sub">O aluno aceita uma vez e vocês ficam conectados. Sem cartão e sem Pro.</p></div></div>
         <sc-if value="{{iv.notCreated}}" hint-placeholder-val="{{ true }}">
         <section class="card onb-sec" aria-labelledby="h-cv">
           <h2 id="h-cv" class="onb-h2">Novo convite individual</h2>
@@ -587,7 +587,7 @@
       </sc-if>
 
       <sc-if value="{{is.cta}}" hint-placeholder-val="{{ false }}">
-        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goConta}}" aria-label="Voltar para Conta"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button><div class="pghead__txt"><span class="label">{{cx.code}}</span><h1 class="pghead__title">{{cx.title}}</h1><p class="pghead__sub">{{cx.sub}}</p></div></div>
+        <div class="pghead"><button type="button" class="pghead__back onb-dback" onClick="{{goConta}}" aria-label="Voltar para Conta"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button><div class="pghead__txt"><span class="label">{{cx.code}}</span><h1 class="pghead__title">{{cx.title}}</h1><p class="pghead__sub">{{cx.sub}}</p></div></div>
 
         <!-- ACC11 · idioma e região -->
         <sc-if value="{{cx.is.idioma}}" hint-placeholder-val="{{ false }}">

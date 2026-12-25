@@ -23,7 +23,7 @@
     </sc-if>
     <div class="onb-main mod-main">
       <sc-if value="{{hasSide}}" hint-placeholder-val="{{ true }}">
-      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><sc-if value="{{isOps}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{toggleOm}}" aria-expanded="{{omOpen}}" aria-label="Menu da operação"><i class="ic ic--sm i-menu" aria-hidden="true"></i></button></sc-if><sc-if value="{{hasTabs}}" hint-placeholder-val="{{ true }}"><span class="av av--sm onb-mme">{{me.ini}}</span></sc-if></div>
+      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><sc-if value="{{isOps}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{toggleOm}}" aria-expanded="{{omOpen}}" aria-label="Menu da operação"><i class="ic ic--sm i-menu" aria-hidden="true"></i></button></sc-if><sc-if value="{{hasTabs}}" hint-placeholder-val="{{ true }}"><span class="av av--sm onb-mme">{{me.ini}}</span></sc-if></div>
       </sc-if>
       <sc-if value="{{omOpen}}" hint-placeholder-val="{{ false }}"><div class="mod-om" role="menu" aria-label="Destinos da operação"><sc-for list="{{opsMenu}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" role="menuitem" onClick="{{o.go}}">{{o.label}}</button></sc-for></div></sc-if>
       <main class="onb-page mod-page" id="conteudo">
@@ -1021,7 +1021,7 @@
                     <p class="mod-small mod-muted">{{v.d.recNote}}</p>
                   </section>
                   <sc-if value="{{v.d.showCancelHint}}" hint-placeholder-val="{{ false }}"><div class="alert"><i class="ic ic--sm i-info" aria-hidden="true"></i><div><b>Cancelar a renovação</b>{{v.d.cancelHint}}<div class="a2-mt"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.d.manage}}">Cancelar renovação</button></div></div></div></sc-if>
-                  <button type="button" class="btn btn--ghost btn--sm a2-show-md" onClick="{{v.backToList}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Todas as contratações</button>
+                  <button type="button" class="btn btn--ghost btn--sm a2-show-md" onClick="{{v.backToList}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Todas as contratações</button>
                 </aside>
               </sc-if>
             </div>

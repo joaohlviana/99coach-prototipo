@@ -23,7 +23,7 @@
     </sc-if>
     <div class="onb-main mod-main">
       <sc-if value="{{hasSide}}" hint-placeholder-val="{{ true }}">
-      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><sc-if value="{{isOps}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{toggleOm}}" aria-expanded="{{omOpen}}" aria-label="Menu da operação"><i class="ic ic--sm i-menu" aria-hidden="true"></i></button></sc-if><sc-if value="{{hasTabs}}" hint-placeholder-val="{{ true }}"><span class="av av--sm onb-mme">{{me.ini}}</span></sc-if></div>
+      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><sc-if value="{{isOps}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{toggleOm}}" aria-expanded="{{omOpen}}" aria-label="Menu da operação"><i class="ic ic--sm i-menu" aria-hidden="true"></i></button></sc-if><sc-if value="{{hasTabs}}" hint-placeholder-val="{{ true }}"><span class="av av--sm onb-mme">{{me.ini}}</span></sc-if></div>
       </sc-if>
       <sc-if value="{{omOpen}}" hint-placeholder-val="{{ false }}"><div class="mod-om" role="menu" aria-label="Destinos da operação"><sc-for list="{{opsMenu}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" role="menuitem" onClick="{{o.go}}">{{o.label}}</button></sc-for></div></sc-if>
       <main class="onb-page mod-page" id="conteudo">
@@ -705,7 +705,7 @@
 
       <!-- CONT02 · Conversas antes de contratar -->
       <sc-if value="{{is.contatos}}" hint-placeholder-val="{{ false }}"><div class="ct" data-contatos="1">
-        <button type="button" class="v4-reset ct-back" onClick="{{v.back}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Voltar</button>
+        <button type="button" class="v4-reset ct-back" onClick="{{v.back}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Voltar</button>
         <div><h1 class="ct-h">{{v.title}}</h1><p class="ct-p">{{v.sub}}</p></div>
         <sc-if value="{{v.anon}}" hint-placeholder-val="{{ false }}"><section class="card ct-card"><p class="ct-p">Entre na sua conta para ver suas conversas.</p><button type="button" class="btn btn--primary btn--lg" onClick="{{v.login}}">Entrar</button></section></sc-if>
         <sc-if value="{{v.hasAbas}}" hint-placeholder-val="{{ false }}"><div class="onb-chips" role="group" aria-label="Mostrar"><sc-for list="{{v.abas}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
@@ -717,7 +717,7 @@
 
       <!-- CONT03 · A conversa -->
       <sc-if value="{{is.conversa}}" hint-placeholder-val="{{ false }}"><div class="ct" data-conversa="{{v.id}}">
-        <button type="button" class="v4-reset ct-back" onClick="{{v.back}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Todas as conversas</button>
+        <button type="button" class="v4-reset ct-back" onClick="{{v.back}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Todas as conversas</button>
         <sc-if value="{{v.anon}}" hint-placeholder-val="{{ false }}"><section class="card ct-card"><p class="ct-p">Entre na sua conta para abrir esta conversa.</p><button type="button" class="btn btn--primary btn--lg" onClick="{{v.login}}">Entrar</button></section></sc-if>
         <sc-if value="{{v.loading}}" hint-placeholder-val="{{ false }}"><p class="ct-p" role="status">Abrindo a conversa…</p></sc-if>
         <sc-if value="{{v.fail}}" hint-placeholder-val="{{ false }}"><section class="card ct-card" role="alert"><p class="ct-p">{{v.failMsg}}</p><button type="button" class="btn btn--outline btn--md" onClick="{{v.retry}}">Tentar de novo</button></section></sc-if>
@@ -859,7 +859,7 @@
 
           <!-- artigo aberto: o mesmo modelo de leitura para ajuda, institucional, termos, privacidade, cookies e pagamentos -->
           <sc-if value="{{v.isArt}}" hint-placeholder-val="{{ false }}">
-            <div><button type="button" class="btn btn--ghost btn--sm p2-backlink" onClick="{{v.toIndex}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Ajuda</button></div>
+            <div><button type="button" class="btn btn--ghost btn--sm p2-backlink" onClick="{{v.toIndex}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Ajuda</button></div>
             <div class="pghead"><div class="pghead__txt"><span class="eyebrow eyebrow--plain">{{v.art.cat}}</span><h1 class="pghead__title">{{v.art.title}}</h1><p class="pghead__sub">{{v.art.version}}</p></div></div>
             <div class="mod-grid2">
               <article class="card onb-sec p2-art" aria-label="{{v.art.title}}">
@@ -882,7 +882,7 @@
 
           <!-- contato: abre caso com protocolo -->
           <sc-if value="{{v.isContact}}" hint-placeholder-val="{{ false }}">
-            <div><button type="button" class="btn btn--ghost btn--sm p2-backlink" onClick="{{v.toIndex}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Ajuda</button></div>
+            <div><button type="button" class="btn btn--ghost btn--sm p2-backlink" onClick="{{v.toIndex}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Ajuda</button></div>
             <div class="pghead"><div class="pghead__txt"><h1 class="pghead__title">Falar com o suporte</h1><p class="pghead__sub">Abrir um caso não significa que ele já foi resolvido. Você recebe um protocolo para acompanhar.</p></div></div>
             
             <div class="mod-grid2">
@@ -910,7 +910,7 @@
 
           <!-- acompanhamento do caso -->
           <sc-if value="{{v.isTrack}}" hint-placeholder-val="{{ false }}">
-            <div><button type="button" class="btn btn--ghost btn--sm p2-backlink" onClick="{{v.toIndex}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Ajuda</button></div>
+            <div><button type="button" class="btn btn--ghost btn--sm p2-backlink" onClick="{{v.toIndex}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Ajuda</button></div>
             <div class="pghead"><div class="pghead__txt"><h1 class="pghead__title">Acompanhar solicitação</h1><p class="pghead__sub">Sem precisar de conta: use o protocolo.</p></div></div>
             <div class="mod-grid2">
               <div class="mod-col">
@@ -998,7 +998,7 @@
                   <sc-for list="{{v.labels}}" as="l" hint-placeholder-count="6"><span class="p2-map__lbl" style="{{l.style}}">{{l.name}}</span></sc-for>
                   <sc-for list="{{v.areas}}" as="ar" hint-placeholder-count="3"><span class="{{ar.cls}}" style="{{ar.style}}" aria-hidden="true"></span></sc-for>
                   <sc-for list="{{v.pins}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" style="{{p.style}}" aria-label="{{p.aria}}" aria-pressed="{{p.on}}" onClick="{{p.go}}">{{p.label}}</button></sc-for>
-                  <div class="p2-map__tools"><sc-if value="{{v.zoomed}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn--white btn--sm" onClick="{{v.unzoom}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Toda Londrina</button></sc-if><button type="button" class="btn btn--white btn--sm" onClick="{{v.searchArea}}"><i class="ic ic--sm i-refresh" aria-hidden="true"></i>Buscar nesta área</button></div>
+                  <div class="p2-map__tools"><sc-if value="{{v.zoomed}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn--white btn--sm" onClick="{{v.unzoom}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Toda Londrina</button></sc-if><button type="button" class="btn btn--white btn--sm" onClick="{{v.searchArea}}"><i class="ic ic--sm i-refresh" aria-hidden="true"></i>Buscar nesta área</button></div>
                   <span class="p2-map__legal">Localização aproximada · sem endereço</span>
                 </div>
                 <sc-if value="{{v.hasSel}}" hint-placeholder-val="{{ true }}">
@@ -1196,7 +1196,7 @@
                   </section>
                 </sc-if>
                 <sc-if value="{{v.noReq}}" hint-placeholder-val="{{ false }}"><div class="emp"><span class="emp__ic"><i class="ic ic--sm i-file" aria-hidden="true"></i></span><b>Nenhum pedido encontrado</b><span class="p2-emp__t">Consulte pelo protocolo ao lado.</span></div></sc-if>
-                <div class="mod-row"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toForm}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Fazer outro pedido</button></div>
+                <div class="mod-row"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toForm}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Fazer outro pedido</button></div>
               </sc-if>
             </div>
 

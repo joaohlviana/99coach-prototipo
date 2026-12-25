@@ -23,7 +23,7 @@
     </sc-if>
     <div class="onb-main mod-main">
       <sc-if value="{{hasSide}}" hint-placeholder-val="{{ true }}">
-      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><sc-if value="{{isOps}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{toggleOm}}" aria-expanded="{{omOpen}}" aria-label="Menu da operação"><i class="ic ic--sm i-menu" aria-hidden="true"></i></button></sc-if><sc-if value="{{hasTabs}}" hint-placeholder-val="{{ true }}"><span class="av av--sm onb-mme">{{me.ini}}</span></sc-if></div>
+      <div class="mtop onb-mtop"><sc-if value="{{mtop.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{mtop.back}}" aria-label="Voltar"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button></sc-if><sc-if value="{{mtop.noBack}}" hint-placeholder-val="{{ true }}"><button type="button" class="v4-reset onb-mlogo" onClick="{{goHome}}" aria-label="99Coach, página inicial"><img src="@@IMG:c994186ea30c1564@@" alt="99Coach"></button></sc-if><b class="mtop__t">{{mtop.title}}</b><sc-if value="{{isOps}}" hint-placeholder-val="{{ false }}"><button type="button" class="hdr__ico" onClick="{{toggleOm}}" aria-expanded="{{omOpen}}" aria-label="Menu da operação"><i class="ic ic--sm i-menu" aria-hidden="true"></i></button></sc-if><sc-if value="{{hasTabs}}" hint-placeholder-val="{{ true }}"><span class="av av--sm onb-mme">{{me.ini}}</span></sc-if></div>
       </sc-if>
       <sc-if value="{{omOpen}}" hint-placeholder-val="{{ false }}"><div class="mod-om" role="menu" aria-label="Destinos da operação"><sc-for list="{{opsMenu}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" role="menuitem" onClick="{{o.go}}">{{o.label}}</button></sc-for></div></sc-if>
       <main class="onb-page mod-page" id="conteudo">
@@ -1065,7 +1065,7 @@
               </sc-if>
             </section>
             </sc-if>
-            <section class="mod-card" aria-label="Atalhos"><div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toStudent}}"><i class="ic ic--sm i-user" aria-hidden="true"></i>Voltar ao aluno</button></div></section>
+            <section class="mod-card" aria-label="Atalhos"><div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toStudent}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Voltar ao aluno</button></div></section>
           </aside>
         </div>
       </sc-if>
@@ -1209,7 +1209,7 @@
               </sc-if>
             </section>
             <section class="mod-card" aria-label="Atalhos">
-              <div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.files}}"><i class="ic ic--sm i-folder" aria-hidden="true"></i>Arquivos privados</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toStudent}}"><i class="ic ic--sm i-user" aria-hidden="true"></i>Voltar ao aluno</button></div>
+              <div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.files}}"><i class="ic ic--sm i-folder" aria-hidden="true"></i>Arquivos privados</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toStudent}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Voltar ao aluno</button></div>
             </section>
           </aside>
         </div>
@@ -1327,7 +1327,7 @@
               <sc-if value="{{v.hasPhases}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--block" onClick="{{v.gen}}"><i class="ic ic--sm i-eye" aria-hidden="true"></i>Gerar prévia</button></sc-if>
               <p class="mod-small mod-muted">Toda geração tem prévia. Assistência de IA é opcional e nunca aprova nem reserva sozinha.</p>
             </section>
-            <section class="mod-card" aria-label="Atalhos"><div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.calendar}}"><i class="ic ic--sm i-calendar" aria-hidden="true"></i>Voltar ao calendário</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.review}}"><i class="ic ic--sm i-checksq" aria-hidden="true"></i>Revisar programação resultante</button></div></section>
+            <section class="mod-card" aria-label="Atalhos"><div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.calendar}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Voltar ao calendário</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.review}}"><i class="ic ic--sm i-checksq" aria-hidden="true"></i>Revisar programação resultante</button></div></section>
           </aside>
         </div>
       </sc-if>
@@ -1371,7 +1371,7 @@
               </sc-for>
             </sc-if>
             <sc-if value="{{v.noList}}" hint-placeholder-val="{{ false }}"><div class="emp"><span class="emp__ic"><i class="ic i-edit" aria-hidden="true"></i></span><b>Nenhuma nota sobre {{v.first}}</b><span class="mod-muted mod-small">Escreva ao lado. Notas são privadas por padrão.</span></div></sc-if>
-            <section class="mod-card" aria-label="Atalhos"><div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.talk}}"><i class="ic ic--sm i-message" aria-hidden="true"></i>Abrir conversa</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toStudent}}"><i class="ic ic--sm i-user" aria-hidden="true"></i>Voltar ao aluno</button></div></section>
+            <section class="mod-card" aria-label="Atalhos"><div class="t2-links"><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.talk}}"><i class="ic ic--sm i-message" aria-hidden="true"></i>Abrir conversa</button><button type="button" class="btn btn--ghost btn--sm" onClick="{{v.toStudent}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Voltar ao aluno</button></div></section>
           </aside>
         </div>
       </sc-if>
@@ -1710,7 +1710,7 @@
         <sc-if value="{{v.loaded}}" hint-placeholder-val="{{ true }}">
         <div class="pghead t3-head">
           <div class="pghead__txt"><span class="{{v.originCls}}">{{v.origin}}</span><h1 class="pghead__title t3-title">{{v.name}}</h1><p class="pghead__sub">{{v.sub}}</p></div>
-          <div class="pghead__act t3-only-desk"><button type="button" class="{{v.favCls}}" aria-pressed="{{v.favOn}}" onClick="{{v.toggleFav}}"><i class="ic ic--sm i-star" aria-hidden="true"></i>{{v.favLabel}}</button><button type="button" class="{{v.addCls}}" aria-disabled="{{v.addOff}}" onClick="{{v.add}}">{{v.addLabel}}</button></div>
+          <div class="pghead__act t3-only-desk"><button type="button" class="{{v.favCls}}" aria-pressed="{{v.favOn}}" onClick="{{v.toggleFav}}"><i class="ic ic--sm i-heart" aria-hidden="true"></i>{{v.favLabel}}</button><button type="button" class="{{v.addCls}}" aria-disabled="{{v.addOff}}" onClick="{{v.add}}">{{v.addLabel}}</button></div>
         </div>
 
         <div class="mod-grid2">
@@ -1779,7 +1779,7 @@
         <sc-if value="{{v.hasDest}}" hint-placeholder-val="{{ false }}"><p class="mod-small mod-muted">Destino: {{v.destLabel}} · <button type="button" class="onb-link" onClick="{{v.toggleDest}}">trocar</button></p></sc-if>
         <div class="onb-actions onb-actions--row">
           <button type="button" class="{{v.addCls}}" aria-disabled="{{v.addOff}}" onClick="{{v.add}}">{{v.addLabel}}</button>
-          <button type="button" class="{{v.favCls}} btn--lg t3-only-mob" aria-pressed="{{v.favOn}}" onClick="{{v.toggleFav}}"><i class="ic ic--sm i-star" aria-hidden="true"></i>{{v.favLabel}}</button>
+          <button type="button" class="{{v.favCls}} btn--lg t3-only-mob" aria-pressed="{{v.favOn}}" onClick="{{v.toggleFav}}"><i class="ic ic--sm i-heart" aria-hidden="true"></i>{{v.favLabel}}</button>
           <button type="button" class="btn btn--ghost btn--lg" onClick="{{v.toSelection}}">Voltar à seleção</button>
         </div>
         </sc-if>
@@ -1872,7 +1872,7 @@
               <button type="button" class="v4-reset t3-exrow__sel" role="checkbox" aria-checked="{{e.on}}" aria-label="Selecionar {{e.name}}" onClick="{{e.toggle}}"><span class="{{e.checkCls}}" aria-hidden="true"><i class="ic ic--xs i-check"></i></span></button>
               <button type="button" class="v4-reset t3-exrow__main" onClick="{{e.view}}"><span class="lrow__t"><b>{{e.name}}</b><span>{{e.meta}}</span></span></button>
               <span class="{{e.originCls}}">{{e.origin}}</span>
-              <button type="button" class="{{e.favCls}}" aria-pressed="{{e.favOn}}" aria-label="{{e.favLabel}}" onClick="{{e.fav}}"><i class="ic ic--sm i-star" aria-hidden="true"></i></button>
+              <button type="button" class="{{e.favCls}}" aria-pressed="{{e.favOn}}" aria-label="{{e.favLabel}}" onClick="{{e.fav}}"><i class="ic ic--sm i-heart" aria-hidden="true"></i></button>
             </li>
             </sc-for>
           </ul>
@@ -2561,7 +2561,7 @@
 
           <aside class="mod-col t5-ag__det" aria-label="Detalhe do compromisso">
             <sc-if value="{{v.hasSel}}" hint-placeholder-val="{{ true }}">
-              <button type="button" class="btn btn--ghost btn--sm t5-only-m" onClick="{{v.backList}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i>Voltar à lista</button>
+              <button type="button" class="btn btn--ghost btn--sm t5-only-m" onClick="{{v.backList}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i>Voltar à lista</button>
               <sc-if value="{{v.hasDone}}" hint-placeholder-val="{{ false }}"><div class="alert alert--ok" role="status"><i class="ic ic--sm i-check" aria-hidden="true"></i><div><b>Feito</b>{{v.done}}</div></div></sc-if>
               <sc-if value="{{v.sRemarcado}}" hint-placeholder-val="{{ false }}"><div class="alert alert--ok" role="status"><i class="ic ic--sm i-check" aria-hidden="true"></i><div><b>Remarcado</b>{{v.remText}}</div></div></sc-if>
               <sc-if value="{{v.sIncerto}}" hint-placeholder-val="{{ false }}"><div class="alert alert--warn" role="alert"><i class="ic ic--sm i-refresh" aria-hidden="true"></i><div><b>Resultado incerto</b>A remarcação foi enviada, mas a confirmação não chegou. Consultamos antes de repetir: nada é feito duas vezes.<div class="t5-alert__act"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.recheck}}">Consultar de novo</button></div></div></div></sc-if>
@@ -2771,7 +2771,7 @@
           <section class="mod-card t5-conv" aria-label="Conversa">
             <sc-if value="{{v.hasConv}}" hint-placeholder-val="{{ true }}">
               <div class="t5-conv__hd">
-                <button type="button" class="btn btn--ghost btn--icon btn--sm t5-only-m" aria-label="Voltar à lista de conversas" onClick="{{v.backList}}"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn--ghost btn--icon btn--sm t5-only-m" aria-label="Voltar à lista de conversas" onClick="{{v.backList}}"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
                 <span class="av av--md">{{v.ini}}</span>
                 <div class="t5-conv__who"><b>{{v.name}}</b><span>{{v.link}}</span></div>
                 <button type="button" class="btn btn--outline btn--sm" onClick="{{v.goContext}}"><i class="ic ic--sm i-user" aria-hidden="true"></i><span class="t5-hide-xs">Abrir contexto</span></button>
@@ -3025,7 +3025,7 @@
       <!-- T6 · FT01 Habilitar recebimentos -->
       <sc-if value="{{is.ft01}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.back}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.back}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">{{v.country}}</span><h1 class="pghead__title">Habilitar recebimentos</h1><p class="pghead__sub">Prepare seus recebimentos: o cadastro é feito no provedor de pagamentos e você volta para cá.</p></div>
           <sc-if value="{{v.canGo}}" hint-placeholder-val="{{ true }}"><div class="pghead__act t6-desk"><button type="button" class="btn btn--primary" onClick="{{v.openProv}}">Continuar no provedor</button></div></sc-if>
         </div>
@@ -3050,7 +3050,7 @@
       <!-- T6 · FT09 Conta e requisitos -->
       <sc-if value="{{is.ft09}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">{{v.updated}}</span><h1 class="pghead__title">Conta e requisitos</h1><p class="pghead__sub">O que falta para receber, explicado em um lugar.</p></div>
           <sc-if value="{{v.provClosed}}" hint-placeholder-val="{{ true }}"><div class="pghead__act t6-desk"><button type="button" class="btn btn--primary" onClick="{{v.openProv}}">Atualizar no provedor</button></div></sc-if>
         </div>
@@ -3097,7 +3097,7 @@
       <sc-if value="{{is.ft03}}" hint-placeholder-val="{{ false }}">
         <sc-if value="{{v.isList}}" hint-placeholder-val="{{ true }}">
           <div class="pghead t6-head">
-            <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+            <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
             <div class="pghead__txt"><span class="eyebrow">Outubro 2026 · BRL</span><h1 class="pghead__title">Vendas</h1><p class="pghead__sub">{{v.l.totals}}</p></div>
             <div class="pghead__act"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.exportar}}"><i class="ic ic--sm i-download" aria-hidden="true"></i>Exportar</button></div>
           </div>
@@ -3120,7 +3120,7 @@
 
         <sc-if value="{{v.isDetail}}" hint-placeholder-val="{{ false }}">
           <div class="pghead t6-head">
-            <button type="button" class="pghead__back onb-dback" onClick="{{v.goList}}" aria-label="Voltar às vendas"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+            <button type="button" class="pghead__back onb-dback" onClick="{{v.goList}}" aria-label="Voltar às vendas"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
             <div class="pghead__txt"><span class="eyebrow">{{v.d.sub}}</span><h1 class="pghead__title">{{v.d.title}}</h1></div>
             <div class="pghead__act"><span class="{{v.d.stCls}}">{{v.d.st}}</span><sc-if value="{{v.d.hasPartial}}" hint-placeholder-val="{{ false }}"><span class="badge badge--risk">reembolso parcial</span></sc-if></div>
           </div>
@@ -3160,7 +3160,7 @@
       <!-- T6 · FT05 Política de liberação -->
       <sc-if value="{{is.ft05}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">{{v.rule}} · R6</span><h1 class="pghead__title">Política de liberação</h1><p class="pghead__sub">Por que um valor ainda não está disponível e quando deve liberar.</p></div>
         </div>
         <sc-if value="{{v.hasAlert}}" hint-placeholder-val="{{ false }}"><div class="{{v.aCls}}" role="status"><i class="ic ic--sm i-info" aria-hidden="true"></i><div class="t6-alert__t"><b>{{v.aT}}</b>{{v.aS}}</div><sc-if value="{{v.aHasBtn}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.aGo}}">{{v.aBtn}}</button></sc-if></div></sc-if>
@@ -3216,7 +3216,7 @@
       <sc-if value="{{is.ft04}}" hint-placeholder-val="{{ false }}">
         <sc-if value="{{v.isList}}" hint-placeholder-val="{{ true }}">
           <div class="pghead t6-head">
-            <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+            <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
             <div class="pghead__txt"><span class="eyebrow">{{v.l.eyebrow}}</span><h1 class="pghead__title">Extrato</h1><p class="pghead__sub">Entradas, taxas, ajustes, retenções, liberações, reembolsos e envios em uma lista única.</p></div>
             <div class="pghead__act"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.exportar}}"><i class="ic ic--sm i-download" aria-hidden="true"></i>Exportar este recorte</button></div>
           </div>
@@ -3249,7 +3249,7 @@
         </sc-if>
         <sc-if value="{{v.isDetail}}" hint-placeholder-val="{{ false }}">
           <div class="pghead t6-head">
-            <button type="button" class="pghead__back onb-dback" onClick="{{v.goList}}" aria-label="Voltar ao extrato"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+            <button type="button" class="pghead__back onb-dback" onClick="{{v.goList}}" aria-label="Voltar ao extrato"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
             <div class="pghead__txt"><span class="eyebrow">{{v.d.sub}}</span><h1 class="pghead__title">{{v.d.title}}</h1></div>
           </div>
           <div class="mod-grid2">
@@ -3277,7 +3277,7 @@
       <!-- T6 · FT12 Relatório e exportação financeira -->
       <sc-if value="{{is.ft12}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">Relatório do período</span><h1 class="pghead__title">Relatório financeiro</h1><p class="pghead__sub">O arquivo representa o mesmo recorte do extrato. Não é uma nova fonte de números.</p></div>
         </div>
         <sc-if value="{{v.hasAlert}}" hint-placeholder-val="{{ false }}"><div class="{{v.aCls}}" role="status"><i class="ic ic--sm i-alert" aria-hidden="true"></i><div class="t6-alert__t"><b>{{v.aT}}</b>{{v.aS}}</div><button type="button" class="btn btn--outline btn--sm" onClick="{{v.aGo}}">{{v.aBtn}}</button></div></sc-if>
@@ -3313,7 +3313,7 @@
       <!-- T6 · FT06 Repasse manual (se adotado) -->
       <sc-if value="{{is.ft06}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">Só se o modelo tiver repasse manual</span><h1 class="pghead__title">Pedir repasse</h1><p class="pghead__sub">Repassar para sua conta. Hoje seus repasses são automáticos; esta tela mostra como seria o modo manual.</p></div>
         </div>
         <sc-if value="{{v.hasAlert}}" hint-placeholder-val="{{ false }}"><div class="{{v.aCls}}" role="status"><i class="ic ic--sm i-alert" aria-hidden="true"></i><div class="t6-alert__t"><b>{{v.aT}}</b>{{v.aS}}</div><button type="button" class="btn btn--outline btn--sm" onClick="{{v.aGo}}">{{v.aBtn}}</button></div></sc-if>
@@ -3333,7 +3333,7 @@
       <!-- T6 · FT07 Histórico de repasses -->
       <sc-if value="{{is.ft07}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">Transferências para conta conectada</span><h1 class="pghead__title">Histórico de repasses</h1><p class="pghead__sub">Da 99Coach para sua conta no provedor. A chegada ao banco aparece em Envios bancários.</p></div>
           <div class="pghead__act"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.goEnvios}}">Envios ao banco</button></div>
         </div>
@@ -3363,7 +3363,7 @@
       <!-- T6 · FT08 Envios bancários -->
       <sc-if value="{{is.ft08}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">{{v.mode}}</span><h1 class="pghead__title">Envios bancários</h1><p class="pghead__sub">Envio ao banco feito pelo provedor. Previsão de chegada não é confirmação de crédito.</p></div>
           <div class="pghead__act"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.goExtrato}}">Ver extrato</button></div>
         </div>
@@ -3389,7 +3389,7 @@
       <!-- T6 · FT10 Reembolsos, disputas e saldo negativo -->
       <sc-if value="{{is.ft10}}" hint-placeholder-val="{{ false }}">
         <div class="pghead t6-head">
-          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-chev-l" aria-hidden="true"></i></button>
+          <button type="button" class="pghead__back onb-dback" onClick="{{v.goHub}}" aria-label="Voltar a Recebimentos"><i class="ic ic--sm i-arrow-l" aria-hidden="true"></i></button>
           <div class="pghead__txt"><span class="eyebrow">Reembolsos, disputas e saldo negativo</span><h1 class="pghead__title">Casos financeiros</h1><p class="pghead__sub">Casos que precisam de atenção, com valor, prazo e efeito no extrato.</p></div>
         </div>
         <sc-if value="{{v.hasAlert}}" hint-placeholder-val="{{ false }}"><div class="{{v.aCls}}" role="status"><i class="ic ic--sm i-alert" aria-hidden="true"></i><div class="t6-alert__t"><b>{{v.aT}}</b>{{v.aS}}</div><sc-if value="{{v.aHasBtn}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn--outline btn--sm" onClick="{{v.aGo}}">{{v.aBtn}}</button></sc-if></div></sc-if>
