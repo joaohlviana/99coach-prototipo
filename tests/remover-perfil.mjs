@@ -13,8 +13,8 @@ await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', (r) => { const u = r.r
 const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
 await p.goto('http://localhost:5173/treinador/' + alvo, { waitUntil: 'load' }); await p.waitForTimeout(3500);
 let t = await p.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
-console.log('1 caixa de contato:', /Fale com \S+/.test(t) && /Instagram/.test(t), '| sem linhas repetidas:', !/Instagram abre fora da 99Coach/.test(t), '| reivindicar:', (await p.locator('.vfp-crow[data-tip="Reivindique e acesse seu perfil"]').count()) === 1, '| remover:', /Remover este perfil/.test(t));
-await p.evaluate(() => [...document.querySelectorAll('#app .vfp-crow button')].find((x) => x.innerText.trim() === 'Remover').click()); await p.waitForTimeout(1500);
+console.log('1 caixa de contato:', /Fale com \S+/.test(t) && /Instagram/.test(t), '| sem linhas repetidas:', !/Instagram abre fora da 99Coach/.test(t), '| reivindicar:', (await p.locator('.vfp-about button', { hasText: /^É meu perfil$/ }).count()) === 1, '| mesmo modelo do cadastrado, sem selo de verificado:', (await p.locator('#app .vfp-nvh').count()) === 1 && (await p.locator('#app .vfp-mhero').count()) === 0 && (await p.locator('#app .vfp-selo').count()) === 0 && !/Conta verificada|Entrar em contato/.test(t), '| remover:', /Remover este perfil/.test(t));
+await p.evaluate(() => [...document.querySelectorAll('#app .vfp-about button')].find((x) => x.innerText.trim() === 'Remover este perfil').click()); await p.waitForTimeout(1500);
 console.log('2 abre a tela do pedido:', /#publico-perfilpedido-/.test(p.url()));
 await p.fill('#app textarea', 'Não autorizo meus dados neste site.');
 await p.evaluate(() => [...document.querySelectorAll('#app button')].find((x) => /^Enviar pedido/.test(x.innerText.trim())).click()); await p.waitForTimeout(1200);

@@ -1550,6 +1550,8 @@ html,body{margin:0;background:#EFEDEA}
 .vfp-aceita .k{width:18px;height:18px}
 .vfp-aceita:not(:has(.k)){padding-left:14px}
 .vfp-nvh__selos{display:none}
+/* perfil só com o essencial (sem dados extras nem abas): o cartão fecha com o mesmo respiro de cima */
+.vfp-id:has(.vfp-nvh):not(:has(.cx-fatos,.vfp-tabs)){padding-bottom:32px}
 /* celular: a foto inteira (1:1) no cartão, sem nada por cima, e o nome logo abaixo */
 @media (max-width:599px){
   .vfp-ios .vfp-ib{width:44px;height:44px}
@@ -1564,4 +1566,6 @@ html,body{margin:0;background:#EFEDEA}
   .vfp-nvh__selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .vfp-nvh__selos .vfp-selo{min-height:32px;padding:0 13px 0 10px}
   .vfp-mtabs{margin-top:16px}
+  .vfp-id:has(.vfp-nvh):not(:has(.cx-fatos)){padding-bottom:20px}
+  .vfp-nvh__selos:not(:has(*)){display:none}
 }

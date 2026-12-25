@@ -344,17 +344,18 @@ class Component extends DCLogic {
     // seção vazia não aparece para visitante: só o dono vê o que falta preencher
     const mine = own || ownReal;
     const realContato = x.realLive ? (x.receives === false ? () => window.NAV.toSearch(this) : irContato('')) : null;
-    // ---------- perfil do próprio treinador (cadastro, não importado): layout enxuto ----------
-    const nv = !TR[x.id] && !x.imported && !x.pending;
+    // ---------- página do treinador: um modelo só, para quem se cadastrou e para o perfil importado ----------
+    // importado: sem selo de conta verificada, sem texto inventado, e o contato é o Instagram
+    const nv = !TR[x.id] && !x.pending, nvImp = nv && !!x.imported;
     const nvFirst = x.first || String(x.name || '').split(' ')[0];
     const nvSport = (x.crumb && x.crumb.sport) || String(x.role || '').split(/ e |, /)[0].replace(/^Treinador(a)? de /, '');
     const nvCity = x.city && !/não informado|Atende online/i.test(x.city) ? x.city : (/online/i.test(x.formats || '') ? 'Online' : '');
-    const nvLang = (/em (.+)$/.exec(t.lang || '') || [])[1] || '';
-    const nvFmt = String(x.formats || '').toLowerCase();
+    const nvLang = (/em (.+)$/.exec((nvImp ? x.lang : t.lang) || '') || [])[1] || '';
+    const nvFmt = String(x.formats || '').replace(' (informação pública)', '').toLowerCase();
     const nvAtende = (nvFmt && !/não informado/.test(nvFmt) ? 'Atende ' + nvFmt + (nvLang ? ', em ' + nvLang : '') : (nvLang ? 'Atende em ' + nvLang : ''));
     // textos do treinador: aparecem curtos e abrem inteiros em "Ler mais"
     const nvBio = nv && x.bio && String(x.bio).trim().indexOf(String(x.pitch || '#').trim().slice(0, 60)) !== 0 ? String(x.bio).trim() : '';
-    const nvComo = nv ? (nvBio || !x.bio ? String(t.pitch || '').trim() : String(x.bio).trim()) : '';
+    const nvComo = nv && !nvImp ? (nvBio || !x.bio ? String(t.pitch || '').trim() : String(x.bio).trim()) : '';
     const ab = st.abre || {}, nvCurto = 190;
     const nvTexto = (k, t0, v) => { const on = !!ab[k], longo = v.length > nvCurto; return { t: t0, ic: 'k k-' + (k === 'como' ? 'programa' : 'aluno'), v: on ? v : v.replace(/\s*\n+\s*/g, ' '), cls: 'cx-txt' + (longo && !on ? ' is-curto' : ''), more: longo, moreL: on ? 'Ler menos' : 'Ler mais', aria: (on ? 'Ler menos: ' : 'Ler mais: ') + t0, exp: String(on), rot: on ? 'transform: rotate(180deg)' : '', toggle: () => set({ abre: Object.assign({}, ab, { [k]: !on }) }) }; };
     const nvTextos = nv ? [nvComo ? nvTexto('como', 'Como trabalho', nvComo) : null, nvBio ? nvTexto('bio', 'Sobre mim', nvBio) : null].filter(Boolean) : [];
@@ -446,7 +447,7 @@ class Component extends DCLogic {
       favOn: String(!!st.fav), favIc: st.fav ? 'color: var(--brand)' : '', nvFavIc: 'k k-favorito' + (st.fav ? '-on' : ''), favLabel: st.fav ? 'Salvo' : 'Salvar', toggleFav, favNote: !!st.favNote, undoFav: () => set({ fav: false, favNote: false }), openShare: open('share', { copied: false }),
       claimable: !own && !(nv && x.realLive), openClaim: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('claim', { claim: x.imported ? 'inicio' : 'conflito' }), openExt: x.imported || nv ? igGo : open('ext'), igHref: 'https://www.instagram.com/' + encodeURIComponent(String(x.ext || '').replace(/^@/, '')) + '/', extSide: !!x.ext && !podeFalar, igTrack: () => { try { if (window.TRACK) window.TRACK('contact.intent_started', { trainer_slug: x.id, canal: 'instagram' }); } catch (_) {} },
       nv, nvNo: !nv, nvFirst, nvSport, nvCity, nvAtende, nvPitch: t.pitch, nvRev: nv && nvNota, hasRev1: x.reviews.length > 0, nvStars: '★★★★★', nvRevSub: x.n === 1 ? 'de aluno com contratação concluída' : 'de alunos com contratação concluída',
-      nvSide: podeFalar, nvAceita: x.avail === 'aceita', nvLotado: x.avail === 'nao', nvPrecos, hasNvPrecos: nvPrecos.length > 0, nvTemP: !!nvMenor, nvDe: nvServ.length > 1 ? 'Serviços a partir de' : 'Serviço', nvPreco: nvMenor ? nvMenor.price : '', nvPrecoU: nvMenor ? nvMenor.unit : '', nvSemP: !nvMenor, nvFale: 'Fale com ' + nvFirst, nvVerSv: nvServ.length > 1, nvVerSvL: 'Ver os ' + nvServ.length + ' serviços', nvGrupos, nvFiltros, hasNvFiltros: !!(nvTem.online && nvTem.presencial), nvPaga: x.recebe ? 'Você paga pelo site, com segurança, e tem 7 dias para desistir.' : 'O pagamento é feito direto com ' + nvFirst + ', pelo meio que vocês combinarem. Mensagem não é contratação.',
+      nvImp, nvDono: nv && !nvImp, nvSide: podeFalar || (nvImp && !!A && !ownReal && !own), nvSemC: nvImp && !x.ext, temAbas: !nv || anchors.length > 1, removeNv: !!(nvImp && window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')), nvAceita: x.avail === 'aceita', nvLotado: x.avail === 'nao', nvPrecos, hasNvPrecos: nvPrecos.length > 0, nvTemP: !!nvMenor, nvDe: nvServ.length > 1 ? 'Serviços a partir de' : 'Serviço', nvPreco: nvMenor ? nvMenor.price : '', nvPrecoU: nvMenor ? nvMenor.unit : '', nvSemP: !nvMenor, nvFale: 'Fale com ' + nvFirst, nvVerSv: nvServ.length > 1, nvVerSvL: 'Ver os ' + nvServ.length + ' serviços', nvGrupos, nvFiltros, hasNvFiltros: !!(nvTem.online && nvTem.presencial), nvPaga: x.recebe ? 'Você paga pelo site, com segurança, e tem 7 dias para desistir.' : 'O pagamento é feito direto com ' + nvFirst + ', pelo meio que vocês combinarem. Mensagem não é contratação.',
       nvTextos, nvFatos, hasNvFatos: nvFatos.length > 0,
       anchors, bioOpen: !!st.bio, bioExp: String(!!st.bio), bioLabel: st.bio ? 'Ler menos' : 'Ler mais', toggleBio: () => set({ bio: !st.bio }),
       sSlots: !x.imported, sFaq: !x.pending && !x.imported, sMsgNo: false,
@@ -456,7 +457,7 @@ class Component extends DCLogic {
       showSlots: x.id === 'rafael', noSlots: x.id !== 'rafael', noSlotsText: x.avail === 'nao' ? x.first + ' não está recebendo novos alunos; a agenda não é exibida.' : x.imported ? 'Perfis importados não mostram agenda.' : x.first + ' não publicou agenda. Os horários são combinados depois da contratação ou do aceite.', slotDays, mapOff: !st.map, mapOn: !!st.map, loadMap: () => set({ map: true }),
       reviews, revBtn: x.reviews.length > 3, revBtnLabel: st.revMore ? 'Mostrar menos' : 'Mostrar mais avaliações', moreRev: () => set({ revMore: !st.revMore }), goRev: () => { set({ sec: 'Avaliações' }); goSec('avaliacoes'); },
       openFix: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('fix'), openReport: (window.REAL && window.REAL.has(x.id) && !document.documentElement.classList.contains('demo')) ? () => GO('@publico', { s: 'perfilpedido', id: x.id }) : open('report'),
-      hasA: !!A && !podeFalar, A: podeFalar ? Object.assign({}, A, { barLine: isFinite(nvMin) ? 'A partir de ' + brl(nvMin) : 'Tire suas dúvidas', barCls: 'btn btn--brand v4-wrapbtn' }) : (A || {}), goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
+      hasA: !!A && !podeFalar && !(nvImp && !ownReal && !own), A: nvImp && A && x.ext && !ownReal && !own ? Object.assign({}, A, { barCls: 'btn btn--brand v4-wrapbtn' }) : podeFalar ? Object.assign({}, A, { barLine: isFinite(nvMin) ? 'A partir de ' + brl(nvMin) : 'Tire suas dúvidas', barCls: 'btn btn--brand v4-wrapbtn' }) : (A || {}), goSvc: () => { set({ sec: 'Ofertas' }); goSec('ofertas'); }, showPicker, picker, barOn, others,
       sheetOn: !!raw, sh, close, payOpts, dlgCls: 'card v4-sheet' + (st.sheet === 'menu' ? ' v4-sheet--menu' : ''), sheetTop: st.y + 'px', toastTop: st.ty + 'px',
       vline: LINE[x.id] || (x.role + ' · ' + x.city), vrole: x.role + ' · ' + x.city + ({ rafael: ' · Centro e Zona Sul', gabriel: ' · Gleba Palhano', carolina: ' · Zona Sul' }[x.id] || ''), dist, how, hasHow: how.length > 0, faqs,
       faqSub: x.id === 'rafael' ? 'Respostas escritas pelo Rafael. Regras de pagamento e reembolso são da 99Coach.' : '',

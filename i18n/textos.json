@@ -7886,5 +7886,13 @@
  "Para o aluno conhecer seu trabalho. Nunca pedimos senha.": {
   "en": "So clients can see your work. We never ask for your password.",
   "es": "Para que el alumno conozca tu trabajo. Nunca pedimos tu contraseña."
+ },
+ "Atende presencial": {
+  "en": "In-person sessions",
+  "es": "Atiende presencial"
+ },
+ "Atende presencial e online": {
+  "en": "In-person and online sessions",
+  "es": "Atiende presencial y online"
  }
 }
