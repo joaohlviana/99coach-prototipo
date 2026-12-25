@@ -66,7 +66,7 @@ class Component extends DCLogic {
     const waitName = () => { try { const h = document.querySelector('#ssr h1'); return h ? h.textContent.trim() : ''; } catch (_) { return ''; } };
     const pend = st.rid && !(window.REAL && window.REAL.perfil(st.rid)) ? (() => { const nm = waitName() || 'Carregando…'; return { id: st.rid, name: nm, first: nm.split(' ')[0], photo: '', ini: nm.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase(), role: '', city: '', formats: '', lang: '', avail: 'importado', imported: false, pending: true, crumb: { sport: '', slug: '', city: '' }, cref: 'na', avg: '', n: 0, ext: '', pitch: '', bio: '', offers: [], progs: [], creds: [], where: [], map: '', reviews: [] }; })() : null;
     const x = pend || (st.rid && window.REAL && window.REAL.perfil(st.rid)) || TR[WHO[st.scn]];
-    const removed = st.scn === 'retirado';
+    const removed = st.scn === 'retirado' || !!(pend && window.__RETIRADOS && window.__RETIRADOS[st.rid]); // o banco respondeu que o perfil saiu do ar
     const own = st.user === 'rafael';
     const preview = own && st.preview;
     // perfil real: o login de demonstração ("Criar conta mínima" do protótipo) não vale; a conta real vem da sessão

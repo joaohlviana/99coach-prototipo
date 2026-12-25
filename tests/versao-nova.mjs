@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs';
 const { chromium } = (await import('node:module')).createRequire('/')(process.env.PW); let falhas = 0; const ok = (n, c, x) => { if (!c) falhas++; console.log((c ? '✓ ' : '✗ ') + n + (c || x == null ? '' : ' → ' + JSON.stringify(x).slice(0, 300))); };
 const cat = JSON.parse(readFileSync(new URL('../public/data/treinadores.json', import.meta.url), 'utf8')).items, alvo = cat.find((x) => x[9] === 'importado' && x[6])[0];
-const b = await chromium.launch(), vazio = (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, contentType: 'application/json', body: '[]' });
+let existe = true; const b = await chromium.launch(), nome = cat.find((x) => x[0] === alvo)[1];
+const vazio = (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, contentType: 'application/json', body: JSON.stringify(existe && r.request().url().includes('slug=eq.' + alvo) ? [{ slug: alvo, origin: 'importado', external_handle: '@teste', offers: [], reviews: [] }] : []) });
 const abre = async (init) => { const c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.route('**/rycaxboqkkiopjdecgld.supabase.co/**', vazio); if (init) await c.addInitScript(init); return c; };
 {
   const c = await abre(() => { window.__confereMs = 1; }); let no = '"igual"', cargas = 0, pedidos = 0;
@@ -20,5 +21,9 @@ for (const [modo, url] of [['link', '/treinador/' + alvo], ['navegando', '/app']
   const p = await c.newPage(); await p.goto('http://localhost:5173' + url, { waitUntil: 'load' }); await p.waitForFunction(() => window.NAV, null, { timeout: 20000 }); if (modo === 'navegando') await p.waitForFunction((s) => window.REAL && REAL.has(s), alvo, { timeout: 15000 }); if (modo === 'navegando') await p.evaluate((s) => NAV.go('perfil', { id: s, rid: s }, null), alvo);
   await p.waitForFunction(() => document.querySelector('#app .vfp-nvh .vfp-nvh__sp'), null, { timeout: 15000 }).catch(() => {});
   const r = await p.evaluate(() => [window.__v.length, !!document.querySelector('#app .vfp-nvh .vfp-nvh__sp'), location.pathname, document.getElementById('app').innerText.replace(/\s+/g, ' ').slice(0, 120)]); ok('perfil importado (' + modo + '): sempre o modelo novo, também carregando', r[0] === 0 && r[1], r); await c.close();
+}
+{
+  existe = false; const c = await abre(null), p = await c.newPage(); await p.goto('http://localhost:5173/treinador/' + alvo, { waitUntil: 'load' }); await p.waitForFunction(() => window.__RETIRADOS && document.querySelector('#app h1'), null, { timeout: 20000 }); await p.waitForTimeout(1500);
+  const t = await p.evaluate(() => document.getElementById('app').innerText); ok('perfil retirado do ar: a tela explica, sem ficar carregando', /não está mais|retirad|indispon|removid/i.test(t) && !(await p.locator('#app .vfp-nvh').count()), t.replace(/\s+/g, ' ').slice(0, 200)); await c.close();
 }
 await b.close(); console.log(falhas ? falhas + ' FALHA(S)' : 'TUDO OK'); process.exit(falhas ? 1 : 0);

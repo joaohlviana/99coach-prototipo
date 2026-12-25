@@ -2,7 +2,7 @@
 const { chromium } = (await import('node:module')).createRequire('/')(process.env.PW);
 const b = await chromium.launch(); const ctx = await b.newContext(); let falhas = 0; const errs = [];
 const ok = (nome, ...c) => { if (c.some((x) => !x)) falhas++; console.log(nome + ':', c.join(' ')); };
-await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', (r) => { const m = /slug=eq\.([a-z0-9-]+)/.exec(r.request().url()); return r.fulfill({ status: 200, contentType: 'application/json', body: m && /role_line/.test(r.request().url()) ? JSON.stringify([{ slug: m[1], origin: 'importado', external_handle: '@teste', offers: [], reviews: [] }]) : '[]' }); });
 const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(String(e)));
 const PT = /Musculação|Corrida|Alongamento|Lutas|Natação/;
 for (const [u, h, nome] of [['/en/sports', /sports and activities/i, 'Strength training'], ['/es/deportes', /deportes y modalidades/i, 'Musculación']]) {

@@ -490,7 +490,7 @@
       if (!r.ok || !Array.isArray(r.data)) return legacy();
       var d = r.data.filter(function (x) { return x && x.slug === id; })[0] || null;
       // o banco respondeu e o perfil não está publicado (retirado ou nunca publicado): some daqui e do cache, sem voltar pela API antiga
-      if (!d) { delete details[id]; save('c99.perfis', details); if (byId[id]) { items = items.filter(function (x) { return x.id !== id; }); delete byId[id]; cache = {}; } (window.__RETIRADOS = window.__RETIRADOS || {})[id] = 1; rerender(); return; }
+      if (!d) { HID[id] = 1; /* a lista semanal, se chegar depois, não traz o perfil de volta */ delete details[id]; save('c99.perfis', details); if (byId[id]) { items = items.filter(function (x) { return x.id !== id; }); delete byId[id]; cache = {}; } (window.__RETIRADOS = window.__RETIRADOS || {})[id] = 1; rerender(); return; }
       keep(doBanco(d));
     });
   }

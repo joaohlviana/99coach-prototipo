@@ -9,7 +9,8 @@ const calls = [];
 await ctx.route('**/rycaxboqkkiopjdecgld.supabase.co/**', (r) => { const u = r.request().url(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json' };
   if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 200, headers: cors, body: '{}' });
   if (/rpc\/submit_removal_request/.test(u)) { calls.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, headers: cors, body: JSON.stringify({ protocol: 'RM-T1', status: 'recebido', kind: 'retirar', repeated: false, paused: true }) }); }
-  return r.fulfill({ status: 200, headers: cors, body: '[]' }); });
+  // até ser removido, o perfil existe no banco
+  return r.fulfill({ status: 200, headers: cors, body: !calls.length && u.includes('slug=eq.' + alvo) ? JSON.stringify([{ slug: alvo, origin: 'importado', external_handle: '@teste', offers: [], reviews: [] }]) : '[]' }); });
 const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
 await p.goto('http://localhost:5173/treinador/' + alvo, { waitUntil: 'load' }); await p.waitForTimeout(3500);
 let t = await p.evaluate(() => document.getElementById('app').innerText.replace(/\s+/g, ' '));
