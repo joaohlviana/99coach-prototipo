@@ -7,6 +7,11 @@ for (const f of readdirSync(D)) for (const m of readFileSync(new URL(f, D), 'utf
   if (volta && !['arrow-l', 'search'].includes(m[2]) || fav && m[2] !== 'heart') ruins.push(f + ': ' + m[2] + ' ' + m[3]);
 }
 ok('todo botão de voltar usa a mesma seta e todo favorito usa o coração', !ruins.length, ruins);
+{ // cada esporte tem um desenho próprio, da coleção de duas cores
+  const js = readFileSync(new URL('../public/js/sports.js', import.meta.url), 'utf8'), w = {}; new Function('window', js)(w); const L = w.SPORTS.list, visto = {}, erro = [];
+  for (const e of L) { const src = w.SPORTS.icon(e.id); let svg = ''; try { svg = readFileSync(new URL('../public' + src, import.meta.url), 'utf8'); } catch (_) {} if (!/^\/img\/esportes\//.test(src) || !/#121214/.test(svg) || !/#DF0A3D/.test(svg) || visto[svg]) erro.push(e.id + (visto[svg] ? ' = ' + visto[svg] : '')); visto[svg] = e.id; }
+  ok(L.length + ' esportes, cada um com o seu ícone', L.length >= 44 && !erro.length, erro);
+}
 const b = await chromium.launch();
 for (const [w, h] of [[390, 844], [1280, 860]]) {
   const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); await p.goto('http://localhost:5173/app?demo=1'); await p.waitForFunction(() => window.NAV && document.querySelector('#app .tc__fav'), null, { timeout: 15000 });

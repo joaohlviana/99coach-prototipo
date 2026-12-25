@@ -600,3 +600,5 @@ html body #app :is(.hdr__ico,.icon-btn,.pghead__back,.onb-back,.vfe-ios__b,.vfs-
 .favb{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);color:#121214}
 .favb .ic{width:20px;height:20px}
 .p1-heart.is-on.is-on{background:var(--paper);border-color:var(--line);color:var(--fg)}
+/* ícones dos esportes (public/img/esportes): duas cores; em fundo preto usa a pasta claro/ (traço branco) */
+html body #app :is(.rail__item img,.v4-opts .opt img,.v4-opts .opt.is-on img,.vfm-sp__i img,.vfm-sp[aria-pressed="true"] .vfm-sp__i img,.sx-spi,.lrow__ic img,.sport-dots img){filter:none}

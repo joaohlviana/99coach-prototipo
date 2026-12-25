@@ -42,15 +42,16 @@ class Component extends DCLogic {
     const SP = window.SPORTS.ordered(window.REAL && window.REAL.sportCounts()).map((x) => [x.id, x.label, window.SPORTS.icon(x.id)])
     { const HO = ['crossfit', 'musculacao', 'funcional', 'corrida', 'pilates', 'yoga', 'natacao', 'lutas', 'ciclismo', 'danca']; const head = HO.map((id) => SP.find((x) => x[0] === id)); SP.splice(0, 10, ...head); }
     // fora da demonstração a lista começa por "Todos os esportes"
-    if (!document.documentElement.classList.contains('demo')) SP.unshift(['todos', 'Todos os esportes', '/img/todos-esportes.svg']);
+    if (!document.documentElement.classList.contains('demo')) SP.unshift(['todos', 'Todos os esportes', '/img/esportes/todos.svg']);
     const sp = SP.find((x) => x[0] === S.sport) || SP[0];
     const sportLabel = sp[1];
     const pickSport = (id) => () => set({ sport: id, hidden: {}, sheet: null, toast: null });
     // clicar em um esporte abre a página do esporte (com a cidade e o formato já escolhidos)
     const goSport = (id) => () => { try { window.localStorage.setItem('c99.tela.busca', '1'); } catch (_) {} set({ sport: id, hidden: {}, sheet: null, toast: null }); window.NAV.go('esporte', { mod: id === 'todos' ? 'Todos os esportes' : window.NAV.modOf(id) }, this); };
-    const chips = SP.map(([id, label, ic]) => ({ label, icon: ic, cls: 'rail__item' + (S.sport === id ? ' is-on' : ''), on: S.sport === id ? 'true' : 'false', pick: goSport(id) }));
-    const allSports = SP.map(([id, label, ic]) => ({ label, icon: ic, cls: 'opt' + (S.sport === id ? ' is-on' : ''), pick: goSport(id) }));
-    const editSports = SP.slice(0, 6).map(([id, label, ic]) => ({ label, icon: ic, cls: 'opt' + (S.sport === id ? ' is-on' : ''), pick: () => set({ sport: id, hidden: {} }) }));
+    const claro = (id, ic) => (S.sport === id ? ic.replace('/img/esportes/', '/img/esportes/claro/') : ic); // selecionado fica em fundo preto
+    const chips = SP.map(([id, label, ic]) => ({ label, icon: ic, iconM: claro(id, ic), cls: 'rail__item' + (S.sport === id ? ' is-on' : ''), on: S.sport === id ? 'true' : 'false', pick: goSport(id) }));
+    const allSports = SP.map(([id, label, ic]) => ({ label, icon: claro(id, ic), cls: 'opt' + (S.sport === id ? ' is-on' : ''), pick: goSport(id) }));
+    const editSports = SP.slice(0, 6).map(([id, label, ic]) => ({ label, icon: claro(id, ic), cls: 'opt' + (S.sport === id ? ' is-on' : ''), pick: () => set({ sport: id, hidden: {} }) }));
     const goals = [['Ganhar força', 'musculacao', 'Musculação'], ['Condicionamento', 'crossfit', 'CrossFit'], ['Começar a correr', 'corrida', 'Corrida'], ['Mobilidade e postura', 'pilates', 'Pilates']].map(([label, id, to]) => ({ label, to, pick: goSport(id) }));
 
     const PRD = !document.documentElement.classList.contains('demo');

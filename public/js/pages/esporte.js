@@ -357,7 +357,7 @@ class Component extends DCLogic {
     // ---------- v4 · Design System ----------
     const TINTS = { forca: 'var(--sp-forca)', funcional: 'var(--sp-funcional)', corrida: 'var(--sp-corrida)', lutas: 'var(--sp-lutas)', mente: 'var(--sp-mente)', agua: 'var(--sp-agua)' };
     const HERO = (m) => window.SPORTS.hero(m);
-    const RAILS = (PRD ? [[TODOS, '/img/todos-esportes.svg']] : []).concat(SPL.map((x) => [x.label, window.SPORTS.icon(x.id)]));
+    const RAILS = (PRD ? [[TODOS, '/img/esportes/todos.svg']] : []).concat(SPL.map((x) => [x.label, window.SPORTS.icon(x.id)]));
     const COACH = { 'Rafael Lima': 'bdc7ef1c8dbf05558c3bf8d575fc3a04', 'Larissa Nunes': 'eeb5e0340d20ffe1859010e8d3911dc0', 'Gabriel Santos': '4534df06b7d037ae994cb151849342b0', 'Marcos Almeida': '848c200425592389106d38549e36440a', 'Bruno Teixeira': '349006eab36388172034672605e15a49', 'Renata Lopes': 'cdd8dbf615cdeed2e5c5bd489c64e674' };
     const tintOf = (m) => window.SPORTS.tint(m);
     const dd = st.dd || '';
