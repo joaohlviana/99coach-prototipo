@@ -45,7 +45,7 @@ async function pessoa(uid, papel, vp) {
     return j(200, []);
   });
   const p = await ctx.newPage(); p.setDefaultTimeout(6000); p.errs = []; p.on('pageerror', (e) => /Transition was skipped/.test(e.message) || p.errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load|ERR_/.test(m.text())) p.errs.push(m.text().slice(0, 200)); });
-  await p.goto('http://localhost:5173/app', { waitUntil: 'load' });
+  await p.goto('http://localhost:5173/app', { waitUntil: 'load' }); await p.waitForFunction(() => window.PAGES && window.PAGES.onboarding && window.STORE && window.NAV, null, { timeout: 20000 });
   if (papel) { await p.evaluate(([u, w, n]) => { localStorage.setItem('c99.sessao', JSON.stringify({ access_token: 'tok-' + u, refresh_token: 'r', user: { id: u, email: u + '@x.com' } })); const C = PAGES.onboarding.Comp; STORE.saveOnb(Object.assign(C.prototype.base.call(C.prototype, w, ''), { name: n, dadosSaved: true, conta: true, step: w === 'treinador' ? 'hoje' : 'pronto', scn: '' })); }, [uid, papel, NOME[uid]]); await p.reload({ waitUntil: 'load' }); }
   await p.waitForFunction(() => window.REAL && window.REAL.has && window.REAL.has('jb-teste'), null, { timeout: 20000 });
   return p;
