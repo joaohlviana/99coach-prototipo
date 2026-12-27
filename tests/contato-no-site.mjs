@@ -8,5 +8,6 @@ const p = await c.newPage(); await p.goto(B + '/', { waitUntil: 'load' }); await
 const link = () => p.evaluate((e) => document.querySelectorAll('#app .ftr a[href="mailto:' + e + '"]').length, E);
 ok('app: rodapé da página inicial', (await link()) === 1); await p.evaluate(() => NAV.go('esporte', {}, null)); await p.waitForTimeout(1200); ok('app: rodapé da busca', (await link()) === 1);
 await p.goto(B + '/app#publico-ajuda', { waitUntil: 'load' }); await p.locator('#app button:visible', { hasText: 'Falar com o suporte' }).first().click(); await p.locator(`#app a[href="mailto:${E}"]:visible`).first().waitFor({ timeout: 10000 }); ok('app: falar com o suporte mostra o e-mail', true);
+const cor = await p.evaluate(() => { const s = getComputedStyle(document.querySelector('#app .p2 .btn--primary')); return [s.color, s.backgroundColor]; }); ok('app: texto do botão de enviar aparece', cor[0] === 'rgb(255, 255, 255)' && cor[1] !== cor[0], cor);
 if (process.env.FOTOS) await p.screenshot({ path: process.env.FOTOS + '/contato-ajuda.png' });
 await b.close(); console.log(falhas ? falhas + ' FALHA(S)' : 'TUDO OK'); process.exit(falhas ? 1 : 0);
