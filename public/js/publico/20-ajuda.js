@@ -8,23 +8,26 @@
         { id: 'cancelamento', h: 'Cancelamento', body: 'Assinaturas podem ser canceladas em Minhas contratações. O acesso segue até o fim do ciclo já pago, salvo outra condição informada na própria oferta.' },
         { id: 'reembolso', h: 'Reembolso', body: 'Prazos e condições seguem a política aprovada de cada oferta. A regra que aparece aqui é a mesma da oferta; quando a oferta não informa a política, pergunte ao treinador antes de contratar.', rule: true }
       ], links: [['Ver condições de uma oferta', '@servico'], ['Minhas contratações', 'FC07']] },
-    { id: 'privacidade', cat: 'conta', title: 'Privacidade e dados', version: '01/10/2026', lead: 'Que dados a 99Coach usa, para quê, e como pedir acesso, correção ou exclusão.',
+    { id: 'privacidade', cat: 'conta', title: 'Privacidade e dados', version: '26/12/2026', lead: 'Que dados a 99Coach usa, para quê, e como pedir acesso, correção ou exclusão.',
       sections: [
         { id: 'coleta', h: 'O que usamos', body: 'Dados de conta, contratações e mensagens, para que o serviço funcione. Nada é vendido a terceiros.' },
         { id: 'saude', h: 'Dados de saúde', body: 'Respostas sobre saúde ficam só entre você e o treinador que você autorizou. Nunca aparecem em páginas públicas.' },
-        { id: 'pedidos', h: 'Seus pedidos', body: 'Acesso, correção e exclusão ficam em Privacidade e dados, dentro da sua conta.' }
+        { id: 'pedidos', h: 'Seus pedidos', body: 'Acesso, correção e exclusão ficam em Privacidade e dados, dentro da sua conta.' },
+        { id: 'contato', h: 'Contato', body: 'Escreva para contato@99coach.com.br.' }
       ], links: [['Privacidade e dados', 'ACC13']] },
-    { id: 'perfil', cat: 'conta', title: 'Perfis criados de fonte pública', version: '12/10/2026', lead: 'Alguns perfis são montados com informações públicas, como Instagram, antes de o treinador entrar na 99Coach.',
+    { id: 'perfil', cat: 'conta', title: 'Perfis criados de fonte pública', version: '26/12/2026', lead: 'Alguns perfis são montados com informações públicas, como Instagram, antes de o treinador entrar na 99Coach.',
       sections: [
         { id: 'origem', h: 'De onde vêm os dados', body: 'Usamos só o que o próprio profissional já publicou: nome, foto e perfil do Instagram, modalidades e cidade. Cada perfil importado vem marcado como montado com dados públicos. Não publicamos endereço, telefone, preço nem avaliações.' },
         { id: 'corrigir', h: 'Corrigir ou retirar', body: 'Qualquer pessoa citada pode pedir correção ou retirada, sem criar conta. Você recebe um protocolo para acompanhar.' },
-        { id: 'reivindicar', h: 'Reivindicar', body: 'Reivindicar é diferente de retirar: você assume o perfil e passa a editá-lo. Excluir uma conta é outro pedido.' }
+        { id: 'reivindicar', h: 'Reivindicar', body: 'Reivindicar é diferente de retirar: você assume o perfil e passa a editá-lo. Excluir uma conta é outro pedido.' },
+        { id: 'contato', h: 'Contato', body: 'Escreva para contato@99coach.com.br.' }
       ], links: [['Corrigir perfil', 'PUB12']] },
-    { id: 'termos', cat: 'politicas', title: 'Termos de uso', version: '15/09/2026', lead: 'Regras de uso da 99Coach para alunos, treinadores e visitantes.',
+    { id: 'termos', cat: 'politicas', title: 'Termos de uso', version: '26/12/2026', lead: 'Regras de uso da 99Coach para alunos, treinadores e visitantes.',
       sections: [
         { id: 'quem', h: 'Quem pode usar', body: 'Pessoas a partir de 18 anos. Para criar a conta, você confirma a idade no cadastro.' },
         { id: 'contratacao', h: 'Contratações', body: 'O acompanhamento é combinado entre aluno e treinador. Pagamento, cancelamento e reembolso seguem o artigo Pagamentos e reembolsos.' },
-        { id: 'conteudo', h: 'Conteúdo publicado', body: 'Quem publica responde pelo que publica. Denúncias abrem um caso com protocolo.' }
+        { id: 'conteudo', h: 'Conteúdo publicado', body: 'Quem publica responde pelo que publica. Denúncias abrem um caso com protocolo.' },
+        { id: 'contato', h: 'Contato', body: 'Escreva para contato@99coach.com.br.' }
       ], links: [] },
     { id: 'cookies', cat: 'politicas', title: 'Cookies', version: '01/10/2026', lead: 'Cookies necessários e opcionais, e como mudar sua escolha.',
       sections: [

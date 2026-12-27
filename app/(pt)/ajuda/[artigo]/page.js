@@ -33,7 +33,7 @@ export default async function Artigo({ params }) {
       </article>
       <section aria-labelledby="h-outros"><h2 id="h-outros">Outros artigos</h2>
         <ul className="ssr-chips">{outros.map((x) => <li key={x.id}><a href={x.url}>{x.title}</a></li>)}</ul>
-        <p style={{ marginTop: 16 }}>Precisa de ajuda com um caso seu? <a href="/app#publico-ajuda">Fale com o suporte</a>.</p>
+        <p style={{ marginTop: 16 }}>Precisa de ajuda com um caso seu? <a href="/app#publico-ajuda">Fale com o suporte</a> ou escreva para <a href="mailto:contato@99coach.com.br">contato@99coach.com.br</a>.</p>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trilha).replace(/</g, '\\u003c') }} />
     </Shell>

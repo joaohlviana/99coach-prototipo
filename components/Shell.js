@@ -42,7 +42,7 @@ export function Rodape() {
         <div><b>Para treinar</b><a href="/">Treinadores</a><a href="/#esportes">Esportes</a><a href="/cidades">Cidades</a><a href="/worldwide">Mundo todo</a></div>
         <div><b>Para treinadores</b><a href="/sou-treinador">Sou treinador</a><a href="/app#onboarding-entrar">Entrar no painel</a></div>
         <div><b>Esportes</b><a href="/treinadores/musculacao">Musculação</a><a href="/treinadores/funcional">Funcional</a><a href="/treinadores/pilates">Pilates</a><a href="/treinadores/corrida">Corrida</a></div>
-        <div><b>Ajuda</b><a href="/ajuda">Central de ajuda</a><a href="/ajuda/termos">Termos</a><a href="/ajuda/privacidade">Privacidade</a></div>
+        <div><b>Ajuda</b><a href="/ajuda">Central de ajuda</a><a href="/ajuda/termos">Termos</a><a href="/ajuda/privacidade">Privacidade</a><a href="mailto:contato@99coach.com.br">contato@99coach.com.br</a></div>
       </div>
       <div className="ssr-foot__word" aria-hidden="true">99Coach · mais que treino</div>
       <span className="ssr-foot__m">© 2026 99coach</span>

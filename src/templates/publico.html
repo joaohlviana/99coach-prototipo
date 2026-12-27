@@ -903,6 +903,7 @@
               <aside class="mod-col" aria-label="Antes de enviar">
                 <section class="card onb-sec"><h2 class="onb-h2">Antes de enviar</h2><p class="p2-p">Cobrança, cancelamento e reembolso seguem a mesma regra da oferta.</p><button type="button" class="btn btn--outline" onClick="{{v.openPay}}">Ler Pagamentos e reembolsos</button></section>
                 <section class="card onb-sec"><h2 class="onb-h2">Corrigir ou remover um perfil</h2><p class="p2-p">Use o botão na página do próprio perfil: o pedido gera um protocolo e não precisa de conta.</p></section>
+                <sc-if value="{{v.realSupport}}" hint-placeholder-val="{{ true }}"><section class="card onb-sec"><h2 class="onb-h2">Por e-mail</h2><p class="p2-p">Escreva para <b data-no-tr="1">contato@99coach.com.br</b>.</p><a class="btn btn--outline" href="mailto:contato@99coach.com.br">Enviar e-mail</a></section></sc-if>
                 <sc-if value="{{v.realSupport}}" hint-placeholder-val="{{ true }}"><section class="card onb-sec"><h2 class="onb-h2">Também pelo Instagram</h2><p class="p2-p">Se preferir, escreva para <b>@99coach.oficial</b>.</p><a class="btn btn--outline" href="https://www.instagram.com/99coach.oficial/" target="_blank" rel="noopener">Abrir @99coach.oficial</a></section></sc-if>
               </aside>
             </div>

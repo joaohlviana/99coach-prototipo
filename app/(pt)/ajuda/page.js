@@ -19,7 +19,7 @@ export default function Ajuda() {
       <nav className="ssr-crumb" aria-label="Você está em"><a href="/">Início</a> › <span>Central de ajuda</span></nav>
       <section className="ssr-hero">
         <h1>Central de ajuda</h1>
-        <p>Regras de pagamento, privacidade e uso da 99coach. Não achou a resposta? <a href="/app#publico-ajuda">Fale com o suporte</a>: você recebe um protocolo para acompanhar.</p>
+        <p>Regras de pagamento, privacidade e uso da 99coach. Não achou a resposta? <a href="/app#publico-ajuda">Fale com o suporte</a>: você recebe um protocolo para acompanhar. Ou escreva para <a href="mailto:contato@99coach.com.br">contato@99coach.com.br</a>.</p>
       </section>
       {grupos.map((g) => (
         <section key={g.k} aria-labelledby={'h-' + g.k}><h2 id={'h-' + g.k}>{g.label}</h2>

@@ -41,7 +41,7 @@ export default function ShellIdioma({ l, children, route, espera, folha, dados }
           <div><b>{F[l].train}</b><a href={hr(l, '/')}>{x.navCoaches}</a><a href={hr(l, '/') + '#sports'}>{x.navSports}</a><a href={hr(l, '/worldwide')}>{x.cities}</a></div>
           <div><b>{F[l].coaches}</b><a href="/app#onboarding-treinador">{x.navIamCoach}</a><a href="/app#onboarding-entrar">{x.navLogin}</a></div>
           <div><b>{x.navSports}</b>{['musculacao', 'funcional', 'pilates', 'corrida'].map((k) => <a key={k} href={hr(l, '/treinadores/' + k)}>{esporteNome(l, k, k)}</a>)}</div>
-          <div><b>{F[l].helpH}</b><a href="/app#publico-ajuda">{x.help}</a><a href="/app#publico-ajuda-termos">{x.terms}</a><a href="/app#publico-ajuda-privacidade">{x.privacy}</a></div>
+          <div><b>{F[l].helpH}</b><a href="/app#publico-ajuda">{x.help}</a><a href="/app#publico-ajuda-termos">{x.terms}</a><a href="/app#publico-ajuda-privacidade">{x.privacy}</a><a href="mailto:contato@99coach.com.br">contato@99coach.com.br</a></div>
         </div>
         <div className="ssr-foot__word" aria-hidden="true">99Coach</div>
         <span className="ssr-foot__m">© 2026 99coach</span>

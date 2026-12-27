@@ -86,7 +86,7 @@ Deno.serve(async (_req: Request) => {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [row.email], subject, text, html }),
+      body: JSON.stringify({ from: FROM, reply_to: "contato@99coach.com.br", to: [row.email], subject, text, html }),
     });
     if (r.ok) {
       enviados++;

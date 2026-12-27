@@ -11,6 +11,10 @@ Informações importantes para quem lê o site de forma automática:
 - O site não publica avaliações, preços ou disponibilidade que o treinador não tenha informado.
 - As áreas com conta (`/app`) não são públicas e não devem ser rastreadas.
 
+## Contato
+
+- E-mail: contato@99coach.com.br
+
 ## Páginas principais
 
 - [Página inicial](https://www.99coach.com.br/): busca de treinadores por modalidade, cidade e formato

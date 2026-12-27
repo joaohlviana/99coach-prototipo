@@ -19,7 +19,7 @@ export default function Home() {
       <link rel="preload" as="image" href="/img/570416df9063df47-m.webp" fetchPriority="high" media="(max-width: 599px)" />
       <link rel="preload" as="image" href="/img/570416df9063df47.webp" fetchPriority="high" media="(min-width: 600px)" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
-        { '@context': 'https://schema.org', '@type': 'Organization', name: '99coach', url: SITE + '/', logo: SITE + '/icon.png', sameAs: ['https://www.instagram.com/99coach_'] },
+        { '@context': 'https://schema.org', '@type': 'Organization', name: '99coach', url: SITE + '/', logo: SITE + '/icon.png', email: 'contato@99coach.com.br', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'contato@99coach.com.br', availableLanguage: ['pt-BR', 'en', 'es'] }, sameAs: ['https://www.instagram.com/99coach_'] },
         { '@context': 'https://schema.org', '@type': 'WebSite', name: '99coach', url: SITE + '/', inLanguage: 'pt-BR', potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: SITE + '/buscar?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }
       ]).replace(/</g, '\\u003c') }} />
       <section className="ssr-hero">

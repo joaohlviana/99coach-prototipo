@@ -7910,5 +7910,17 @@
  "Não deu para copiar. Toque e segure no link para copiar.": {
   "en": "Could not copy. Touch and hold the link to copy it.",
   "es": "No se pudo copiar. Mantén presionado el enlace para copiarlo."
+ },
+ "Enviar e-mail": {
+  "en": "Send email",
+  "es": "Enviar correo"
+ },
+ "Escreva para contato@99coach.com.br.": {
+  "en": "Write to contato@99coach.com.br.",
+  "es": "Escribe a contato@99coach.com.br."
+ },
+ "Escreva para": {
+  "en": "Write to",
+  "es": "Escribe a"
  }
 }
