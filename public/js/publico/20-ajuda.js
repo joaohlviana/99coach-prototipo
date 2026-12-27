@@ -212,7 +212,7 @@
         look: function () {
           var id = String(lookQ).trim().toUpperCase();
           if (real) {
-            if (!mine[id]) { ctx.setUi({ lookErr: 'Este protocolo não foi aberto neste aparelho. Por segurança, a consulta só funciona no aparelho em que você enviou. Se precisar, escreva para @99coach.oficial no Instagram com o protocolo.' }); return; }
+            if (!mine[id]) { ctx.setUi({ lookErr: 'Este protocolo não foi aberto neste aparelho. Por segurança, a consulta só funciona no aparelho em que você enviou. Se precisar, escreva para @99coach_ no Instagram com o protocolo.' }); return; }
             ctx.setUi({ caseId: id, lookErr: '', justSent: false, rcAsk: '' }); return;
           }
           var f = DB.find('p2_casos', id);

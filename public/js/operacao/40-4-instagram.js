@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   DB.seed('o4_ig', {
-    conta: '@99coach.oficial',
+    conta: '@99coach_',
     caps: [
       { id: 'perfil', name: 'Leitura de perfil', longo: 'Ler perfil público', escopo: 'instagram_basic', amb: 'produção', estado: 'aprovado', prox: '—', comprovada: '20/10', validade: '20/01' },
       { id: 'msg', name: 'Mensagens', longo: 'Receber mensagens', escopo: 'instagram_manage_messages', amb: 'produção', estado: 'em revisão', prox: 'aguardar provedor', comprovada: '—', validade: '—' }
@@ -131,7 +131,7 @@
   /* ===================== OPS18.B · fluxo de claim ===================== */
   var PV = {
     ok: ['Tudo certo', 'Abra o direct, envie o código e volte aqui. A confirmação aparece sozinha.'],
-    nodm: ['Link não abre DM pronta', 'Copie o código e abra o app do Instagram manualmente. Envie para @99coach.oficial.'],
+    nodm: ['Link não abre DM pronta', 'Copie o código e abra o app do Instagram manualmente. Envie para @99coach_.'],
     conta: ['Conta errada', 'A mensagem veio de @x. Envie de @thiago.coach.'],
     codigo: ['Código expirado', 'Este código passou de 30 min. Gere um código novo; o anterior não vale mais.'],
     tentativas: ['Tentativas esgotadas', 'Revisão manual em até [prazo a aprovar]. Você recebe aviso no app.'],
@@ -160,7 +160,7 @@
         acts: [{ label: 'Seguir para OPS03', cls: 'btn--primary btn--sm', fn: function () { GO('OPS03'); } }],
         alerts: alerts,
         main: [O4.card({ title: 'Instrução copiável', parts: [
-          P.preview('Código · 99C-7F3K · vale 30 min', 'Envie 99C-7F3K pelo direct de @thiago.coach para @99coach.oficial. O código vale 30 min.', 'Exemplo sintético. O código real não aparece em suporte, URL ou analytics.'),
+          P.preview('Código · 99C-7F3K · vale 30 min', 'Envie 99C-7F3K pelo direct de @thiago.coach para @99coach_. O código vale 30 min.', 'Exemplo sintético. O código real não aparece em suporte, URL ou analytics.'),
           P.steps(flow),
           P.btns([
             { label: 'Copiar código', cls: step === 0 ? 'btn--primary btn--sm' : 'btn--outline btn--sm', ic: 'clipboard', fn: go(1, 'Código copiado (simulação).') },

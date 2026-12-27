@@ -424,12 +424,12 @@
             <sc-if value="{{g.demo}}" hint-placeholder-val="{{ true }}">
             <sc-if value="{{g.s.intro}}" hint-placeholder-val="{{ true }}">
               <div class="field"><label class="field__label" for="ci-h">Seu perfil no Instagram</label><div class="input"><i class="ic ic--sm i-instagram" aria-hidden="true"></i><input id="ci-h" type="text" value="{{g.handle}}" onInput="{{g.setHandle}}"></div></div>
-              <ol class="onb-steps"><li><span class="onb-steps__n">1</span><div><b>Copie a mensagem</b><span class="v4-sub">Ela tem um código de referência.</span></div></li><li><span class="onb-steps__n">2</span><div><b>Envie {{g.fromTxt}} para @99coach.oficial</b><span class="v4-sub">Conta oficial da 99Coach para receber a prova.</span></div></li><li><span class="onb-steps__n">3</span><div><b>Volte e cole o código que respondermos</b><span class="v4-sub">Não pedimos sua senha nem o código de login do Instagram.</span></div></li></ol>
+              <ol class="onb-steps"><li><span class="onb-steps__n">1</span><div><b>Copie a mensagem</b><span class="v4-sub">Ela tem um código de referência.</span></div></li><li><span class="onb-steps__n">2</span><div><b>Envie {{g.fromTxt}} para @99coach_</b><span class="v4-sub">Conta oficial da 99Coach para receber a prova.</span></div></li><li><span class="onb-steps__n">3</span><div><b>Volte e cole o código que respondermos</b><span class="v4-sub">Não pedimos sua senha nem o código de login do Instagram.</span></div></li></ol>
               <div class="v4-row"><button type="button" class="btn btn--primary" onClick="{{g.copyMsg}}">Copiar mensagem</button></div>
             </sc-if>
             <sc-if value="{{g.s.instr}}" hint-placeholder-val="{{ false }}">
               <div class="alert alert--ok"><i class="ic ic--sm i-check" aria-hidden="true"></i><div><b>Mensagem copiada</b>“Quero confirmar meu perfil na 99Coach. Ref. K7Q-21”</div></div>
-              <p class="v4-sub">Se o Instagram não abrir a conversa, procure @99coach.oficial e cole a mensagem.</p>
+              <p class="v4-sub">Se o Instagram não abrir a conversa, procure @99coach_ e cole a mensagem.</p>
               <div class="v4-row"><button type="button" class="btn btn--primary" onClick="{{g.openIg}}">Abrir Instagram</button><button type="button" class="btn btn--ghost" onClick="{{g.copyMsg}}">Copiar de novo</button></div>
             </sc-if>
             <sc-if value="{{g.s.wait}}" hint-placeholder-val="{{ false }}">
@@ -437,7 +437,7 @@
               <div class="v4-row"><button type="button" class="btn btn--primary" onClick="{{g.haveCode}}">Já tenho o código</button><button type="button" class="btn btn--ghost" onClick="{{g.cancel}}">Cancelar</button></div>
             </sc-if>
             <sc-if value="{{g.s.code}}" hint-placeholder-val="{{ false }}">
-              <div class="field"><label class="field__label" for="ci-c">Código recebido no direct de @99coach.oficial</label><div class="{{g.codeCls}}"><input id="ci-c" class="onb-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{g.code}}" onInput="{{g.setCode}}"></div>
+              <div class="field"><label class="field__label" for="ci-c">Código recebido no direct de @99coach_</label><div class="{{g.codeCls}}"><input id="ci-c" class="onb-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{g.code}}" onInput="{{g.setCode}}"></div>
                 <sc-if value="{{g.wrong}}" hint-placeholder-val="{{ false }}"><span class="field__err" role="alert">O código não confere. 2 tentativas restantes.</span></sc-if></div>
               <p class="onb-alt"><span class="t3">Não chegou? Reenviar em 0:45</span></p>
               <div class="v4-row"><button type="button" class="btn btn--primary" onClick="{{g.verify}}">Verificar</button><button type="button" class="btn btn--ghost" onClick="{{g.review}}">Pedir revisão manual</button></div>

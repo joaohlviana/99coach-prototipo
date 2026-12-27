@@ -10,4 +10,5 @@ ok('app: rodapé da página inicial', (await link()) === 1); await p.evaluate(()
 await p.goto(B + '/app#publico-ajuda', { waitUntil: 'load' }); await p.locator('#app button:visible', { hasText: 'Falar com o suporte' }).first().click(); await p.locator(`#app a[href="mailto:${E}"]:visible`).first().waitFor({ timeout: 10000 }); ok('app: falar com o suporte mostra o e-mail', true);
 const cor = await p.evaluate(() => { const s = getComputedStyle(document.querySelector('#app .p2 .btn--primary')); return [s.color, s.backgroundColor]; }); ok('app: texto do botão de enviar aparece', cor[0] === 'rgb(255, 255, 255)' && cor[1] !== cor[0], cor);
 if (process.env.FOTOS) await p.screenshot({ path: process.env.FOTOS + '/contato-ajuda.png' });
+const ig = await p.evaluate(() => [...document.querySelectorAll('#app a[href*="instagram.com"], #app a[href*="ig.me"]')].map((a) => a.href)); ok('app: Instagram oficial', ig.length > 0 && ig.every((h) => /\/99coach_(\/|\?|$)/.test(h)), ig);
 await b.close(); console.log(falhas ? falhas + ' FALHA(S)' : 'TUDO OK'); process.exit(falhas ? 1 : 0);

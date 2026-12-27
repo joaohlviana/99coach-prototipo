@@ -15,7 +15,7 @@
     { id: 'RC-2031', grp: 'canais', acao: 'Limite diário de push mantido', alvo: 'Push · lembretes', motivo: 'Revisão mensal de limites, sem mudança de volume', por: 'Lia Moura', at: '19/10 · 10:12', estado: 'registrado' },
     { id: 'RC-2038', grp: 'coleta', acao: 'Revogações de consentimento propagadas', alvo: 'analytics-a · BR', motivo: 'Rotina automática de revogação', por: 'Sistema', at: '26/10 · 13:41', estado: 'confirmado' },
     { id: 'RC-2040', grp: 'prospeccao', acao: 'Execução EX-3 pausada', alvo: 'EX-3 · Campinas · corrida', motivo: 'Fornecedor respondeu 429 (limite de requisições)', por: 'Sistema', at: '26/10 · 13:30', estado: 'confirmado' },
-    { id: 'RC-2042', grp: 'instagram', acao: 'Incidente INC-11 aberto', alvo: 'Mensagens · @99coach.oficial', motivo: 'Fornecedor responde 429 desde 10:02', por: 'Lia Moura', at: '26/10 · 10:20', estado: 'registrado' }
+    { id: 'RC-2042', grp: 'instagram', acao: 'Incidente INC-11 aberto', alvo: 'Mensagens · @99coach_', motivo: 'Fornecedor responde 429 desde 10:02', por: 'Lia Moura', at: '26/10 · 10:20', estado: 'registrado' }
   ]);
 
   // ---------- recibos ----------

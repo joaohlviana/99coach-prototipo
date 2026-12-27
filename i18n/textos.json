@@ -4591,9 +4591,9 @@
   "en": "“I want to confirm my profile on 99Coach. Ref. K7Q-21”",
   "es": "“Quiero confirmar mi perfil en 99Coach. Ref. K7Q-21”"
  },
- "Se o Instagram não abrir a conversa, procure @99coach.oficial e cole a mensagem.": {
-  "en": "If Instagram doesn't open the chat, search for @99coach.oficial and paste the message.",
-  "es": "Si Instagram no abre la conversación, busca @99coach.oficial y pega el mensaje."
+ "Se o Instagram não abrir a conversa, procure @99coach_ e cole a mensagem.": {
+  "en": "If Instagram doesn't open the chat, search for @99coach_ and paste the message.",
+  "es": "Si Instagram no abre la conversación, busca @99coach_ y pega el mensaje."
  },
  "Abrir Instagram": {
   "en": "Open Instagram",
@@ -4615,9 +4615,9 @@
   "en": "I already have the code",
   "es": "Ya tengo el código"
  },
- "Código recebido no direct de @99coach.oficial": {
-  "en": "Code received in a DM from @99coach.oficial",
-  "es": "Código recibido en el mensaje directo de @99coach.oficial"
+ "Código recebido no direct de @99coach_": {
+  "en": "Code received in a DM from @99coach_",
+  "es": "Código recibido en el mensaje directo de @99coach_"
  },
  "O código não confere. 2 tentativas restantes.": {
   "en": "The code doesn't match. 2 attempts left.",
@@ -6115,9 +6115,9 @@
   "en": "If you prefer, write to",
   "es": "Si prefieres, escribe a"
  },
- "Abrir @99coach.oficial": {
-  "en": "Open @99coach.oficial",
-  "es": "Abrir @99coach.oficial"
+ "Abrir @99coach_": {
+  "en": "Open @99coach_",
+  "es": "Abrir @99coach_"
  },
  "Sem precisar de conta: use o protocolo.": {
   "en": "No account needed: use the ticket number.",

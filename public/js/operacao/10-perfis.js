@@ -120,11 +120,11 @@
       };
       var sendComp = function () {
         if (!String(comp).trim()) { ctx.setUi({ cerr: 'Diga qual prova falta.' }); return; }
-        ctx.ask({ title: 'Pedir complemento?', text: 'Vai pelo direct oficial @99coach.oficial. Nunca pedimos senha do Instagram.', lines: ['Texto: ' + comp], ok: 'Enviar pedido', onOk: function () { var r = O1.receipt(c, 'Complemento pedido', comp, [['Pedido registrado', 'ok'], ['Mensagem no direct', 'and']]); ctx.setUi({ comp: '', compOpen: false }); ctx.toast('Pedido enviado · ' + r.id); } });
+        ctx.ask({ title: 'Pedir complemento?', text: 'Vai pelo direct oficial @99coach_. Nunca pedimos senha do Instagram.', lines: ['Texto: ' + comp], ok: 'Enviar pedido', onOk: function () { var r = O1.receipt(c, 'Complemento pedido', comp, [['Pedido registrado', 'ok'], ['Mensagem no direct', 'and']]); ctx.setUi({ comp: '', compOpen: false }); ctx.toast('Pedido enviado · ' + r.id); } });
       };
       return {
         sub: 'Claim #CL-88 · /thiago-pereira', bar: O1.bar('perfis.decidir · titularidade', 'Perfil · Thiago Pereira'), alerts: alerts,
-        kv: [{ k: 'Alvo', v: '/thiago-pereira · @thiago.coach' }, { k: 'Conta que reivindica', v: '••••88 · e-mail confirmado' }, { k: 'Canal', v: 'direct para @99coach.oficial' }, { k: 'Escopo', v: 'só titularidade' }, { k: 'Resultado', v: res }],
+        kv: [{ k: 'Alvo', v: '/thiago-pereira · @thiago.coach' }, { k: 'Conta que reivindica', v: '••••88 · e-mail confirmado' }, { k: 'Canal', v: 'direct para @99coach_' }, { k: 'Escopo', v: 'só titularidade' }, { k: 'Resultado', v: res }],
         okProof: okProof, badProof: !okProof, decided: decided, decTxt: decided ? c.decisao.label + ' · ' + c.decisao.ref : '', openDec: function () { if (c.decisao) ctx.go('OPS02.D', { id: c.decisao.ref }); },
         why: why, setWhy: function (e) { ctx.setUi({ why: U.val(e), err: '' }); }, err: ui.err || '', hasErr: !!ui.err, accept: accept,
         acceptCls: 'btn btn--primary btn--lg' + (okProof && !decided ? '' : ' o1-off'), acceptDis: String(!okProof || decided),
