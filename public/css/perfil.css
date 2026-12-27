@@ -1581,3 +1581,6 @@ html,body{margin:0;background:#EFEDEA}
 .vfp .v4-bar .nvb .btn:not(:has(.btn__dot)){padding:0 20px}
 .vfp .v4-bar .nvb .btn .ic--sm{width:20px;height:20px}
 @media (max-width:359px){.vfp .v4-bar .nvb>.av{display:none}.vfp .v4-bar .sticky-bar.nvb{padding-left:18px;gap:8px}.vfp .v4-bar .nvb .btn:not(:has(.btn__dot)){padding:0 14px;gap:8px}.vfp .nvb .v4-bar__t b{font-size:17px}}
+
+/* link para compartilhar: um toque longo (ou clique) seleciona o endereço inteiro */
+.vfp .v4-code{-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}

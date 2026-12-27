@@ -26,13 +26,12 @@ REG.screen({
         var c = x.c, open = x.st[0] === 'aberto';
         return { name: c.recipient_name || 'Sem nome', sub: (c.service || 'Sem serviço definido') + ' · criado em ' + new Date(c.created_at).toLocaleDateString('pt-BR') + ' · código ' + c.code, st: x.st[1], stCls: x.st[2],
           isOpen: open, canReissue: x.st[0] === 'vencido' || x.st[0] === 'revogado' || open,
-          copy: function () { var link = C.inviteLink(c.code); try { navigator.clipboard.writeText(link).catch(function () {}); } catch (_) {} ctx.toast('Link copiado. Copiar não é enviar: cole na conversa com ' + String(c.recipient_name || 'o aluno').split(' ')[0] + '.'); },
+          copy: function () { var link = C.inviteLink(c.code); window.COPIAR(link).then(function (ok) { ctx.toast(ok ? 'Link copiado. Copiar não é enviar: cole na conversa com ' + String(c.recipient_name || 'o aluno').split(' ')[0] + '.' : 'Não deu para copiar. O link é: ' + link); }); },
           revoke: function () { ctx.ask({ title: 'Revogar este convite?', lines: ['O link deixa de valer na hora. Quem ainda não aceitou não consegue mais aceitar.'], ok: 'Revogar convite', onOk: function () { revoke(c).then(function (ok) { if (ok) { ctx.toast('Convite revogado às ' + U.now() + '.'); ctx.setUi({ list: null }); } }); } }); },
           reissue: function () { ctx.ask({ title: 'Reemitir o convite?', lines: ['Cria um link novo, válido por 7 dias.', open ? 'O link atual é revogado.' : 'O link antigo continua sem valer.'], ok: 'Reemitir', onOk: function () {
             (open ? revoke(c) : Promise.resolve(true)).then(function (ok) { if (!ok) return; return C.createInvite({ name: c.recipient_name, email: c.recipient_email || null, service: c.service || null }).then(function (r) {
               if (!r.ok) return ctx.toast('Não foi possível reemitir: ' + (r.msg || r.status || 'sem conexão') + '.');
-              try { navigator.clipboard.writeText(C.inviteLink(r.code)).catch(function () {}); } catch (_) {}
-              ctx.toast('Convite reemitido: código ' + r.code + ' (link copiado).'); ctx.setUi({ list: null, f: 'aberto' }); }); });
+              return window.COPIAR(C.inviteLink(r.code)).then(function (ok) { ctx.toast('Convite reemitido: código ' + r.code + (ok ? ' (link copiado).' : '. Use “Copiar link” para enviar.')); ctx.setUi({ list: null, f: 'aberto' }); }); }); });
           } }); } };
       }),
       invite: function () { GO('REL01'); }

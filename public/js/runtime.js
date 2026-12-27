@@ -429,6 +429,20 @@
     window.STORE.saveDb();
     if (cur.name === 'home') { var s = cur.comp.state; window.STORE.savePage('home', { sport: s.sport, city: s.city, mode: s.mode, favs: s.favs }); }
   };
+  // copia um texto e diz se deu certo (true/false). Sem a API nova (navegador antigo ou dentro de outro app), usa o modo clássico
+  window.COPIAR = function (texto) {
+    var classico = function () {
+      try {
+        var t = document.createElement('textarea'), foco = document.activeElement; t.value = texto; t.readOnly = true; t.setAttribute('aria-hidden', 'true');
+        t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px'; document.body.appendChild(t);
+        t.focus({ preventScroll: true }); t.setSelectionRange(0, texto.length); var ok = document.execCommand('copy'); t.remove();
+        try { if (foco && foco.focus) foco.focus({ preventScroll: true }); } catch (_) {}
+        return !!ok;
+      } catch (_) { return false; }
+    };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(texto).then(function () { return true; }, classico); } catch (_) {}
+    return Promise.resolve(classico());
+  };
   window.__rerender = function () { if (cur && cur.comp) cur.comp.setState({}); };
 
   function navVals(page) {

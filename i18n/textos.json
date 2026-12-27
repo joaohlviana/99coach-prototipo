@@ -7902,5 +7902,13 @@
  "Fale com": {
   "en": "Talk to",
   "es": "Habla con"
+ },
+ "Link copiado": {
+  "en": "Link copied",
+  "es": "Enlace copiado"
+ },
+ "Não deu para copiar. Toque e segure no link para copiar.": {
+  "en": "Could not copy. Touch and hold the link to copy it.",
+  "es": "No se pudo copiar. Mantén presionado el enlace para copiarlo."
  }
 }

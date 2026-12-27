@@ -82,8 +82,7 @@ REG.screen({
       shareFail: !!ui.shareFail,
       copy: function () {
         var link = cv ? (cv.server ? window.CONTA.inviteLink(cv.code) : '99coach.com.br/c/' + cv.code) : '';
-        try { if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {}); } catch (_) {}
-        markShared('link copiado'); ctx.toast('Convite copiado. Copiar não é enviar: cole na conversa com ' + cvFirst + '.');
+        window.COPIAR(link).then(function (ok) { if (ok) markShared('link copiado'); ctx.toast(ok ? 'Convite copiado. Copiar não é enviar: cole na conversa com ' + cvFirst + '.' : 'Não deu para copiar. O link é: ' + link); });
       },
       whats: function () {
         if (scn === 'falha') { ctx.setUi({ shareFail: true }); return; }

@@ -391,8 +391,8 @@
         <sc-if value="{{sh.hasField}}" hint-placeholder-val="{{ false }}"><div class="field"><label class="field__label" for="v4-f1">{{sh.fieldLabel}}</label><div class="input"><input id="v4-f1" class="v4-in" type="{{sh.fieldType}}" value="{{sh.fieldValue}}" autocomplete="{{sh.fieldAuto}}"></div></div></sc-if>
         <sc-if value="{{sh.hasText}}" hint-placeholder-val="{{ false }}"><div class="field"><label class="field__label" for="v4-f2">{{sh.textLabel}}</label><div class="input input--area"><textarea id="v4-f2" class="v4-in">{{sh.textValue}}</textarea></div></div></sc-if>
         <sc-if value="{{sh.hasPay}}" hint-placeholder-val="{{ false }}"><div class="field"><span class="field__label">Forma de pagamento</span><div class="seg" role="radiogroup" aria-label="Forma de pagamento"><sc-for list="{{payOpts}}" as="p" hint-placeholder-count="2"><button type="button" role="radio" class="{{p.cls}}" aria-checked="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div></div></sc-if>
-        <sc-if value="{{sh.hasCode}}" hint-placeholder-val="{{ false }}"><div class="card card--flat v4-code mono">{{sh.code}}</div></sc-if>
-        <div class="vfp-plans" style="gap: 8px"><sc-for list="{{sh.btns}}" as="b" hint-placeholder-count="2"><button type="button" class="{{b.cls}}" onClick="{{b.go}}">{{b.label}}</button></sc-for></div>
+        <sc-if value="{{sh.hasCode}}" hint-placeholder-val="{{ false }}"><div class="card card--flat v4-code mono" data-no-tr="1">{{sh.code}}</div></sc-if>
+        <div class="vfp-plans" style="gap: 8px"><sc-for list="{{sh.btns}}" as="b" hint-placeholder-count="2"><button type="button" class="{{b.cls}}" onClick="{{b.go}}"><sc-if value="{{b.ic}}" hint-placeholder-val="{{ false }}"><i class="{{b.ic}}" aria-hidden="true"></i></sc-if><span aria-live="polite">{{b.label}}</span></button></sc-for></div>
         <sc-if value="{{sh.hasFine}}" hint-placeholder-val="{{ false }}"><p class="v4-sub">{{sh.fine}}</p></sc-if>
       </div>
     </div>
